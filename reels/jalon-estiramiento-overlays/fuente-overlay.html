@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;font-family:'Inter',sans-serif;color:#fff;overflow:hidden}
+.scene{display:none;position:absolute;inset:0}
+.scene.on{display:block}
+.zone{position:absolute;left:54px;right:54px;bottom:300px}
+.card{background:rgba(12,12,14,.86);border-radius:40px;padding:44px 48px;border:2px solid rgba(255,255,255,.08);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.tag{display:inline-block;font-family:'Inter Display';font-weight:900;font-size:40px;letter-spacing:4px;padding:10px 26px;border-radius:16px;margin-bottom:24px}
+.mito{background:#FF4D4D;color:#fff}
+.dato{background:#C6FF3D;color:#0c0c0e}
+.ojo{background:#FFB020;color:#0c0c0e}
+h1{font-family:'Inter Display';font-weight:900;font-size:76px;line-height:1.02;letter-spacing:-1px}
+h2{font-family:'Inter Display';font-weight:800;font-size:58px;line-height:1.08}
+p{font-weight:600;font-size:44px;line-height:1.25;color:#e8e8ea}
+.lime{color:#C6FF3D}.red{color:#FF4D4D}.amber{color:#FFB020}
+.strike{text-decoration:line-through;text-decoration-color:#FF4D4D;text-decoration-thickness:9px}
+.sub{margin-top:22px;font-size:46px;font-weight:700}
+.row{display:flex;align-items:center;gap:28px}
+.list{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.item{display:flex;align-items:center;gap:26px;font-weight:700;font-size:46px;line-height:1.15}
+.num{flex:0 0 78px;height:78px;border-radius:22px;background:#C6FF3D;color:#0c0c0e;font-family:'Inter Display';font-weight:900;font-size:46px;display:flex;align-items:center;justify-content:center}
+.chk{flex:0 0 70px;height:70px;border-radius:50%;background:#C6FF3D;display:flex;align-items:center;justify-content:center}
+.chk svg{width:40px;height:40px}
+.pill{display:inline-block;background:#C6FF3D;color:#0c0c0e;font-family:'Inter Display';font-weight:900;font-size:64px;padding:12px 34px;border-radius:24px;letter-spacing:2px}
+.divider{height:3px;background:rgba(255,255,255,.12);margin:28px 0;border-radius:2px}
+.small{font-size:36px;color:#b9b9bd;font-weight:600}
+.handle{position:absolute;right:30px;bottom:18px;font-size:26px;color:rgba(255,255,255,.45);font-weight:700}
+</style></head><body>
+
+<!-- 1 GANCHO -->
+<section class="scene" id="s1"><div class="zone"><div class="card">
+  <span class="tag mito">MITO</span>
+  <h1><span class="strike">"Hombros abajo<br>todo el tiempo"</span></h1>
+  <p class="sub">…pero deberías saber <span class="lime">esto</span> 👇</p>
+</div></div></section>
+
+<!-- 2 INTRO -->
+<section class="scene" id="s2"><div class="zone"><div class="card">
+  <span class="tag dato">DATO</span>
+  <h1>Arriba es donde el dorsal <span class="lime">se estira más</span></h1>
+  <p class="sub small" style="margin-top:20px">Bloquear los hombros abajo te quita la mejor parte del ejercicio</p>
+</div></div></section>
+
+<!-- 3 CUERPO 1 -->
+<section class="scene" id="s3"><div class="zone"><div class="card">
+  <span class="tag dato">POR QUÉ SUBIR COMPLETO</span>
+  <div class="row" style="gap:20px;align-items:flex-end;justify-content:center;margin:6px 0 10px">
+    <svg width="470" height="400" viewBox="0 -20 470 400">
+      <!-- left: arm down -->
+      <g transform="translate(20,20)">
+        <rect x="40" y="60" width="110" height="200" rx="40" fill="none" stroke="#6b6b70" stroke-width="8"/>
+        <circle cx="95" cy="28" r="26" fill="none" stroke="#6b6b70" stroke-width="8"/>
+        <line x1="150" y1="80" x2="172" y2="230" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+        <line x1="70" y1="255" x2="158" y2="120" stroke="#FFB020" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="70" cy="255" r="10" fill="#FFB020"/><circle cx="158" cy="120" r="10" fill="#FFB020"/>
+        <text x="95" y="330" fill="#b9b9bd" font-size="32" font-weight="700" text-anchor="middle" font-family="Inter">Brazo abajo</text>
+      </g>
+      <!-- right: arm up -->
+      <g transform="translate(260,20)">
+        <rect x="20" y="60" width="110" height="200" rx="40" fill="none" stroke="#6b6b70" stroke-width="8"/>
+        <circle cx="75" cy="28" r="26" fill="none" stroke="#6b6b70" stroke-width="8"/>
+        <line x1="130" y1="72" x2="160" y2="-10" stroke="#fff" stroke-width="18" stroke-linecap="round"/>
+        <line x1="50" y1="255" x2="145" y2="32" stroke="#C6FF3D" stroke-width="12" stroke-linecap="round"/>
+        <circle cx="50" cy="255" r="10" fill="#C6FF3D"/><circle cx="145" cy="32" r="10" fill="#C6FF3D"/>
+        <text x="75" y="330" fill="#C6FF3D" font-size="32" font-weight="800" text-anchor="middle" font-family="Inter">Brazo arriba</text>
+      </g>
+    </svg>
+    <div style="flex:1;padding-bottom:40px">
+      <h2 style="font-size:52px">Dorsal<br><span class="lime">más largo</span></h2>
+      <p class="small" style="margin-top:14px">Va de tronco/pelvis al húmero: arriba esas puntas se separan</p>
+    </div>
+  </div>
+  <div class="divider" style="margin:12px 0 22px"></div>
+  <p style="font-weight:800">Tensión + músculo estirado = <span class="lime">estímulo que suma para crecer</span></p>
+</div></div></section>
+
+<!-- 4 BUCLE 1 -->
+<section class="scene" id="s4"><div class="zone"><div class="card">
+  <span class="tag ojo">PERO OJO ⚠️</span>
+  <h2>Si sueltas todo arriba y jalas como sea… <span class="red">trabaja tu bíceps</span></h2>
+  <p class="sub">Lo que cambia todo: <span class="lime">cómo arrancas el jalón</span></p>
+</div></div></section>
+
+<!-- 5 CUERPO 2 -->
+<section class="scene" id="s5"><div class="zone"><div class="card">
+  <span class="tag dato">CÓMO ARRANCAR</span>
+  <div class="list">
+    <div class="item"><div class="num">1</div><div>Arriba: <span class="lime">estírate completo</span></div></div>
+    <div class="item"><div class="num">2</div><div>Baja <span class="lime">primero los hombros</span></div></div>
+    <div class="item"><div class="num">3</div><div>Luego <span class="lime">dobla codos</span></div></div>
+  </div>
+  <div class="divider"></div>
+  <p class="small">✓ El dorsal entra desde el inicio · ✗ No arrancas jalando con trapecio</p>
+</div></div></section>
+
+<!-- 6 BUCLE 2 -->
+<section class="scene" id="s6"><div class="zone"><div class="card">
+  <span class="tag ojo">ERROR COMÚN ⚠️</span>
+  <h2>Postura y agarre que te <span class="red">recortan el recorrido</span> sin que te des cuenta</h2>
+</div></div></section>
+
+<!-- 7 CUERPO 3 -->
+<section class="scene" id="s7"><div class="zone"><div class="card">
+  <span class="tag dato">POSTURA Y TRAYECTORIA</span>
+  <div class="list">
+    <div class="item"><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#0c0c0e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Torso inclinado <span class="lime">10–15°</span>, no acostado</div></div>
+    <div class="item"><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#0c0c0e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Agarre <span class="lime">un poco más ancho</span> que hombros</div></div>
+    <div class="item"><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#0c0c0e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Codos <span class="lime">abajo y un poco al frente</span></div></div>
+    <div class="item"><div class="chk"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#0c0c0e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div>Sube <span class="lime">lento y controlado</span></div></div>
+  </div>
+</div></div></section>
+
+<!-- 8 CIERRE -->
+<section class="scene" id="s8"><div class="zone"><div class="card" style="text-align:center">
+  <p class="small" style="margin-bottom:18px">Lo que más manda:</p>
+  <h2 style="font-size:54px">Cerca del fallo · Técnica sin dolor · <span class="lime">Progresión</span></h2>
+  <div class="divider"></div>
+  <p style="font-weight:700;margin-bottom:22px">¿Quieres que revise tu jalón?</p>
+  <span class="pill">Comenta "DORSAL"</span>
+</div></div></section>
+
+<script>
+const id=(location.hash||'#s1').slice(1);
+document.getElementById(id).classList.add('on');
+</script>
+</body></html>
