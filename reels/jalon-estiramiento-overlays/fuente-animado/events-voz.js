@@ -1,0 +1,12 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});
+await p.goto('file://'+__dirname+'/anim-voz.html');
+const ev=await p.evaluate(()=>{const out=[];document.querySelectorAll('.scene').forEach(sc=>{const s=+sc.dataset.s;out.push([s,'whoosh']);
+ sc.querySelectorAll('[data-a]').forEach(el=>{const a=el.dataset.a,t=s+(+el.dataset.t);
+  let k=null;
+  if(a==='pop') k=(el.classList.contains('num')||el.classList.contains('chk'))?'ding':'pop';
+  else if(a==='draw') k=el.classList.contains('bar')?'swipe':(el.classList.contains('uline')?'swipe_soft':null);
+  else if(a==='line') k='rise'; else if(a==='left') k='tick'; else if(a==='shake') k='warn';
+  else if(a==='bounce') k='pop'; else if(a==='pulse') k='cta';
+  if(k) out.push([t,k]);});});out.push([19.793,'cut']);return out;});
+require('fs').writeFileSync('events-voz.json',JSON.stringify(ev));await b.close();})();
