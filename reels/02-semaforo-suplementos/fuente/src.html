@@ -46,8 +46,11 @@ const X0=90, MAXW=800;                             // columna de contenido (zona
 /* Línea de tiempo: NEW[k] = segundo en que empieza el compás k+1.
    Por ahora es 1:1 con la música. Cuando llegue la voz se cambian estos tiempos
    (igual que en el reel 1) y todo se reacomoda solo. */
-let NEW=[...Array(NBARS)].map((_,k)=>+(k*BAR).toFixed(3));
-let DURN=DUR;
+// Tiempos de la versión con voz: cada compás empieza (al medio tiempo más cercano) cuando la voz dice esa parte.
+const VOZ=[0,4.05,7.37,12.21,16.03,20.3,25.73,29.15,33.45,38.42,46.91,50.37,55.7,59.15,64.73,69.33,73.93,80.14,86.63,94.17,99.83,108.36,112.78,115.8,117.6,120.6];
+const USE_VOZ=true, DUR_VOZ=124.8;
+let NEW=USE_VOZ?VOZ.map(v=>Math.round(v/(BEAT/2))*(BEAT/2)).map(v=>+v.toFixed(3)):[...Array(NBARS)].map((_,k)=>+(k*BAR).toFixed(3));
+let DURN=USE_VOZ?DUR_VOZ:DUR;
 const H1=1.95, H2=2.15, TAIL=0.25;
 const nEnd=k=>k+1<NEW.length?NEW[k+1]:DURN;
 function n2o(tn){
@@ -697,16 +700,19 @@ window.renderAudio=async function(){
   }
   // groove
   const notes=[82.41,82.41,65.41,73.42];
-  for(let n=1;n<=NBARS;n++){
+  // la música va pareja a 100 BPM sobre toda la duración; los efectos siguen a las escenas
+  const NBM=Math.round(DURN/BAR);
+  for(let m=1;m<=NBM;m++){
     for(let b=1;b<=4;b++){
-      const t=o2n(bt(n,b));
-      if(n===NBARS){ if(b===1){kick(t);boom(t,0.7);hat(t,0.8,true);} continue; }
+      const t=(m-1)*BAR+(b-1)*BEAT;
+      const n=Math.floor(n2o(t)/BAR+1e-6)+1;   // compás de la animación que se ve en ese momento
+      if(m===NBM){ if(b===1){kick(t);boom(t,0.7);hat(t,0.8,true);} continue; }
       const loop=(n===12||n===16);      // bucles: más vacío para que se sienta el suspenso
-      if(!(loop&&(b===2||b===4))) kick(t, n===1&&b===1?1.1:1);
+      if(!(loop&&(b===2||b===4))) kick(t, m===1&&b===1?1.1:1);
       if(n>=2&&(b===2||b===4)) clap(t, n>=24?0.8:loop?0.6:1);
-      hat(t+BEAT/2,1,b===4&&n%2===0);
+      hat(t+BEAT/2,1,b===4&&m%2===0);
       if(n>=2&&!loop) hat(t+BEAT/4,0.45), hat(t+3*BEAT/4,0.45);
-      if(n>=2) bass(t+BEAT/2,notes[(n-2)%4], loop?0.7:1);
+      if(m>=2) bass(t+BEAT/2,notes[(m-2)%4], loop?0.7:1);
     }
   }
   // ---------- efectos ----------

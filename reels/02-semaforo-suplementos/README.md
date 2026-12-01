@@ -53,5 +53,14 @@ Código en `fuente/`. Se necesitan Node, Playwright y ffmpeg:
 
 ```bash
 node build.js && node render.js audio && node render.js cover
-OUT=reel-semaforo-suplementos.mp4 node render.js full 4
+SINVOZ=1 node build.js && node render.js audio && OUT=../reel-semaforo-suplementos.mp4 node render.js full 4   # versión sin voz
 ```
+
+## Versión con tu voz (`reel-semaforo-suplementos-voz.mp4`)
+
+- **Duración:** 124.8 s · 1080×1920 · 30 fps · voz a −15 LUFS
+- **Voz:** sacada de tu grabación con teleprompter (`voz-limpia.m4a`). Lleva filtro de graves, reducción de ruido, compresión suave y normalización. No se aceleró.
+- **Sincronía:** cada escena entra en el medio tiempo más cercano a cuando dices esa frase. Los cambios de página del teleprompter coinciden con tus pausas y sirvieron de ancla. Dentro de cada página, el tiempo se repartió según el largo del texto y se ajustó a las pausas. La música va pareja a 100 BPM y baja sola cuando hablas.
+- **Tiempos por escena** (`VOZ` en `fuente/src.html`): gancho 0.0 · bote 4.2 · AIS 7.5 · semáforo 12.3 · no es mi opinión 15.9 · grupo A 20.4 · los 6 25.8 · bicarbonato 29.1 · también entran 33.6 · médicos 38.4 · ≠ 46.8 · bucle 1 50.4 · grupo B 55.8 · lista B 59.1 · con atletas 64.8 · bucle 2 69.3 · grupo C 73.8 · bajaron 80.1 · grupo D 86.7 · tribulus 94.2 · filtros 99.9 · filtro 02 108.3 · pregunta 112.8 · logo 115.8 · enviar 117.6 · cierre 120.6
+
+Para regenerarla: `node build.js && node render.js audio && OUT=out/video-musica.mp4 node render.js full 4`, luego se mezcla con `voz-limpia.m4a` (música −9 dB con sidechain a la voz).

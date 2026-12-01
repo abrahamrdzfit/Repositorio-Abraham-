@@ -10,6 +10,7 @@ const logo = logoPng
 const small = logoPng
   ? `<img src="data:image/png;base64,${fs.readFileSync(logoPng).toString('base64')}" style="width:100%;height:100%;object-fit:contain">`
   : `<div style="width:100%;height:100%;background:#384210"></div>`;
+if (process.env.SINVOZ) html = html.replace('USE_VOZ=true', 'USE_VOZ=false');
 html = html.replace('__FONT__', font).replace('`__LOGO__`', '`' + logo.replace(/`/g, '\\`') + '`').replace('`__LOGOSMALL__`', '`' + small + '`');
 fs.writeFileSync(path.join(dir, 'reel.html'), html);
 console.log('reel.html', (html.length / 1024).toFixed(0) + ' KB', logoPng ? 'logo: ' + logoPng : 'logo: monograma en código');
