@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Reel Semáforo</title>
+<style>
+@font-face{font-family:'Montserrat';src:url(data:font/woff2;base64,__FONT__) format('woff2');font-weight:100 900;font-style:normal}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FBFAF7}
+body{font-family:'Montserrat',sans-serif;font-weight:500;color:#1B2013;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#cam{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px;display:none}
+.a{position:absolute;white-space:nowrap;line-height:1;will-change:transform,opacity}
+.chip{position:relative;display:inline-flex;align-items:center;white-space:nowrap;line-height:1;will-change:transform,opacity}
+.xb{font-weight:800}
+.md{font-weight:500}
+#grid{position:absolute;inset:-80px;pointer-events:none;
+  background-image:linear-gradient(rgba(120,118,96,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(120,118,96,.10) 2px,transparent 2px);
+  background-size:40px 40px}
+#safe{position:absolute;inset:0;pointer-events:none;display:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgA" style="position:absolute;inset:0"></div>
+  <div id="bgEdge" style="position:absolute;inset:0"><div id="bgEdgeIn" style="position:absolute;inset:0;background:#384210"></div></div>
+  <div id="bgB" style="position:absolute;inset:0"></div>
+  <div id="grid"></div>
+  <div id="cam"></div>
+  <div id="safe">
+    <div style="position:absolute;left:0;top:0;width:1080px;height:250px;background:rgba(255,0,0,.25)"></div>
+    <div style="position:absolute;left:0;bottom:0;width:1080px;height:420px;background:rgba(255,0,0,.25)"></div>
+    <div style="position:absolute;right:0;top:0;width:150px;height:1920px;background:rgba(255,0,0,.25)"></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs id="fx"></defs></svg>
+<script>
+'use strict';
+/* ---------- tiempo ---------- */
+const BPM=100, BEAT=60/BPM, BAR=4*BEAT, NBARS=26, DUR=NBARS*BAR; // 62.4 s
+const bt=(n,b=1)=>(n-1)*BAR+(b-1)*BEAT;           // compás n, tiempo b (1-indexado)
+const C={carbon:'#1B2013',olivo:'#384210',piedra:'#A39C87',ocre:'#C4882F',arena:'#EDE8DE',hueso:'#FBFAF7',gris:'#5E5B4E'};
+const X0=90, MAXW=800;                             // columna de contenido (zona segura: x<930, 250<y<1500)
+
+/* Línea de tiempo: NEW[k] = segundo en que empieza el compás k+1.
+   Por ahora es 1:1 con la música. Cuando llegue la voz se cambian estos tiempos
+   (igual que en el reel 1) y todo se reacomoda solo. */
+let NEW=[...Array(NBARS)].map((_,k)=>+(k*BAR).toFixed(3));
+let DURN=DUR;
+const H1=1.95, H2=2.15, TAIL=0.25;
+const nEnd=k=>k+1<NEW.length?NEW[k+1]:DURN;
+function n2o(tn){
+  let k=0; NEW.forEach((v,i)=>{if(tn>=v) k=i;});
+  const S0=NEW[k], len=nEnd(k)-S0, l=tn-S0; let lo;
+  if(len<BAR) lo=l*BAR/len;
+  else if(l<H1) lo=l;
+  else if(l<len-TAIL) lo=H1+(l-H1)/(len-TAIL-H1)*(H2-H1);
+  else lo=BAR-(len-l);
+  return k*BAR+Math.min(lo,BAR-1e-6);
+}
+function o2n(to){
+  const k=clamp(Math.floor(to/BAR+1e-9),0,NEW.length-1), lo=to-k*BAR, S0=NEW[k], len=nEnd(k)-S0;
+  if(len<BAR) return S0+lo*len/BAR;
+  if(lo<H1) return S0+lo;
+  if(lo<H2) return S0+H1+(lo-H1)/(H2-H1)*(len-TAIL-H1);
+  return S0+len-(BAR-lo);
+}
+
+/* ---------- easing ---------- */
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,p)=>a+(b-a)*p;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const expOut=p=>p>=1?1:1-Math.pow(2,-10*p);
+const expIn=p=>p<=0?0:Math.pow(2,10*(p-1));
+const expInOut=p=>p<=0?0:p>=1?1:p<.5?Math.pow(2,20*p-10)/2:(2-Math.pow(2,-20*p+10))/2;
+function spring(dt,f=2.6,z=0.62){
+  if(dt<=0) return 0;
+  const w=2*Math.PI*f, wd=w*Math.sqrt(1-z*z);
+  return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+z*w/wd*Math.sin(wd*dt));
+}
+
+/* ---------- escenas ---------- */
+const cam=document.getElementById('cam');
+const SCENES=[
+  {id:'hook',  a:bt(1),  b:bt(3),  bg:C.carbon},
+  {id:'intro', a:bt(3),  b:bt(6),  bg:C.hueso},
+  {id:'grpA',  a:bt(6),  b:bt(12), bg:C.arena},
+  {id:'loop1', a:bt(12), b:bt(13), bg:C.carbon},
+  {id:'grpB',  a:bt(13), b:bt(16), bg:C.hueso},
+  {id:'loop2', a:bt(16), b:bt(17), bg:C.carbon},
+  {id:'grpC',  a:bt(17), b:bt(19), bg:C.arena},
+  {id:'grpD',  a:bt(19), b:bt(21), bg:C.hueso},
+  {id:'filt',  a:bt(21), b:bt(23), bg:C.piedra},
+  {id:'preg',  a:bt(23), b:bt(24), bg:C.carbon},
+  {id:'cta',   a:bt(24), b:DUR+1,  bg:C.arena},
+];
+SCENES.forEach(s=>{s.root=document.createElement('div');s.root.className='sc';cam.appendChild(s.root);s.tracks=[];s.props=[];});
+const S=Object.fromEntries(SCENES.map(s=>[s.id,s]));
+
+function $(parent,css,html,cls='a'){
+  const e=document.createElement('div');e.className=cls;
+  if(css) e.style.cssText=css; if(html!=null) e.innerHTML=html;
+  (parent.root||parent).appendChild(e); return e;
+}
+const fx=document.getElementById('fx'); let nfx=0;
+function track(sc,el,fn){
+  const id='mb'+(nfx++);
+  fx.insertAdjacentHTML('beforeend',`<filter id="${id}" x="-60%" y="-60%" width="220%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0"/></filter>`);
+  sc.tracks.push({el,fn,id,blur:fx.lastElementChild.firstElementChild}); return el;
+}
+const prop=(sc,fn)=>sc.props.push(fn);
+function applyTrack(tr,t){
+  const h=1/240, s=tr.fn(t), a=tr.fn(t-h), b=tr.fn(t+h);
+  const x=s.x||0, y=s.y||0, k=s.s??1, sx=(s.sx??1)*k, sy=(s.sy??1)*k, o=clamp(s.o??1), r=s.r||0;
+  const el=tr.el;
+  el.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r}deg) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+  el.style.opacity=o.toFixed(3);
+  el.style.visibility=o<0.003?'hidden':'visible';
+  const vx=((b.x||0)-(a.x||0))/(2*h), vy=((b.y||0)-(a.y||0))/(2*h);
+  const K=1/320;
+  const bx=Math.min(40,Math.abs(vx)*K/Math.max(.2,Math.abs(sx))), by=Math.min(40,Math.abs(vy)*K/Math.max(.2,Math.abs(sy)));
+  if(bx>0.6||by>0.6){tr.blur.setAttribute('stdDeviation',`${bx.toFixed(2)} ${by.toFixed(2)}`);el.style.filter=`url(#${tr.id})`;}
+  else el.style.filter='none';
+}
+
+/* ---------- movimientos y piezas estándar ---------- */
+function io(at,out,o={}){
+  const d=o.d??90, dx=o.dx??0, f=o.f??2.6, z=o.z??0.62, ex=o.ex??0.22, exY=o.exY??-240, exX=o.exX??0, s0=o.s0;
+  return t=>{
+    const e=spring(t-at,f,z), xp=expIn(seg(t,out-ex,out));
+    const st={x:(1-e)*dx+xp*exX, y:(1-e)*d+xp*exY, o:seg(t,at,at+0.08)*(1-seg(t,out-ex*0.45,out))};
+    if(s0!=null) st.s=lerp(s0,1,e);
+    return st;
+  };
+}
+const CUT=(c)=>`clip-path:polygon(0 0,calc(100% - ${c}px) 0,100% ${c}px,100% 100%,0 100%)`;
+const CUT2=(c)=>`clip-path:polygon(0 0,calc(100% - ${c}px) 0,100% ${c}px,100% 100%,${c}px 100%,0 calc(100% - ${c}px))`;
+const T=(sc,css,html,cls='a')=>$(sc,css,html,cls);
+const line=(sc,x,y,w,h,col)=>T(sc,`left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${col};transform-origin:0 50%`,'');
+const grow=(at,out,dur=0.4)=>t=>({...io(at,out,{d:0})(t),sx:expOut(seg(t,at,at+dur))});
+function blk(sc,x,y,fs,html,o={}){
+  const e=T(sc,`left:${x}px;top:${y}px;padding:${o.pad||'14px 34px 16px 24px'};background:${o.bg||C.carbon};color:${o.fg||C.hueso};font-size:${fs}px;${o.ls?`letter-spacing:${o.ls}px;`:''}${CUT(o.cut??26)}`,html,'a '+(o.cls||'xb'));
+  if(o.fit!==false) e.dataset.fit=o.fit||MAXW;
+  return e;
+}
+const checkSvg=(c,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 56 56"><polyline points="8,30 22,44 48,14" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="square" stroke-linejoin="miter"/></svg>`;
+const xSvg=(c,s=56)=>`<svg width="${s}" height="${s}" viewBox="0 0 56 56"><path d="M12 12 L44 44 M44 12 L12 44" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="square"/></svg>`;
+
+// cuadro de grupo (A olivo · B piedra · C contorno · D ocre), igual que en el carrusel
+function gstyle(L,dark=false){
+  return {
+    A:`background:${C.olivo};color:${C.hueso}`,
+    B:`background:${C.piedra};color:${C.carbon}`,
+    C:`background:transparent;color:${dark?C.hueso:C.carbon};border:${dark?6:7}px solid ${dark?C.hueso:C.carbon}`,
+    D:`background:${C.ocre};color:${C.carbon}`,
+  }[L];
+}
+function gbox(sc,L,x,y,s,dark=false){
+  return T(sc,`left:${x}px;top:${y}px;width:${s}px;height:${s}px;${gstyle(L,dark)};font-size:${Math.round(s*0.62)}px;display:flex;align-items:center;justify-content:center`,L,'a xb');
+}
+const gspan=(L,s,dark=false)=>`<span class="xb" style="display:inline-flex;width:${s}px;height:${s}px;${gstyle(L,dark)};font-size:${Math.round(s*0.62)}px;align-items:center;justify-content:center;box-sizing:border-box">${L}</span>`;
+
+// encabezado de grupo: cuadro grande + etiqueta + subtítulo (como las slides 3–7)
+function groupHeader(sc,L,tag,sub,at=sc.a,out=sc.b){
+  const bx=gbox(sc,L,X0,290,200); bx.style.transformOrigin='50% 50%';
+  track(sc,bx,io(at,out,{d:0,s0:0.3,f:2.8,z:0.55}));
+  const tg=T(sc,`left:${X0+235}px;top:318px;font-size:34px;letter-spacing:5px;color:${C.olivo}`,tag,'a xb'); tg.dataset.fit=575;
+  track(sc,tg,io(at+BEAT/4,out,{dx:-60,d:0}));
+  const sb=T(sc,`left:${X0+235}px;top:378px;font-size:40px;color:${C.gris}`,sub,'a md'); sb.dataset.fit=575;
+  track(sc,sb,io(at+BEAT/2,out,{dx:-60,d:0}));
+}
+// lista con filas y rayas (como las tablas del carrusel)
+function rows(sc,items,y0,step,at,gap,out,o={}){
+  const fs=o.fs||54, ds=o.ds||32;
+  return items.map(([n,d],i)=>{
+    const last=i===items.length-1;
+    const e=T(sc,`left:${X0}px;top:${y0+i*step}px;width:${MAXW}px;height:${step}px;border-top:3px solid ${C.piedra};${last?`border-bottom:3px solid ${C.piedra};`:''}display:flex;align-items:center;justify-content:space-between;gap:24px`,
+      `<span class="xb" style="font-size:${fs}px">${n}</span><span class="md" style="font-size:${ds}px;color:${C.gris}">${d||''}</span>`);
+    track(sc,e,io(at+i*gap,out,{d:0,dx:-140,f:2.8,z:0.75}));
+    return e;
+  });
+}
+
+/* =====================================================================
+   1 · GANCHO (compases 1–2)
+   ===================================================================== */
+{
+  const sc=S.hook, b2=bt(2), out=sc.b;
+  const tag=T(sc,`left:${X0}px;top:330px;font-size:38px;letter-spacing:6px;color:${C.piedra}`,'SEGURAMENTE HAS ESCUCHADO ESTO:','a xb'); tag.dataset.fit=MAXW;
+  track(sc,tag,io(0,b2,{dx:-60,d:0}));
+  [['“Tómate esto,',C.hueso],['a mí sí me',C.hueso],['funcionó.”',C.ocre]].forEach(([w,col],i)=>{
+    const e=T(sc,`left:${X0-6}px;top:${430+i*165}px;font-size:150px;letter-spacing:-3px;color:${col}`,w,'a xb'); e.dataset.fit=MAXW+20;
+    track(sc,e,io(0.05+i*BEAT/4,b2,{d:140}));
+  });
+  const ul=line(sc,X0,960,120,14,C.ocre);
+  track(sc,ul,grow(BEAT,b2));
+  ['A','B','C','D'].forEach((L,i)=>{
+    const e=gbox(sc,L,X0+i*150,1080,120,true);
+    track(sc,e,io(bt(1,3)+i*BEAT/4,b2,{d:0,s0:0.2,f:3,z:0.55}));
+  });
+  // compás 2: antes de gastar en el próximo bote
+  const p0=T(sc,`left:${X0}px;top:330px;font-size:60px;color:${C.arena}`,'Pero antes de gastar','a md');
+  track(sc,p0,io(b2,out,{d:70}));
+  const p1=T(sc,`left:${X0}px;top:410px;font-size:60px;color:${C.arena}`,'en el próximo','a md');
+  track(sc,p1,io(b2+BEAT/8,out,{d:70}));
+  const p2=T(sc,`left:${X0}px;top:490px;font-size:170px;color:${C.hueso};letter-spacing:-4px`,'BOTE…','a xb');
+  track(sc,p2,io(b2+BEAT/4,out,{d:140}));
+  // bote dibujado
+  const bx=X0, by=720;
+  const lid=T(sc,`left:${bx+30}px;top:${by}px;width:280px;height:60px;background:${C.piedra};${CUT2(14)}`,'');
+  const body=T(sc,`left:${bx}px;top:${by+70}px;width:340px;height:380px;background:${C.olivo};${CUT2(34)}`,'');
+  const lab=T(sc,`left:${bx}px;top:${by+170}px;width:340px;height:170px;background:${C.hueso};display:flex;align-items:center;justify-content:center;font-size:130px;color:${C.carbon}`,'?','a xb');
+  [lid,body,lab].forEach((e,i)=>track(sc,e,io(b2+BEAT/2+i*0.06,out,{d:-180,f:2.6,z:0.5})));
+  const price=T(sc,`left:${bx+400}px;top:${by+120}px;padding:20px 40px 20px 30px;background:${C.ocre};color:${C.carbon};font-size:64px;transform-origin:0 50%;${CUT(26)}`,'$$$','a xb');
+  track(sc,price,t=>({...io(bt(2,2)+BEAT/2,out,{d:0,s0:0.2,f:3,z:0.5})(t),r:-8}));
+  const p3=T(sc,`left:${X0}px;top:1250px;font-size:76px;color:${C.ocre}`,'deberías saber esto.','a xb');
+  track(sc,p3,io(bt(2,3)+BEAT/2,out,{d:90}));
+}
+
+/* =====================================================================
+   2 · INTRO (compases 3–5): AIS, 4 grupos, semáforo, no es mi opinión
+   ===================================================================== */
+const SEMA=[['A','Evidencia fuerte'],['B','Evidencia emergente'],['C','Sin evidencia'],['D','Prohibidos o riesgosos']];
+const semaAt=i=>bt(4)+BEAT/2+i*BEAT/2;
+{
+  const sc=S.intro, a=sc.a, b2=bt(4), b3=bt(5), out=sc.b;
+  // compás 3
+  const i0=T(sc,`left:${X0}px;top:330px;font-size:58px;color:${C.carbon};line-height:1.25`,'El Instituto Australiano<br>del Deporte','a xb'); i0.dataset.fit=MAXW;
+  track(sc,i0,io(a,b2,{d:80}));
+  const i1=T(sc,`left:${X0}px;top:500px;font-size:52px;color:${C.gris}`,'clasifica los suplementos en','a md'); i1.dataset.fit=MAXW;
+  track(sc,i1,io(a+BEAT/2,b2,{d:60}));
+  const n4=T(sc,`left:${X0-10}px;top:590px;font-size:420px;color:${C.olivo};letter-spacing:-12px`,'4','a xb');
+  track(sc,n4,io(a+BEAT,b2,{d:160}));
+  const gr=T(sc,`left:${X0+300}px;top:780px;font-size:150px;color:${C.carbon}`,'GRUPOS','a xb'); gr.dataset.fit=520;
+  track(sc,gr,io(a+BEAT+BEAT/4,b2,{d:120}));
+  const src=T(sc,`left:${X0}px;top:1120px;font-size:32px;color:${C.gris}`,'AIS · Sports Supplement Framework','a md');
+  track(sc,src,io(bt(3,3)+BEAT/2,b2,{d:30}));
+  // compás 4: semáforo
+  const s0=T(sc,`left:${X0}px;top:330px;font-size:60px;color:${C.carbon}`,'Piénsalo como un','a md');
+  track(sc,s0,io(b2,b3,{d:70}));
+  const s1=T(sc,`left:${X0}px;top:405px;font-size:150px;color:${C.carbon};letter-spacing:-3px`,'SEMÁFORO.','a xb'); s1.dataset.fit=MAXW;
+  track(sc,s1,io(b2+BEAT/4,b3,{d:140}));
+  SEMA.forEach(([L,txt],i)=>{
+    const y=640+i*175;
+    const bx=gbox(sc,L,X0,y,140);
+    track(sc,bx,io(semaAt(i),b3,{d:0,s0:0.2,f:3,z:0.55}));
+    const tx=T(sc,`left:${X0+175}px;top:${y+44}px;font-size:54px;color:${C.carbon}`,txt,'a xb'); tx.dataset.fit=MAXW-175;
+    track(sc,tx,io(semaAt(i)+0.08,b3,{d:0,dx:-80}));
+  });
+  // compás 5: no es mi opinión
+  const o1=T(sc,`left:${X0}px;top:360px;font-size:110px;color:${C.carbon}`,'No es','a xb');
+  const o2=T(sc,`left:${X0}px;top:480px;font-size:110px;color:${C.carbon}`,'mi opinión.','a xb'); o2.dataset.fit=MAXW;
+  track(sc,o1,io(b3,out,{d:120}));
+  track(sc,o2,io(b3+BEAT/4,out,{d:120}));
+  const ul=line(sc,X0,620,300,14,C.ocre); track(sc,ul,grow(b3+BEAT/2,out));
+  const u0=T(sc,`left:${X0}px;top:760px;font-size:56px;color:${C.carbon}`,'Es lo que usan con','a md');
+  track(sc,u0,io(bt(5,3),out,{d:70}));
+  ['ATLETAS DE ALTO','RENDIMIENTO.'].forEach((w,i)=>{
+    const e=blk(sc,X0,850+i*140,92,w,{bg:C.olivo,fg:C.hueso,cut:28,pad:'18px 40px 20px 26px'});
+    track(sc,e,io(bt(5,3)+BEAT/4+i*BEAT/4,out,{d:0,dx:-200,f:2.8,z:0.7}));
+  });
+}
+
+/* =====================================================================
+   3 · GRUPO A (compases 6–11)
+   ===================================================================== */
+const SIX=[['Creatina','Fuerza y esfuerzos cortos'],['Cafeína','Varios deportes'],['Beta-alanina','Esfuerzos de 1 a 4 min'],['Bicarbonato','Intensos y cortos'],['Nitratos','Jugo de betabel'],['Glicerol','Hidratación en calor']];
+const sixAt=i=>bt(7)+BEAT/2+i*BEAT/2;
+const FOOD=['PROTEÍNA','BEBIDAS DEPORTIVAS','GELES','ELECTROLITOS'];
+const MED=['HIERRO','VITAMINA D','CALCIO','ZINC','FOLATO'];
+const medAt=i=>bt(10)+BEAT/2+i*BEAT/4;
+{
+  const sc=S.grpA, a=sc.a, out=sc.b;
+  groupHeader(sc,'A','GRUPO A · RENDIMIENTO','Evidencia fuerte');
+  // compás 6
+  const e1=T(sc,`left:${X0}px;top:600px;font-size:140px;color:${C.olivo};letter-spacing:-3px`,'EVIDENCIA','a xb'); e1.dataset.fit=MAXW;
+  const e2=T(sc,`left:${X0}px;top:750px;font-size:140px;color:${C.olivo};letter-spacing:-3px`,'FUERTE,','a xb');
+  track(sc,e1,io(a+BEAT/2,bt(7),{d:140}));
+  track(sc,e2,io(a+BEAT/2+BEAT/4,bt(7),{d:140}));
+  const e3=T(sc,`left:${X0}px;top:960px;font-size:58px;color:${C.carbon};line-height:1.3`,'pero en situaciones<br><span class="xb">específicas.</span>','a md');
+  track(sc,e3,io(bt(6,3)+BEAT/2,bt(7),{d:60}));
+  // compases 7–8: los 6
+  const h=T(sc,`left:${X0}px;top:580px;font-size:64px;color:${C.carbon}`,'Los <span style="color:'+C.olivo+'">6</span> de rendimiento','a xb'); h.dataset.fit=MAXW;
+  track(sc,h,io(bt(7),bt(9),{d:70}));
+  rows(sc,SIX,700,112,bt(7)+BEAT/2,BEAT/2,bt(9));
+  // compás 9: también entran
+  const t0=T(sc,`left:${X0}px;top:580px;font-size:64px;color:${C.carbon}`,'También entran:','a xb');
+  track(sc,t0,io(bt(9),bt(10),{d:70}));
+  FOOD.forEach((w,i)=>{
+    const e=blk(sc,X0,700+i*135,66,w,{bg:C.olivo,fg:C.hueso,cut:24,pad:'18px 40px 18px 26px'});
+    track(sc,e,io(bt(9)+BEAT/4+i*BEAT/4,bt(10),{d:0,dx:-200,f:2.8,z:0.7}));
+  });
+  const t1=T(sc,`left:${X0}px;top:1270px;font-size:38px;color:${C.gris}`,'Comida deportiva: práctica, no mágica.','a md'); t1.dataset.fit=MAXW;
+  track(sc,t1,io(bt(9,3)+BEAT/2,bt(10),{d:40}));
+  // compás 10: los médicos
+  const m0=T(sc,`left:${X0}px;top:580px;font-size:64px;color:${C.carbon}`,'Y los médicos:','a xb');
+  track(sc,m0,io(bt(10),bt(11),{d:70}));
+  const wrap=T(sc,`left:${X0}px;top:690px;width:${MAXW}px;display:flex;flex-wrap:wrap;gap:22px;white-space:normal`,'');
+  MED.forEach((w,i)=>{
+    const c=document.createElement('div');c.className='chip xb';
+    c.style.cssText=`padding:18px 26px;border:5px solid ${C.olivo};color:${C.olivo};font-size:44px`;
+    c.textContent=w; wrap.appendChild(c);
+    track(sc,c,io(medAt(i),bt(11),{d:0,s0:0.3,f:3,z:0.55}));
+  });
+  const m1=T(sc,`left:${X0}px;top:990px;font-size:56px;color:${C.carbon}`,'Solo si tienes una','a md');
+  track(sc,m1,io(bt(10,3),bt(11),{d:60}));
+  const m2=T(sc,`left:${X0}px;top:1065px;font-size:110px;color:${C.carbon}`,'DEFICIENCIA.','a xb'); m2.dataset.fit=MAXW;
+  track(sc,m2,io(bt(10,3)+BEAT/4,bt(11),{d:120}));
+  const m3=blk(sc,X0,1230,52,'Primero, laboratorios.',{bg:C.ocre,fg:C.carbon,cut:22,pad:'16px 36px 16px 24px'});
+  track(sc,m3,io(bt(10,4),bt(11),{d:0,dx:-160,f:2.8,z:0.7}));
+  // compás 11: evidencia fuerte ≠ todos
+  const q1=T(sc,`left:${X0}px;top:590px;font-size:104px;color:${C.olivo}`,'EVIDENCIA FUERTE','a xb'); q1.dataset.fit=MAXW;
+  track(sc,q1,io(bt(11),out,{d:120}));
+  const neq=T(sc,`left:${X0}px;top:700px;font-size:240px;color:${C.ocre}`,'≠','a xb'); neq.style.transformOrigin='20% 55%';
+  track(sc,neq,io(bt(11)+BEAT/2,out,{d:0,s0:0.2,f:3,z:0.5}));
+  const q2=T(sc,`left:${X0}px;top:960px;font-size:96px;color:${C.carbon}`,'TODOS LO TIENEN','a xb'); q2.dataset.fit=MAXW;
+  const q3=T(sc,`left:${X0}px;top:1070px;font-size:96px;color:${C.carbon}`,'QUE TOMAR.','a xb');
+  track(sc,q2,io(bt(11,3),out,{d:110}));
+  track(sc,q3,io(bt(11,3)+BEAT/4,out,{d:110}));
+  const q4=T(sc,`left:${X0}px;top:1225px;font-size:38px;color:${C.gris}`,'Depende de tu objetivo, tu deporte y la dosis.','a md'); q4.dataset.fit=MAXW;
+  track(sc,q4,io(bt(11,4),out,{d:40}));
+}
+
+/* =====================================================================
+   4 · BUCLE 1 (compás 12): grupo C y tu alacena
+   ===================================================================== */
+{
+  const sc=S.loop1, a=sc.a, out=sc.b;
+  const l0=T(sc,`left:${X0}px;top:350px;font-size:62px;color:${C.arena}`,'Hasta aquí, todo bien…','a md'); l0.dataset.fit=MAXW;
+  track(sc,l0,io(a,out,{d:70}));
+  const l1=T(sc,`left:${X0}px;top:470px;font-size:62px;color:${C.arena}`,'pero en el','a md');
+  track(sc,l1,io(a+BEAT/2,out,{d:70}));
+  const l2=T(sc,`left:${X0}px;top:550px;display:flex;align-items:center;gap:34px;color:${C.hueso}`,`<span class="xb" style="font-size:150px;letter-spacing:-3px">GRUPO</span>${gspan('C',150,true)}`);
+  track(sc,l2,io(a+BEAT/2+BEAT/4,out,{d:140}));
+  const k1=T(sc,`left:${X0}px;top:800px;font-size:58px;color:${C.arena};line-height:1.3`,'hay uno que probablemente<br>tienes en tu','a md'); k1.dataset.fit=MAXW;
+  track(sc,k1,io(bt(12,3),out,{d:70}));
+  const k2=T(sc,`left:${X0}px;top:960px;font-size:170px;color:${C.ocre};letter-spacing:-4px`,'ALACENA.','a xb'); k2.dataset.fit=MAXW;
+  track(sc,k2,io(bt(12,3)+BEAT/2,out,{d:140}));
+}
+
+/* =====================================================================
+   5 · GRUPO B (compases 13–15)
+   ===================================================================== */
+const STUDY=['ok','no','ok','?','no'];
+const studyAt=i=>bt(13,3)+i*BEAT/4;
+const BLIST=[['Omega 3','Aceite de pescado'],['Colágeno','Tejido conectivo'],['Multivitamínico','Uso general'],['Probióticos','Salud intestinal'],['Vitamina C','Antioxidante'],['Cúrcuma','Curcumina']];
+const bAt=i=>bt(14)+BEAT/4+i*BEAT/4;
+{
+  const sc=S.grpB, a=sc.a, out=sc.b;
+  groupHeader(sc,'B','GRUPO B · EMERGENTE','Evidencia emergente o mixta');
+  // compás 13: prometen
+  const p1=T(sc,`left:${X0}px;top:600px;font-size:150px;color:${C.carbon};letter-spacing:-3px`,'PROMETEN,','a xb'); p1.dataset.fit=MAXW;
+  track(sc,p1,io(a+BEAT/2,bt(14),{d:140}));
+  const p2=T(sc,`left:${X0}px;top:790px;font-size:56px;color:${C.carbon};line-height:1.3`,'pero los estudios<br><span class="xb">todavía no coinciden.</span>','a md');
+  track(sc,p2,io(bt(13,2)+BEAT/2,bt(14),{d:60}));
+  const sl=T(sc,`left:${X0}px;top:1000px;font-size:32px;letter-spacing:5px;color:${C.gris}`,'ESTUDIOS','a xb');
+  track(sc,sl,io(bt(13,3)-BEAT/4,bt(14),{d:30}));
+  STUDY.forEach((k,i)=>{
+    const sty=k==='ok'?`background:${C.olivo}`:k==='no'?`background:${C.carbon}`:`background:${C.piedra}`;
+    const html=k==='ok'?checkSvg(C.hueso,70):k==='no'?xSvg(C.hueso,64):`<span class="xb" style="font-size:80px;color:${C.carbon}">?</span>`;
+    const e=T(sc,`left:${X0+i*164}px;top:1060px;width:140px;height:140px;${sty};display:flex;align-items:center;justify-content:center`,html);
+    track(sc,e,io(studyAt(i),bt(14),{d:0,s0:0.2,f:3.2,z:0.5}));
+  });
+  // compás 14: lista
+  rows(sc,BLIST,580,112,bt(14)+BEAT/4,BEAT/4,bt(15));
+  // compás 15: en atletas
+  const c0=T(sc,`left:${X0}px;top:590px;font-size:56px;color:${C.carbon}`,'Con atletas, solo se usan','a md'); c0.dataset.fit=MAXW;
+  track(sc,c0,io(bt(15),out,{d:70}));
+  const c1=T(sc,`left:${X0}px;top:670px;font-size:108px;color:${C.carbon}`,'EN INVESTIGACIÓN','a xb'); c1.dataset.fit=MAXW;
+  track(sc,c1,io(bt(15)+BEAT/4,out,{d:120}));
+  const c2=T(sc,`left:${X0}px;top:800px;font-size:56px;color:${C.carbon}`,'o con','a md');
+  track(sc,c2,io(bt(15)+BEAT/2,out,{d:70}));
+  const c3=blk(sc,X0,880,78,'MONITOREO INDIVIDUAL.',{bg:C.olivo,fg:C.hueso,cut:26,pad:'18px 40px 20px 26px'});
+  track(sc,c3,io(bt(15)+BEAT/2+BEAT/4,out,{d:0,dx:-200,f:2.8,z:0.7}));
+  // gráfica de monitoreo que se dibuja
+  const gy=1060, gw=MAXW, gh=260;
+  const fr=T(sc,`left:${X0}px;top:${gy}px;width:${gw}px;height:${gh}px;border:5px solid ${C.piedra}`,'');
+  track(sc,fr,io(bt(15,3),out,{d:40}));
+  const pts=[0,0.55,0.12,0.4,0.25,0.7,0.35,0.5,0.62,0.45,0.78,0.6,0.85].map((v,i,arr)=>`${(i/(arr.length-1)*(gw-60)+30).toFixed(0)},${(gh-30-v*(gh-60)).toFixed(0)}`).join(' ');
+  const pl=T(sc,`left:${X0}px;top:${gy}px;width:${gw}px;height:${gh}px`,`<svg width="${gw}" height="${gh}"><polyline points="${pts}" fill="none" stroke="${C.ocre}" stroke-width="9" stroke-linejoin="miter"/></svg>`);
+  track(sc,pl,io(bt(15,3),out,{d:0}));
+  prop(sc,t=>{const p=expInOut(seg(t,bt(15,3),bt(15,4)+BEAT/2));pl.style.clipPath=`inset(0 ${((1-p)*100).toFixed(2)}% 0 0)`;});
+}
+
+/* =====================================================================
+   6 · BUCLE 2 (compás 16): el grupo D te puede salir caro
+   ===================================================================== */
+{
+  const sc=S.loop2, a=sc.a, out=sc.b;
+  const l0=T(sc,`left:${X0}px;top:350px;font-size:62px;color:${C.arena}`,'Y quédate al final:','a md');
+  track(sc,l0,io(a,out,{d:70}));
+  const l1=T(sc,`left:${X0}px;top:450px;display:flex;align-items:center;gap:30px;color:${C.hueso}`,`<span class="md" style="font-size:62px;color:${C.arena}">el</span><span class="xb" style="font-size:130px;letter-spacing:-3px">GRUPO</span>${gspan('D',130)}`);
+  track(sc,l1,io(a+BEAT/4,out,{d:140}));
+  const l2=T(sc,`left:${X0}px;top:670px;font-size:58px;color:${C.arena}`,'no es solo tirar tu dinero.','a md'); l2.dataset.fit=MAXW;
+  track(sc,l2,io(bt(16,2)+BEAT/2,out,{d:70}));
+  const k1=T(sc,`left:${X0}px;top:860px;font-size:92px;color:${C.hueso}`,'Te puede salir','a xb'); k1.dataset.fit=MAXW;
+  track(sc,k1,io(bt(16,3),out,{d:110}));
+  const k2=T(sc,`left:${X0-8}px;top:970px;font-size:250px;color:${C.ocre};letter-spacing:-8px`,'CARO.','a xb'); k2.dataset.fit=MAXW+10;
+  track(sc,k2,io(bt(16,3)+BEAT/2,out,{d:0,s0:0.4,f:3.2,z:0.45}));
+  k2.style.transformOrigin='20% 60%';
+}
+
+/* =====================================================================
+   7 · GRUPO C (compases 17–18)
+   ===================================================================== */
+const CLIST=[['BCAA',''],['HMB','Beta-hidroxi-beta-metilbutirato'],['Tirosina','Aminoácido'],['Vitamina E','Antioxidante']];
+const cAt=i=>bt(17)+BEAT/2+i*BEAT/4;
+const DROP=bt(18,2);
+{
+  const sc=S.grpC, a=sc.a, out=sc.b;
+  groupHeader(sc,'C','GRUPO C · SIN EVIDENCIA','Sin beneficio demostrado en atletas');
+  // compás 17
+  const rs=rows(sc,CLIST,580,112,bt(17)+BEAT/2,BEAT/4,bt(18),{ds:30});
+  // BCAA: el de tu alacena
+  const hl=T(sc,`left:${X0-20}px;top:583px;width:12px;height:106px;background:${C.ocre};transform-origin:50% 0`,'');
+  track(sc,hl,t=>({...io(bt(17,3),bt(18),{d:0})(t),sy:expOut(seg(t,bt(17,3),bt(17,3)+0.3))}));
+  const al=blk(sc,X0+MAXW-330,610,30,'¿EL DE TU ALACENA?',{bg:C.ocre,fg:C.carbon,cut:16,pad:'10px 26px 10px 16px',ls:2,fit:false});
+  track(sc,al,io(bt(17,3)+0.1,bt(18),{d:0,s0:0.3,f:3,z:0.55}));
+  // la descripción larga de HMB no cabe junto a la etiqueta; se queda en la fila
+  const n1=T(sc,`left:${X0}px;top:1090px;font-size:60px;color:${C.carbon};line-height:1.3`,'No han mostrado<br><span class="xb">beneficio en atletas.</span>','a md');
+  track(sc,n1,io(bt(17,4),bt(18),{d:60}));
+  // compás 18: varios bajaron del B al C
+  const v0=T(sc,`left:${X0}px;top:580px;font-size:64px;color:${C.carbon}`,'Varios estaban en el B…','a xb'); v0.dataset.fit=MAXW;
+  track(sc,v0,io(bt(18),out,{d:70}));
+  const BX=X0, BY=720, CX2=X0+600, CY=930, BS=200;
+  const bb=gbox(sc,'B',BX,BY,BS); track(sc,bb,io(bt(18),out,{d:0,s0:0.3,f:3,z:0.55}));
+  const cb=gbox(sc,'C',CX2,CY,BS); track(sc,cb,io(bt(18)+BEAT/4,out,{d:0,s0:0.3,f:3,z:0.55}));
+  // flecha diagonal
+  const ax0=BX+BS+30, ay0=BY+BS/2, ax1=CX2-30, ay1=CY+BS/2, alen=Math.hypot(ax1-ax0,ay1-ay0), ang=Math.atan2(ay1-ay0,ax1-ax0)*180/Math.PI;
+  const arr=T(sc,`left:${ax0}px;top:${ay0-5}px;width:${alen}px;height:10px;background:${C.carbon};transform-origin:0 50%`,'');
+  track(sc,arr,t=>({...io(bt(18)+BEAT/2,out,{d:0})(t),r:ang,sx:expOut(seg(t,bt(18)+BEAT/2,DROP))}));
+  const head=T(sc,`left:${ax1-34}px;top:${ay1-30}px;width:44px;height:60px;transform-origin:34px 30px`,`<svg width="44" height="60"><polygon points="0,0 44,30 0,60" fill="${C.carbon}"/></svg>`);
+  track(sc,head,t=>({...io(DROP-0.05,out,{d:0})(t),r:ang}));
+  // ficha que baja
+  const tk=T(sc,`left:${BX+40}px;top:${BY+60}px;width:120px;height:80px;background:${C.hueso};border:5px solid ${C.carbon};display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:2px`,'SUPLE','a xb');
+  track(sc,tk,t=>{
+    const m=expInOut(seg(t,DROP,DROP+0.7));
+    return {...io(bt(18)+BEAT/4,out,{d:0,s0:0.2})(t),x:m*(CX2-BX),y:m*(CY+BS+30-BY-60)-Math.sin(m*Math.PI)*120};
+  });
+  const v1=T(sc,`left:${X0}px;top:1290px;font-size:48px;color:${C.carbon};line-height:1.3`,'y con los estudios más nuevos,<br><span class="xb">bajaron.</span>','a md'); v1.dataset.fit=MAXW;
+  track(sc,v1,io(bt(18,3)+BEAT/2,out,{d:60}));
+}
+
+/* =====================================================================
+   8 · GRUPO D (compases 19–20)
+   ===================================================================== */
+const DLIST=[['Estimulantes','Efedrina, DMAA y similares'],['Prohormonas','DHEA, androstenediona'],['SARMs','Ostarina, ligandrol'],['“Boosters” de testo','Tribulus, maca*']];
+const MIX=['TRIBULUS','MACA','+ 8 MÁS'];
+{
+  const sc=S.grpD, a=sc.a, out=sc.b;
+  groupHeader(sc,'D','GRUPO D · RIESGO','Prohibidos o riesgo de contaminación');
+  // compás 19
+  const h=T(sc,`left:${X0}px;top:590px;font-size:96px;color:${C.carbon}`,'Estos, mejor no.','a xb'); h.dataset.fit=MAXW;
+  track(sc,h,io(a+BEAT/2,bt(20),{d:110}));
+  rows(sc,DLIST,760,120,bt(19,2)+BEAT/2,BEAT/2,bt(20),{fs:50,ds:30});
+  // compás 20: tribulus y maca
+  const t1=T(sc,`left:${X0}px;top:590px;font-size:84px;color:${C.carbon}`,'*Tribulus y maca','a xb'); t1.dataset.fit=MAXW;
+  track(sc,t1,io(bt(20),out,{d:100}));
+  const t2=T(sc,`left:${X0}px;top:700px;font-size:50px;color:${C.carbon};line-height:1.3`,'no están prohibidos por sí solos,<br>pero suelen venir en','a md'); t2.dataset.fit=MAXW;
+  track(sc,t2,io(bt(20)+BEAT/2,out,{d:60}));
+  const t3=blk(sc,X0,860,74,'MEZCLAS CONTAMINADAS.',{bg:C.ocre,fg:C.carbon,cut:26,pad:'18px 40px 20px 26px'});
+  track(sc,t3,io(bt(20,2)+BEAT/2,out,{d:0,dx:-200,f:2.8,z:0.7}));
+  // etiqueta de una mezcla
+  const fr=T(sc,`left:${X0}px;top:1030px;width:${MAXW}px;height:120px;border:5px solid ${C.carbon};display:flex;align-items:center;padding-left:26px;font-size:30px;letter-spacing:4px;color:${C.gris}`,'INGREDIENTES:','a xb');
+  track(sc,fr,io(bt(20,3),out,{d:40}));
+  const mx=T(sc,`left:${X0+270}px;top:1050px;display:flex;gap:16px`,'');
+  MIX.forEach((w,i)=>{
+    const last=i===MIX.length-1;
+    const e=document.createElement('div');e.className='chip xb';e.style.cssText=`padding:18px 20px;background:${last?C.ocre:C.piedra};color:${C.carbon};font-size:34px`;e.textContent=w;mx.appendChild(e);
+    track(sc,e,io(bt(20,3)+BEAT/4+i*BEAT/4,out,{d:0,s0:0.2,f:3,z:0.5}));
+  });
+}
+
+/* =====================================================================
+   9 · TRES FILTROS (compases 21–22)
+   ===================================================================== */
+const FILT=[['Primero la base','Comida, sueño y entrenamiento.'],['Que esté en el grupo A','Si no, rinde más en comida.'],['Un solo ingrediente','Sabes qué y cuánto tomas.']];
+const filtAt=[bt(21,3),bt(22),bt(22,3)];
+{
+  const sc=S.filt, a=sc.a, out=sc.b;
+  const tg=T(sc,`left:${X0}px;top:320px;font-size:36px;letter-spacing:6px;color:${C.carbon}`,'ANTES DE COMPRAR','a xb');
+  track(sc,tg,io(a,out,{dx:-60,d:0}));
+  const h1=T(sc,`left:${X0}px;top:390px;display:flex;align-items:baseline;gap:30px;color:${C.carbon}`,`<span class="xb" style="font-size:200px;color:${C.olivo};letter-spacing:-6px">3</span><span class="xb" style="font-size:130px">FILTROS</span>`);
+  h1.dataset.fit=MAXW;
+  track(sc,h1,io(a+BEAT/4,out,{d:140}));
+  FILT.forEach(([ti,sub],i)=>{
+    const y=680+i*230, at=filtAt[i];
+    const ln=line(sc,X0,y,MAXW,4,C.carbon); track(sc,ln,grow(at-BEAT/4,out));
+    const n=T(sc,`left:${X0}px;top:${y+40}px;font-size:80px;color:${C.olivo}`,'0'+(i+1),'a xb');
+    track(sc,n,io(at,out,{d:80}));
+    const t=T(sc,`left:${X0+150}px;top:${y+40}px;font-size:58px;color:${C.carbon}`,ti,'a xb'); t.dataset.fit=MAXW-150;
+    track(sc,t,io(at+BEAT/8,out,{d:0,dx:-80}));
+    const s=T(sc,`left:${X0+150}px;top:${y+122}px;font-size:40px;color:${C.carbon}`,sub,'a md'); s.dataset.fit=MAXW-150;
+    track(sc,s,io(at+BEAT/4,out,{d:0,dx:-80}));
+  });
+  const lnE=line(sc,X0,680+3*230,MAXW,4,C.carbon); track(sc,lnE,grow(bt(22,4),out));
+}
+
+/* =====================================================================
+   10 · PREGUNTA (compás 23)
+   ===================================================================== */
+{
+  const sc=S.preg, a=sc.a, out=sc.b;
+  const q0=T(sc,`left:${X0}px;top:360px;font-size:62px;color:${C.arena}`,'¿Quieres que te explique','a md'); q0.dataset.fit=MAXW;
+  track(sc,q0,io(a,out,{d:70}));
+  const q1=T(sc,`left:${X0}px;top:470px;font-size:140px;color:${C.hueso};letter-spacing:-3px`,'LOS 6 DEL','a xb'); q1.dataset.fit=MAXW;
+  track(sc,q1,io(a+BEAT/4,out,{d:140}));
+  const q2=T(sc,`left:${X0}px;top:630px;display:flex;align-items:center;gap:34px;color:${C.hueso}`,`<span class="xb" style="font-size:140px;letter-spacing:-3px">GRUPO</span>${gspan('A',140)}`);
+  track(sc,q2,io(a+BEAT/2,out,{d:140}));
+  const q3=T(sc,`left:${X0}px;top:870px;font-size:110px;color:${C.ocre}`,'uno por uno?','a xb'); q3.dataset.fit=MAXW;
+  track(sc,q3,io(bt(23,3),out,{d:120}));
+  // los 6 como fichas
+  SIX.forEach(([n],i)=>{
+    const e=T(sc,`left:${X0+(i%3)*275}px;top:${1060+Math.floor(i/3)*100}px;width:255px;height:80px;border:4px solid ${C.piedra};color:${C.arena};font-size:30px;display:flex;align-items:center;justify-content:center`,n,'a xb');
+    track(sc,e,io(bt(23,3)+BEAT/2+i*BEAT/8,out,{d:0,s0:0.3,f:3,z:0.55}));
+  });
+}
+
+/* =====================================================================
+   11 · CTA (compases 24–26): logo · comenta SEMÁFORO · siguiente parte
+   ===================================================================== */
+const WORD='SEMÁFORO';
+const typeAt=i=>bt(24,3)+BEAT/4+i*0.12;
+const TAP=bt(25,3);
+{
+  const sc=S.cta, a=sc.a, out=DUR+1, CX=540;
+  const LW=440, LH=Math.round(LW*1699/2400);
+  const logo=T(sc,`left:${CX-LW/2}px;top:${600-LH}px;width:${LW}px;height:${LH}px;transform-origin:50% 100%`,`__LOGO__`);
+  track(sc,logo,t=>{const e=spring(t-a,1.8,0.42);return {s:lerp(0.55,1,e),y:(1-e)*70,o:seg(t,a,a+0.05)};});
+  prop(sc,t=>{const c=expOut(seg(t,a,a+0.5))*(LW+LH+20);logo.style.clipPath=`polygon(0px ${LH}px,${c}px ${LH}px,0px ${LH-c}px)`;});
+  const hdl=T(sc,`left:0;top:660px;width:${2*CX}px;text-align:center;font-size:70px;color:${C.carbon}`,'@abrahamrdz.fit','a xb'); hdl.dataset.fit=760;
+  track(sc,hdl,io(bt(24)+BEAT,out,{d:70}));
+  // caja de comentario
+  const BW=760, BH=150, BX=CX-BW/2, BY=880;
+  const lab=T(sc,`left:0;top:${BY-70}px;width:${2*CX}px;text-align:center;font-size:42px;letter-spacing:6px;color:${C.carbon}`,'COMENTA','a xb');
+  track(sc,lab,io(bt(24,3),out,{d:40}));
+  const box=T(sc,`left:${BX}px;top:${BY}px;width:${BW}px;height:${BH}px;border:6px solid ${C.carbon};background:${C.hueso};${CUT(40)}`,'');
+  track(sc,box,t=>({s:spring(t-bt(24,3),2.4,0.5),o:seg(t,bt(24,3),bt(24,3)+0.05)}));
+  const txt=T(sc,`left:${BX+44}px;top:${BY+40}px;font-size:72px;color:${C.carbon};letter-spacing:4px`,'','a xb');
+  track(sc,txt,t=>({o:seg(t,bt(24,3),bt(24,3)+0.05)}));
+  const caret=T(sc,`left:0;top:${BY+34}px;width:8px;height:84px;background:${C.olivo}`,'');
+  track(sc,caret,t=>({o:(t>=bt(24,3)&&t<TAP)?((Math.floor((t-bt(24,3))/0.3)%2===0||t<typeAt(WORD.length-1)+0.1)?1:0):0}));
+  prop(sc,t=>{
+    let k=0; for(let i=0;i<WORD.length;i++) if(t>=typeAt(i)) k=i+1;
+    const s=WORD.slice(0,k);
+    if(txt.textContent!==s) txt.textContent=s;
+    caret.style.left=(BX+44+txt.offsetWidth+8)+'px';
+  });
+  const SB=118, SX=BX+BW-SB-16, SY=BY+16;
+  const sendIcon=`<svg width="60" height="60" viewBox="0 0 60 60"><polygon points="6,8 56,30 6,52 14,30" fill="${C.hueso}"/></svg>`;
+  const send=T(sc,`left:${SX}px;top:${SY}px;width:${SB}px;height:${SB}px;background:${C.olivo};display:flex;align-items:center;justify-content:center;${CUT(30)}`,sendIcon);
+  track(sc,send,t=>{
+    const e=spring(t-bt(25),2.6,0.5);
+    let press=0;
+    if(t>=TAP-0.06&&t<TAP) press=expOut(seg(t,TAP-0.06,TAP));
+    else if(t>=TAP) press=1-spring(t-TAP,3,0.32);
+    return {s:e*(1-0.1*press),o:seg(t,bt(25),bt(25)+0.05)};
+  });
+  prop(sc,t=>{
+    const on=t>=TAP, want=on?'B':'A';
+    if(send.dataset.l!==want){send.innerHTML=on?checkSvg(C.ocre,64):sendIcon;send.dataset.l=want;}
+    send.style.background=on?C.carbon:C.olivo;
+  });
+  const ring=T(sc,`left:${SX}px;top:${SY}px;width:${SB}px;height:${SB}px;border:6px solid ${C.olivo}`,'');
+  track(sc,ring,t=>{const p=seg(t,TAP,TAP+0.5);return {s:1+0.4*expOut(p),o:t>=TAP?(1-p):0};});
+  const cur=T(sc,`left:0;top:0;width:70px;height:96px`,`<svg width="70" height="96" viewBox="-4 -4 58 80"><path d="M0 0 L0 62 L15 49 L26 72 L37 67 L26 44 L46 44 Z" fill="${C.carbon}" stroke="${C.hueso}" stroke-width="4" stroke-linejoin="miter"/></svg>`);
+  const p0={x:900,y:1560}, p1={x:SX+SB/2-10,y:SY+SB/2-6};
+  track(sc,cur,t=>{
+    const m=expOut(seg(t,bt(25),bt(25)+0.7));
+    let s=1; if(t>=TAP-0.06&&t<TAP+0.25) s=1-0.18*(t<TAP?seg(t,TAP-0.06,TAP):1-seg(t,TAP,TAP+0.25));
+    const leave=expIn(seg(t,TAP+0.6,TAP+1.0));
+    return {x:lerp(p0.x,p1.x,m)+leave*500,y:lerp(p0.y,p1.y,m)+leave*900,s,o:seg(t,bt(25),bt(25)+0.05)*(1-seg(t,TAP+0.75,TAP+1.0))};
+  });
+  const f1=T(sc,`left:0;top:1100px;width:${2*CX}px;text-align:center;font-size:54px;color:${C.carbon};line-height:1.3`,'y armo la<br><span class="xb">siguiente parte.</span>','a md');
+  track(sc,f1,io(bt(25,4),out,{d:60}));
+  const tg=T(sc,`left:0;top:1290px;width:${2*CX}px;text-align:center;font-size:76px;color:${C.olivo}`,'Estructura primero.','a xb'); tg.dataset.fit=760;
+  track(sc,tg,io(bt(26)+BEAT/2,out,{d:80}));
+}
+
+/* ---------- ajuste de texto a la columna ---------- */
+function fitAll(){
+  document.querySelectorAll('[data-fit]').forEach(e=>{
+    const max=+e.dataset.fit; const root=e.closest('.sc');
+    const rd=root.style.display; root.style.display='block';
+    let fs=parseFloat(getComputedStyle(e).fontSize);
+    const kids=[...e.querySelectorAll('span')].map(s=>[s,parseFloat(getComputedStyle(s).fontSize)]);
+    const w0=e.style.width; e.style.width='max-content';
+    let k=1; for(let i=0;i<60&&e.offsetWidth>max+0.5;i++){k*=0.98;e.style.fontSize=(fs*k)+'px';kids.forEach(([s,f])=>{s.style.fontSize=(f*k)+'px';if(s.style.width){s.style.width=s.style.height=(parseFloat(s.dataset.w||(s.dataset.w=s.style.width))*k)+'px';}});}
+    e.style.width=w0; root.style.display=rd;
+  });
+}
+
+/* ---------- fondo con barrido a 45° ---------- */
+const bgA=document.getElementById('bgA'), bgB=document.getElementById('bgB'), bgE=document.getElementById('bgEdge'), bgEIn=document.getElementById('bgEdgeIn'), grid=document.getElementById('grid');
+function tri(c){return `polygon(0px 1920px,${c}px 1920px,0px ${1920-c}px)`;}
+function background(t){
+  let i=0; SCENES.forEach((s,k)=>{if(t>=s.a) i=k;});
+  const cur=SCENES[i], prev=SCENES[Math.max(0,i-1)];
+  const ease=p=>1-Math.pow(1-p,3), D=0.55, L=1080+1920+80;
+  const cAt=x=>(i===0?1:ease(seg(x,cur.a,cur.a+D)))*L, c=cAt(t);
+  const v=Math.abs(cAt(t+1/240)-cAt(Math.max(cur.a,t-1/240)))*120/Math.SQRT2;
+  bgA.style.background=prev.bg; bgB.style.background=cur.bg;
+  bgEIn.style.background=cur.bg===C.olivo?C.ocre:C.olivo;
+  bgB.style.clipPath=tri(c); bgEIn.style.clipPath=tri(Math.min(c+28,3100));
+  bgE.style.display=(c>=L)?'none':'block';
+  const bl=Math.min(18,v/700); bgE.style.filter=bl>0.6?`blur(${bl.toFixed(1)}px)`:'none';
+  const tn=window.__tn??t;
+  grid.style.transform=`translate(${(-(tn*6)%40).toFixed(2)}px,${(-(tn*10)%40).toFixed(2)}px)`;
+}
+
+/* ---------- seek ---------- */
+window.seek=function(tn){
+  tn=clamp(tn,0,DURN); window.__tn=tn;
+  const t=n2o(tn);
+  background(t);
+  SCENES.forEach(s=>{
+    const on=t>=s.a&&t<s.b;
+    s.root.style.display=on?'block':'none';
+    if(!on) return;
+    s.props.forEach(f=>f(t));
+    s.tracks.forEach(tr=>applyTrack(tr,t));
+  });
+  const z=1+0.07*expInOut(seg(t,bt(26),DUR));
+  cam.style.transform=`scale(${z.toFixed(4)})`;
+  return true;
+};
+window.showSafe=v=>{document.getElementById('safe').style.display=v?'block':'none';};
+window.META={DUR:DURN,BPM,BEAT,BAR,NBARS};
+window.ready=(async()=>{
+  await document.fonts.load('800 100px Montserrat'); await document.fonts.load('500 100px Montserrat'); await document.fonts.ready;
+  fitAll(); window.seek(0); return true;
+})();
+
+/* =====================================================================
+   BANDA SONORA (OfflineAudioContext) -> WAV base64
+   ===================================================================== */
+window.renderAudio=async function(){
+  const SR=48000, LEN=Math.ceil(DURN*SR);
+  const ctx=new OfflineAudioContext(2,LEN,SR);
+  let seed=7654321; const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296*2-1;};
+  const nb=ctx.createBuffer(1,SR*2,SR); const nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=rnd();
+  const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.ratio.value=3; comp.attack.value=0.004; comp.release.value=0.12; comp.knee.value=8;
+  const master=ctx.createGain(); master.gain.value=0.8;
+  const fade=ctx.createGain(); fade.gain.setValueAtTime(1,0); fade.gain.setValueAtTime(1,DURN-0.5); fade.gain.linearRampToValueAtTime(0,DURN);
+  master.connect(comp); comp.connect(fade); fade.connect(ctx.destination);
+  const bus=(g,pan=0)=>{const x=ctx.createGain();x.gain.value=g;const p=ctx.createStereoPanner();p.pan.value=pan;x.connect(p);p.connect(master);return x;};
+  const drums=bus(0.8), sfx=bus(1);
+  const noise=(t,dur,out)=>{const s=ctx.createBufferSource();s.buffer=nb;s.connect(out);s.start(Math.max(0,t),(t*7.3+10)%1,dur);return s;};
+  const env=(g,t,peak,att,dec)=>{t=Math.max(0,t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+att+dec);};
+  const ON=(o,t,d)=>{o.start(Math.max(0,t));o.stop(Math.max(0,t)+d);};
+
+  function kick(t,v=1){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+    o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(46,t+0.11);
+    env(g,t,0.95*v,0.002,0.34);o.connect(g);g.connect(drums);ON(o,t,0.4);
+    const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=2500;const gn=ctx.createGain();env(gn,t,0.18*v,0.001,0.012);
+    f.connect(gn);gn.connect(drums);noise(t,0.03,f);
+  }
+  function clap(t,v=1){
+    const f=ctx.createBiquadFilter();f.type='bandpass';f.frequency.value=1600;f.Q.value=0.9;const g=ctx.createGain();
+    g.gain.setValueAtTime(0.0001,t);
+    [0,0.011,0.022].forEach(d=>{g.gain.setValueAtTime(0.38*v,t+d);g.gain.exponentialRampToValueAtTime(0.06*v,t+d+0.009);});
+    g.gain.setValueAtTime(0.3*v,t+0.033);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);
+    f.connect(g);g.connect(drums);noise(t,0.22,f);
+  }
+  function hat(t,v=1,open=false){
+    const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=7500;const g=ctx.createGain();
+    env(g,t,0.13*v,0.001,open?0.16:0.035);f.connect(g);g.connect(drums);noise(t,open?0.2:0.06,f);
+  }
+  function bass(t,hz,v=1){
+    const o=ctx.createOscillator(),s=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();
+    o.type='sawtooth';s.type='sine';o.frequency.value=hz;s.frequency.value=hz;
+    lp.type='lowpass';lp.Q.value=3;lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(180,t+0.2);
+    env(g,t,0.2*v,0.006,0.24);o.connect(lp);s.connect(lp);lp.connect(g);g.connect(drums);ON(o,t,0.3);ON(s,t,0.3);
+  }
+  function whoosh(tEnd,v=1){
+    const t0=Math.max(0,tEnd-0.34), f=ctx.createBiquadFilter(),g=ctx.createGain(),p=ctx.createStereoPanner();
+    f.type='bandpass';f.Q.value=1.4;f.frequency.setValueAtTime(350,t0);f.frequency.exponentialRampToValueAtTime(4200,tEnd);f.frequency.exponentialRampToValueAtTime(900,tEnd+0.22);
+    g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(0.42*v,tEnd-0.01);g.gain.exponentialRampToValueAtTime(0.0001,tEnd+0.24);
+    p.pan.setValueAtTime(-0.6,t0);p.pan.linearRampToValueAtTime(0.6,tEnd+0.2);
+    f.connect(g);g.connect(p);p.connect(sfx);noise(t0,0.62,f);
+  }
+  function tick(t,hz=2400,v=1){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=hz;
+    env(g,t,0.2*v,0.001,0.035);o.connect(g);g.connect(sfx);ON(o,t,0.06);
+  }
+  function pop(t,v=1){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+    o.frequency.setValueAtTime(1150,t);o.frequency.exponentialRampToValueAtTime(260,t+0.07);
+    env(g,t,0.7*v,0.002,0.11);o.connect(g);g.connect(sfx);ON(o,t,0.15);
+    tick(t,3200,0.6);
+  }
+  function boom(t,v=1){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(38,t+0.5);
+    env(g,t,0.8*v,0.003,1.4);o.connect(g);g.connect(sfx);ON(o,t,1.5);
+  }
+  // groove
+  const notes=[82.41,82.41,65.41,73.42];
+  for(let n=1;n<=NBARS;n++){
+    for(let b=1;b<=4;b++){
+      const t=o2n(bt(n,b));
+      if(n===NBARS){ if(b===1){kick(t);boom(t,0.7);hat(t,0.8,true);} continue; }
+      const loop=(n===12||n===16);      // bucles: más vacío para que se sienta el suspenso
+      if(!(loop&&(b===2||b===4))) kick(t, n===1&&b===1?1.1:1);
+      if(n>=2&&(b===2||b===4)) clap(t, n>=24?0.8:loop?0.6:1);
+      hat(t+BEAT/2,1,b===4&&n%2===0);
+      if(n>=2&&!loop) hat(t+BEAT/4,0.45), hat(t+3*BEAT/4,0.45);
+      if(n>=2) bass(t+BEAT/2,notes[(n-2)%4], loop?0.7:1);
+    }
+  }
+  // ---------- efectos ----------
+  const ir=ctx.createBuffer(2,Math.floor(SR*1.6),SR);
+  for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++) d[i]=rnd()*Math.pow(1-i/d.length,3.2);}
+  const verb=ctx.createConvolver();verb.buffer=ir;const vret=ctx.createGain();vret.gain.value=0.32;verb.connect(vret);vret.connect(master);
+  const out=(node,send=0)=>{node.connect(sfx);if(send>0){const g=ctx.createGain();g.gain.value=send;node.connect(g);g.connect(verb);}};
+  const N={E5:659.26,G5:783.99,A5:880,B5:987.77,D6:1174.66,E6:1318.51,G6:1567.98,A6:1760,B4:493.88,E4:329.63};
+  const PENTA=[N.E5,N.G5,N.A5,N.B5,N.D6,N.E6,N.G6,N.A6];
+  function impact(t,v=1,hz=55){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.setValueAtTime(hz*2.4,t);o.frequency.exponentialRampToValueAtTime(hz,t+0.09);
+    env(g,t,0.6*v,0.002,0.26);o.connect(g);out(g);ON(o,t,0.32);
+    const f=ctx.createBiquadFilter();f.type='lowpass';f.frequency.value=1400;const gn=ctx.createGain();env(gn,t,0.45*v,0.001,0.045);
+    f.connect(gn);out(gn,0.15);noise(t,0.07,f);
+  }
+  function popS(t,hz=N.E5,v=1){
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';
+    o.frequency.setValueAtTime(hz*1.7,t);o.frequency.exponentialRampToValueAtTime(hz,t+0.035);
+    env(g,t,0.32*v,0.002,0.09);o.connect(g);out(g,0.12);ON(o,t,0.13);
+  }
+  function blip(t,hz,v=1){
+    [[1,0.28,0.22],[4,0.08,0.05]].forEach(([m,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz*m;
+      env(g,t,a*v,0.002,d);o.connect(g);out(g,0.25);ON(o,t,d+0.05);});
+  }
+  function ding(t,hz=N.E6,v=1){
+    [[1,0.22,1.1],[2.76,0.08,0.45],[5.4,0.04,0.2]].forEach(([m,a,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.value=hz*m;
+      env(g,t,a*v,0.002,d);o.connect(g);out(g,0.45);ON(o,t,d+0.05);});
+  }
+  const chime=(t,notes,v=1,gap=0.06)=>notes.forEach((hz,i)=>ding(t+i*gap,hz,v));
+  function swish(t,dur=0.35,v=1,up=true){
+    const f=ctx.createBiquadFilter(),g=ctx.createGain();f.type='bandpass';f.Q.value=2;
+    f.frequency.setValueAtTime(up?600:5000,t);f.frequency.exponentialRampToValueAtTime(up?6000:500,t+dur);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.22*v,t+dur*0.35);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    f.connect(g);out(g);noise(t,dur+0.02,f);
+  }
+  const zip=(t,v=1)=>swish(t,0.09,v,true);
+  function click(t,v=1){
+    const f=ctx.createBiquadFilter();f.type='highpass';f.frequency.value=3500;const g=ctx.createGain();env(g,t,0.35*v,0.0005,0.012);
+    f.connect(g);out(g);noise(t,0.02,f);
+  }
+  function buzz(t,v=1){ // ✗ / alerta
+    const o=ctx.createOscillator(),lp=ctx.createBiquadFilter(),g=ctx.createGain();o.type='square';o.frequency.value=110;
+    lp.type='lowpass';lp.frequency.value=900;env(g,t,0.12*v,0.003,0.16);o.connect(lp);lp.connect(g);out(g);ON(o,t,0.2);
+  }
+  function drop(t,v=1){ // ficha que baja
+    const o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(900,t);o.frequency.exponentialRampToValueAtTime(180,t+0.55);
+    env(g,t,0.16*v,0.01,0.55);o.connect(g);out(g,0.2);ON(o,t,0.6);
+  }
+  const tagIn=t=>{click(t,0.8);zip(t,0.5);};
+
+  {const W=f=>(t,...a)=>f(o2n(t),...a);
+   impact=W(impact);popS=W(popS);blip=W(blip);ding=W(ding);swish=W(swish);click=W(click);
+   whoosh=W(whoosh);pop=W(pop);boom=W(boom);buzz=W(buzz);drop=W(drop);}
+  // transiciones
+  SCENES.slice(1).forEach(s=>whoosh(s.a,1));
+  [bt(2),bt(4),bt(5),bt(7),bt(9),bt(10),bt(11),bt(14),bt(15),bt(18),bt(20),bt(22)].forEach(t=>whoosh(t,0.45));
+  whoosh(bt(25)+0.35,0.3);
+
+  // 1 · gancho
+  tagIn(0.02);
+  [[0.05,1,55],[0.05+BEAT/4,0.85,62],[0.05+BEAT/2,0.95,49]].forEach(([d,v,hz])=>impact(d,v,hz));
+  ding(0.05+BEAT/2+0.02,N.E6,0.8);
+  ['A','B','C','D'].forEach((_,i)=>blip(bt(1,3)+i*BEAT/4,PENTA[i*2]));
+  swish(BEAT,0.4,0.5);
+  popS(bt(2),N.E5); popS(bt(2)+BEAT/8,N.G5,0.7); impact(bt(2)+BEAT/4,1,50);
+  impact(bt(2)+BEAT/2,0.8,62); pop(bt(2,2)+BEAT/2,0.7); impact(bt(2,3)+BEAT/2,0.8); ding(bt(2,3)+BEAT/2+0.02,N.E6,0.7);
+  // 2 · intro
+  impact(bt(3),0.8); popS(bt(3)+BEAT/2,N.G5); impact(bt(3)+BEAT,1.1,45); impact(bt(3)+BEAT+BEAT/4,0.8,62); popS(bt(3,3)+BEAT/2,N.A5,0.6);
+  popS(bt(4),N.E5); impact(bt(4)+BEAT/4,1,50);
+  SEMA.forEach((_,i)=>{blip(semaAt(i),PENTA[i*2],1);i===3&&buzz(semaAt(i)+0.05,0.8);});
+  impact(bt(5),0.9); impact(bt(5)+BEAT/4,0.9,62); swish(bt(5)+BEAT/2,0.4,0.6); ding(bt(5)+BEAT/2+0.04,N.E6,0.7);
+  popS(bt(5,3),N.G5); for(let i=0;i<2;i++){zip(bt(5,3)+BEAT/4+i*BEAT/4-0.04,0.4);impact(bt(5,3)+BEAT/4+i*BEAT/4,0.6,60+i*6);}
+  // 3 · grupo A
+  tagIn(bt(6)); pop(bt(6),0.7); impact(bt(6)+BEAT/2,1,50); impact(bt(6)+BEAT/2+BEAT/4,0.9,55); popS(bt(6,3)+BEAT/2,N.A5);
+  popS(bt(7),N.E5);
+  SIX.forEach((_,i)=>{zip(sixAt(i)-0.04,0.35);blip(sixAt(i),PENTA[i],0.9);});
+  popS(bt(9),N.E5); FOOD.forEach((_,i)=>{zip(bt(9)+BEAT/4+i*BEAT/4-0.04,0.4);impact(bt(9)+BEAT/4+i*BEAT/4,0.5,60+i*5);}); popS(bt(9,3)+BEAT/2,N.G5,0.6);
+  popS(bt(10),N.E5); MED.forEach((_,i)=>popS(medAt(i),PENTA[i+1],0.9));
+  popS(bt(10,3),N.G5); impact(bt(10,3)+BEAT/4,1,50); zip(bt(10,4)-0.04,0.5); ding(bt(10,4)+0.02,N.E6,0.6);
+  impact(bt(11),0.9); pop(bt(11)+BEAT/2,0.8); ding(bt(11)+BEAT/2+0.03,N.B5,0.6);
+  impact(bt(11,3),0.9); impact(bt(11,3)+BEAT/4,0.9,55); popS(bt(11,4),N.A5,0.6);
+  // 4 · bucle 1
+  popS(bt(12),N.E5); popS(bt(12)+BEAT/2,N.G5); impact(bt(12)+BEAT/2+BEAT/4,1.1,45);
+  popS(bt(12,3),N.A5,0.8); impact(bt(12,3)+BEAT/2,1.1,45); ding(bt(12,3)+BEAT/2+0.03,N.E6,0.9);
+  // 5 · grupo B
+  tagIn(bt(13)); pop(bt(13),0.7); impact(bt(13)+BEAT/2,1,50); popS(bt(13,2)+BEAT/2,N.G5);
+  STUDY.forEach((k,i)=>{ if(k==='ok') blip(studyAt(i),N.E6,0.9); else if(k==='no') buzz(studyAt(i),1); else popS(studyAt(i),N.B4,0.8); });
+  BLIST.forEach((_,i)=>{zip(bAt(i)-0.04,0.35);blip(bAt(i),PENTA[i],0.85);});
+  popS(bt(15),N.E5); impact(bt(15)+BEAT/4,1,50); popS(bt(15)+BEAT/2,N.G5,0.7); zip(bt(15)+BEAT/2+BEAT/4-0.04,0.5); impact(bt(15)+BEAT/2+BEAT/4,0.6,60);
+  swish(bt(15,3),1.4,0.4); popS(bt(15,3),N.E4,0.7);
+  // 6 · bucle 2
+  popS(bt(16),N.E5); impact(bt(16)+BEAT/4,1,50); pop(bt(16)+BEAT/4+0.08,0.6); popS(bt(16,2)+BEAT/2,N.G5,0.7);
+  impact(bt(16,3),0.9,62); boom(bt(16,3)+BEAT/2,0.8); impact(bt(16,3)+BEAT/2,1.2,42); buzz(bt(16,3)+BEAT/2,0.7);
+  // 7 · grupo C
+  tagIn(bt(17)); pop(bt(17),0.7);
+  CLIST.forEach((_,i)=>{zip(cAt(i)-0.04,0.35);blip(cAt(i),PENTA[i+1],0.85);});
+  swish(bt(17,3),0.3,0.5); pop(bt(17,3)+0.1,0.7); ding(bt(17,3)+0.12,N.E6,0.6); popS(bt(17,4),N.G5);
+  popS(bt(18),N.E5); pop(bt(18),0.6); pop(bt(18)+BEAT/4,0.6); swish(bt(18)+BEAT/2,0.5,0.5);
+  drop(DROP); impact(DROP+0.7,0.9,49); popS(bt(18,3)+BEAT/2,N.A5,0.7);
+  // 8 · grupo D
+  tagIn(bt(19)); pop(bt(19),0.7); buzz(bt(19)+0.05,0.6); impact(bt(19)+BEAT/2,1,50);
+  DLIST.forEach((_,i)=>{const t=bt(19,2)+BEAT/2+i*BEAT/2;zip(t-0.04,0.4);impact(t,0.5,60+i*5);buzz(t+0.02,0.35);});
+  impact(bt(20),0.9); popS(bt(20)+BEAT/2,N.G5); zip(bt(20,2)+BEAT/2-0.04,0.5); impact(bt(20,2)+BEAT/2,1,50); buzz(bt(20,2)+BEAT/2+0.02,0.7);
+  MIX.forEach((_,i)=>i<2?popS(bt(20,3)+BEAT/4+i*BEAT/4,PENTA[i+2],0.8):(pop(bt(20,3)+BEAT/4+i*BEAT/4,0.8),buzz(bt(20,3)+BEAT/4+i*BEAT/4,0.6)));
+  // 9 · filtros
+  tagIn(bt(21)); impact(bt(21)+BEAT/4,1,50); popS(bt(21)+BEAT/4,N.B4);
+  filtAt.forEach((t,i)=>{swish(t-BEAT/4,0.3,0.4);impact(t,0.8,60-i*5);blip(t+BEAT/8,PENTA[i*2+1]);});
+  swish(bt(22,4),0.3,0.4); ding(bt(22,4)+0.3,N.E6,0.6);
+  // 10 · pregunta
+  popS(bt(23),N.E5); impact(bt(23)+BEAT/4,1,50); impact(bt(23)+BEAT/2,1,45); ding(bt(23)+BEAT/2+0.03,N.E6,0.7);
+  impact(bt(23,3),0.8,62); SIX.forEach((_,i)=>blip(bt(23,3)+BEAT/2+i*BEAT/8,PENTA[i],0.6));
+  // 11 · CTA
+  boom(bt(24),0.6); swish(bt(24),0.5,0.9); chime(bt(24)+0.05,[N.E5,N.B5,N.E6],0.8,0.07);
+  popS(bt(24)+BEAT,N.G5); click(bt(24)+BEAT,0.5);
+  popS(bt(24,3),N.E4,1.2); click(bt(24,3),0.5);
+  for(let i=0;i<WORD.length;i++){click(typeAt(i),0.9);tick(o2n(typeAt(i)),2000+i*120,0.5);}
+  popS(bt(25),N.A5,0.8);
+  click(TAP-0.04,1); pop(TAP,1); chime(TAP+0.06,[N.B5,N.E6],1,0.08);
+  popS(bt(25,4),N.A5);
+  impact(bt(26)+BEAT/2,0.8); chime(bt(26)+BEAT/2+0.03,[N.E5,N.G5,N.B5,N.E6],0.7,0.05);
+
+  const buf=await ctx.startRendering();
+  const L=buf.getChannelData(0),R=buf.getChannelData(1);let pk=0;for(let i=0;i<L.length;i++){pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));}
+  const gain=pk>0?0.891/pk:1, n=L.length, ab=new ArrayBuffer(44+n*4), dv=new DataView(ab);
+  const ws=(o,s)=>{for(let i=0;i<s.length;i++) dv.setUint8(o+i,s.charCodeAt(i));};
+  ws(0,'RIFF');dv.setUint32(4,36+n*4,true);ws(8,'WAVE');ws(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,2,true);
+  dv.setUint32(24,SR,true);dv.setUint32(28,SR*4,true);dv.setUint16(32,4,true);dv.setUint16(34,16,true);ws(36,'data');dv.setUint32(40,n*4,true);
+  for(let i=0;i<n;i++){dv.setInt16(44+i*4,Math.round(clamp(L[i]*gain,-1,1)*32767),true);dv.setInt16(46+i*4,Math.round(clamp(R[i]*gain,-1,1)*32767),true);}
+  const u8=new Uint8Array(ab);let bin='';for(let i=0;i<u8.length;i+=0x8000) bin+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));
+  return btoa(bin);
+};
+</script>
+</body>
+</html>
