@@ -8,7 +8,7 @@
 |---|---|---|
 | 0.0–2.4 s | Enero | ENTRENAMIENTO PRESENCIAL · LISTA DE ESPERA ABIERTA · ENERO 2027 · Aparta tu lugar desde hoy y arranca el año entrenando con plan. |
 | 2.4–4.8 | Nuevos horarios (carbón) | Más espacios en la MAÑANA y NOCHE · Escríbeme y armamos el que te acomode · Arrancas el lunes 4 de enero |
-| 4.8–7.2 | Incluye | Valoración inicial · Programa personalizado · Corrección de técnica · Ajuste cada 4 semanas · Sesiones de 1 hora, Smart Fit Plaza Real, Monterrey |
+| 4.8–7.2 | Incluye (versión de 15 s) | Valoración inicial · Programa personalizado · Corrección de técnica · Ajuste cada 4 semanas. En la versión con voz: TU PLANEACIÓN se vería así: ejercicios que sí te gustan · monitoreo continuo · progresión con propósito · ¿No sabes entrenar? Aprendes sin miedo y sin sentirte desorientado. |
 | 7.2–12.0 | Diciembre | ¿Quieres empezar ya? DICIEMBRE · horarios disponibles por día y hora · Sin sesiones: 14, 24, 25, 29, 30 y 31 |
 | 12.0–15.0 | CTA | Escríbeme por DM: "ENERO" (apartas enero) · "PRESENCIAL" (empiezas este mes) · CUPOS LIMITADOS · @abrahamrdz.fit |
 
@@ -36,7 +36,7 @@ OUT=../historia-enero-y-diciembre.mp4 node render.js full 4
 - **Duración:** 26.8 s, porque tu voz dura 25.3 s y no se aceleró. Instagram acepta historias de hasta 60 s en un solo cuadro.
 - **Voz natural:** sin reducción de ruido, porque tu grabación ya viene limpia. Solo lleva un filtro de graves suave, un pequeño recorte en 250 Hz, compresión ligera (2:1) y nivel a −16 LUFS.
 - **Música y efectos:** más bajos (−14 dB). La música baja de forma gradual cuando hablas, sin "bombeo". Los efectos son pocos y suaves.
-- **Animaciones:** cada texto entra cuando lo dices: "enero", "mañana", "noche", cada punto de "Incluye", "ENERO" y "PRESENCIAL". Cada escena tiene un acercamiento lento de cámara para que no se quede quieta.
+- **Animaciones:** cada texto entra cuando lo dices: "enero", "mañana", "noche", cada punto de "Tu planeación", "ENERO" y "PRESENCIAL". Cada escena tiene un acercamiento lento de cámara para que no se quede quieta.
 - **Tiempos:** están en segundos de la voz (objeto `V` en `fuente/src.html`). Escenas: enero 0.0 · horarios 6.45 · incluye 12.0 · diciembre 18.25 · CTA 21.4.
 - **Para regenerarla:** `node build.js && node render.js audio && OUT=out/video-musica.mp4 node render.js full 4`, luego se mezcla con `voz-limpia.m4a` (música −14 dB con sidechain suave a la voz).
 - **Versión de 15 s sin voz:** su código quedó en `fuente/src-15s.html`. Para regenerarla, cópialo como `src.html`.

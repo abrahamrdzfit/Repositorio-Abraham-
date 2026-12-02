@@ -238,13 +238,18 @@ const V={
   track(sc,st,t=>({...io(V.lunes,out,{d:0,s0:0.3,f:3,z:0.55})(t)}));
 }
 
-/* 3 · INCLUYE */
+/* 3 · TU PLANEACIÓN */
 {
   const sc=S.inc, out=sc.b;
-  const tg=blk(sc,X0,300,44,'INCLUYE',{bg:C.carbon,fg:C.hueso,ls:10,cut:20,pad:'16px 40px 16px 30px',fit:false});
+  const tg=blk(sc,X0,290,40,'TU PLANEACIÓN',{bg:C.carbon,fg:C.hueso,ls:10,cut:20,pad:'16px 40px 16px 30px',fit:false});
   track(sc,tg,io(V.inc,out,{dx:-80,d:0}));
-  ['Valoración inicial','Programa personalizado','Corrección de técnica','Ajuste cada 4 semanas'].forEach((w,i)=>checkRow(sc,X0,440+i*150,w,[V.r1,V.r2,V.r3,V.r4][i],out,58));
-  const ft=T(sc,`left:${X0}px;top:1080px;font-size:38px;color:${C.gris};line-height:1.35`,'Sesiones de 1 hora<br>Smart Fit Plaza Real · Monterrey','a md');
+  const hd=T(sc,`left:${X0}px;top:390px;font-size:84px;color:${C.carbon};letter-spacing:-2px`,'se vería así:','a xb');
+  track(sc,hd,io(V.inc+0.15,out,{d:90}));
+  ['Ejercicios que sí te gustan','Monitoreo continuo','Progresión con propósito'].forEach((w,i)=>checkRow(sc,X0,540+i*140,w,[V.r1,V.r2,V.r3][i],out,56));
+  const bx=T(sc,`left:${X0}px;top:${960}px;width:${MAXW}px;padding:34px 40px;background:${C.olivo};color:${C.hueso};white-space:normal;line-height:1.3;${CUT(34)}`,
+    `<div class="xb" style="font-size:52px;color:${C.ocre}">¿No sabes entrenar?</div><div class="md" style="font-size:46px;margin-top:10px">Aprendes <span class="xb">sin miedo</span> y sin sentirte <span class="xb">desorientado.</span></div>`,'a');
+  track(sc,bx,io(V.r4,out,{d:0,dx:-220,f:2.8,z:0.7}));
+  const ft=T(sc,`left:${X0}px;top:1290px;font-size:36px;color:${C.gris}`,'Sesiones de 1 hora · Smart Fit Plaza Real · Monterrey','a md'); ft.dataset.fit=MAXW;
   track(sc,ft,io(V.sede,out,{d:40}));
 }
 
