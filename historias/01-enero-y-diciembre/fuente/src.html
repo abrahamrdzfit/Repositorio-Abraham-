@@ -38,7 +38,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:500;color:#1B2013;-webkit-f
 <script>
 'use strict';
 /* ---------- tiempo ---------- */
-const BPM=100, BEAT=60/BPM, BAR=4*BEAT, NBARS=6, DUR=15.0; // historia de 15 s
+const BPM=100, BEAT=60/BPM, BAR=4*BEAT, NBARS=12, DUR=26.8; // historia con voz, tiempos en segundos de la voz
 const bt=(n,b=1)=>(n-1)*BAR+(b-1)*BEAT;           // compás n, tiempo b (1-indexado)
 const C={carbon:'#1B2013',olivo:'#384210',piedra:'#A39C87',ocre:'#C4882F',arena:'#EDE8DE',hueso:'#FBFAF7',gris:'#5E5B4E'};
 const X0=90, MAXW=900;                             // columna de contenido (zona segura: x<930, 250<y<1500)
@@ -48,7 +48,7 @@ const X0=90, MAXW=900;                             // columna de contenido (zona
    (igual que en el reel 1) y todo se reacomoda solo. */
 // Tiempos de la versión con voz: cada compás empieza (al medio tiempo más cercano) cuando la voz dice esa parte.
 const VOZ=[0,6.48,12.04,18.32,19.9,21.43];
-const USE_VOZ=true, DUR_VOZ=26.8;
+const USE_VOZ=false, DUR_VOZ=26.8;
 let NEW=USE_VOZ?VOZ.map(v=>Math.round(v/(BEAT/2))*(BEAT/2)).map(v=>+v.toFixed(3)):[...Array(NBARS)].map((_,k)=>+(k*BAR).toFixed(3));
 let DURN=USE_VOZ?DUR_VOZ:DUR;
 const H1=1.95, H2=2.15, TAIL=0.25;
@@ -86,11 +86,11 @@ function spring(dt,f=2.6,z=0.62){
 /* ---------- escenas ---------- */
 const cam=document.getElementById('cam');
 const SCENES=[
-  {id:'enero', a:bt(1), b:bt(2), bg:C.arena},
-  {id:'hor',   a:bt(2), b:bt(3), bg:C.carbon},
-  {id:'inc',   a:bt(3), b:bt(4), bg:C.hueso},
-  {id:'dic',   a:bt(4), b:bt(6), bg:C.arena},
-  {id:'cta',   a:bt(6), b:DUR+1, bg:C.hueso},
+  {id:'enero', a:0,     b:6.45,  bg:C.arena},
+  {id:'hor',   a:6.45,  b:12.0,  bg:C.carbon},
+  {id:'inc',   a:12.0,  b:18.25, bg:C.hueso},
+  {id:'dic',   a:18.25, b:21.4,  bg:C.arena},
+  {id:'cta',   a:21.4,  b:DUR+1, bg:C.hueso},
 ];
 SCENES.forEach(s=>{s.root=document.createElement('div');s.root.className='sc';cam.appendChild(s.root);s.tracks=[];s.props=[];});
 const S=Object.fromEntries(SCENES.map(s=>[s.id,s]));
@@ -180,123 +180,135 @@ function rows(sc,items,y0,step,at,gap,out,o={}){
 }
 
 /* =====================================================================
-   HISTORIA 15 s · Lista de espera ENERO 2027 + horarios DICIEMBRE 2026
+   HISTORIA CON VOZ · tiempos en segundos de la voz (cada texto entra cuando se dice)
    ===================================================================== */
 const sunSvg=(c,s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><circle cx="32" cy="32" r="13" fill="${c}"/>${[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<line x1="${32+Math.cos(a)*20}" y1="${32+Math.sin(a)*20}" x2="${32+Math.cos(a)*29}" y2="${32+Math.sin(a)*29}" stroke="${c}" stroke-width="6"/>`;}).join('')}</svg>`;
 const moonSvg=(c,s=64)=>`<svg width="${s}" height="${s}" viewBox="0 0 64 64"><path d="M42 6 A27 27 0 1 0 58 42 A22 22 0 1 1 42 6 Z" fill="${c}"/></svg>`;
+// latido suave cuando se menciona algo que ya está en pantalla
+const beat=(t,at,amp=0.05)=>t<at?1:1+amp*Math.exp(-(t-at)*5)*Math.sin((t-at)*18);
 function checkRow(sc,x,y,txt,at,out,fs=50){
   const b=T(sc,`left:${x}px;top:${y}px;width:80px;height:80px;background:${C.olivo};display:flex;align-items:center;justify-content:center`,checkSvg(C.hueso,48));
   track(sc,b,io(at,out,{d:0,s0:0.2,f:3.2,z:0.5}));
   const t=T(sc,`left:${x+110}px;top:${y+40-fs*0.55}px;font-size:${fs}px;color:${C.carbon}`,txt,'a xb'); t.dataset.fit=MAXW-110;
   track(sc,t,io(at+0.06,out,{d:0,dx:-80}));
 }
+// tiempos de la voz
+const V={
+  abierta:0.2, enero:1.3, anio:1.8, aparta:2.85, arranca:4.3,
+  hor:6.48, espacios:8.37, manana:9.15, noche:9.75, lunes:10.15,
+  inc:12.04, r1:12.45, r2:13.6, r3:14.86, r4:16.28, sede:16.9,
+  quieres:18.32, dic:19.0, todavia:19.6,
+  dm:21.43, kEnero:22.0, kPres:22.75, cupos:23.94, handle:24.5,
+};
 
-/* 1 · ENERO 2027 (compás 1) */
+/* 1 · ENERO 2027 */
 {
   const sc=S.enero, out=sc.b;
   const hd=T(sc,`left:${X0}px;top:270px;font-size:30px;letter-spacing:8px;color:${C.gris}`,'ENTRENAMIENTO PRESENCIAL','a xb');
   track(sc,hd,io(0,out,{dx:-60,d:0}));
   const chip=T(sc,`left:${X0}px;top:340px;padding:20px 40px;background:${C.ocre};color:${C.hueso};font-size:40px;letter-spacing:6px;${CUT(24)}`,'LISTA DE ESPERA ABIERTA','a xb');
-  track(sc,chip,io(0.05,out,{d:0,dx:-200,f:2.8,z:0.7}));
-  const en=T(sc,`left:${X0-14}px;top:450px;font-size:300px;color:${C.olivo};letter-spacing:-10px`,'ENERO','a xb'); en.dataset.fit=MAXW+20;
-  track(sc,en,io(0.15,out,{d:200,f:2.4,z:0.6}));
+  track(sc,chip,io(V.abierta,out,{d:0,dx:-200,f:2.8,z:0.7}));
+  const en=T(sc,`left:${X0-14}px;top:450px;font-size:300px;color:${C.olivo};letter-spacing:-10px;transform-origin:10% 60%`,'ENERO','a xb'); en.dataset.fit=MAXW+20;
+  track(sc,en,t=>{const st=io(V.enero,out,{d:200,f:2.4,z:0.6})(t);return {...st,s:1+0.02*seg(t,V.enero+0.6,out)};});
   const yr=T(sc,`left:${X0}px;top:770px;font-size:120px;color:${C.ocre};letter-spacing:40px`,'2027','a xb');
-  track(sc,yr,io(BEAT,out,{d:0,dx:-120}));
+  track(sc,yr,io(V.anio,out,{d:0,dx:-120}));
   const a1=T(sc,`left:${X0}px;top:960px;font-size:66px;color:${C.carbon}`,'Aparta tu lugar desde hoy','a xb'); a1.dataset.fit=MAXW;
-  track(sc,a1,io(bt(1,3),out,{d:70}));
+  track(sc,a1,io(V.aparta,out,{d:70}));
   const a2=T(sc,`left:${X0}px;top:1050px;font-size:50px;color:${C.carbon}`,'y arranca el año entrenando con plan.','a md'); a2.dataset.fit=MAXW;
-  track(sc,a2,io(bt(1,3)+BEAT/4,out,{d:60}));
+  track(sc,a2,io(V.arranca,out,{d:60}));
+  const ul=line(sc,X0,1130,360,12,C.ocre); track(sc,ul,grow(V.arranca+0.5,out,0.6));
 }
 
-/* 2 · NUEVOS HORARIOS (compás 2) */
+/* 2 · NUEVOS HORARIOS */
 {
-  const sc=S.hor, a=sc.a, out=sc.b;
+  const sc=S.hor, out=sc.b;
   const tg=T(sc,`left:${X0}px;top:300px;font-size:36px;letter-spacing:8px;color:${C.ocre}`,'NUEVOS HORARIOS EN ENERO','a xb'); tg.dataset.fit=MAXW;
-  track(sc,tg,io(a,out,{dx:-60,d:0}));
+  track(sc,tg,io(V.hor+0.1,out,{dx:-60,d:0}));
   const t0=T(sc,`left:${X0}px;top:380px;font-size:66px;color:${C.hueso}`,'Más espacios en la','a md');
-  track(sc,t0,io(a+BEAT/8,out,{d:70}));
-  [['MAÑANA',C.ocre,C.carbon,sunSvg(C.carbon,90)],['NOCHE',C.hueso,C.carbon,moonSvg(C.carbon,84)]].forEach(([w,bg,fg,ic],i)=>{
-    const e=T(sc,`left:${X0}px;top:${490+i*200}px;width:${MAXW}px;height:170px;background:${bg};color:${fg};display:flex;align-items:center;justify-content:space-between;padding:0 50px 0 40px;font-size:110px;letter-spacing:-3px;${CUT(36)}`,`<span class="xb">${w}</span>${ic}`);
-    track(sc,e,io(a+BEAT/2+i*BEAT/2,out,{d:0,dx:-260,f:2.8,z:0.7}));
+  track(sc,t0,io(V.espacios,out,{d:70}));
+  [['MAÑANA',C.ocre,sunSvg(C.carbon,90),V.manana],['NOCHE',C.hueso,moonSvg(C.carbon,84),V.noche]].forEach(([w,bg,ic,at],i)=>{
+    const e=T(sc,`left:${X0}px;top:${490+i*200}px;width:${MAXW}px;height:170px;background:${bg};color:${C.carbon};display:flex;align-items:center;justify-content:space-between;padding:0 50px 0 40px;font-size:110px;letter-spacing:-3px;${CUT(36)}`,`<span class="xb">${w}</span><span class="ic" style="display:inline-flex">${ic}</span>`);
+    track(sc,e,io(at,out,{d:0,dx:-260,f:2.8,z:0.7}));
+    const icn=e.querySelector('.ic');
+    prop(sc,t=>{icn.style.transform=`rotate(${i?Math.sin(t*1.5)*8:(t-at)*25}deg)`;});
   });
   const t1=T(sc,`left:${X0}px;top:930px;font-size:48px;color:${C.arena};line-height:1.3`,'Escríbeme y armamos<br><span class="xb">el que te acomode.</span>','a md');
-  track(sc,t1,io(bt(2,3),out,{d:60}));
+  track(sc,t1,io(V.noche+0.35,out,{d:60}));
   const st=T(sc,`left:${X0}px;top:1120px;padding:18px 34px;border:5px solid ${C.ocre};color:${C.ocre};font-size:46px`,'Arrancas el <span class="xb">lunes 4 de enero</span>','a md');
-  track(sc,st,io(bt(2,4),out,{d:0,s0:0.3,f:3,z:0.55}));
+  track(sc,st,t=>({...io(V.lunes,out,{d:0,s0:0.3,f:3,z:0.55})(t)}));
 }
 
-/* 3 · INCLUYE (compás 3) */
+/* 3 · INCLUYE */
 {
-  const sc=S.inc, a=sc.a, out=sc.b;
+  const sc=S.inc, out=sc.b;
   const tg=blk(sc,X0,300,44,'INCLUYE',{bg:C.carbon,fg:C.hueso,ls:10,cut:20,pad:'16px 40px 16px 30px',fit:false});
-  track(sc,tg,io(a,out,{dx:-80,d:0}));
-  ['Valoración inicial','Programa personalizado','Corrección de técnica','Ajuste cada 4 semanas'].forEach((w,i)=>checkRow(sc,X0,440+i*150,w,a+BEAT/4+i*BEAT/4,out,58));
+  track(sc,tg,io(V.inc,out,{dx:-80,d:0}));
+  ['Valoración inicial','Programa personalizado','Corrección de técnica','Ajuste cada 4 semanas'].forEach((w,i)=>checkRow(sc,X0,440+i*150,w,[V.r1,V.r2,V.r3,V.r4][i],out,58));
   const ft=T(sc,`left:${X0}px;top:1080px;font-size:38px;color:${C.gris};line-height:1.35`,'Sesiones de 1 hora<br>Smart Fit Plaza Real · Monterrey','a md');
-  track(sc,ft,io(bt(3,3)+BEAT/2,out,{d:40}));
+  track(sc,ft,io(V.sede,out,{d:40}));
 }
 
-/* 4 · DICIEMBRE (compases 4–5): patrón de horarios de la semana */
+/* 4 · DICIEMBRE */
 const DAYS=['LUN','MAR','MIÉ','JUE','VIE'], HRS=['6 AM','7 AM','8 AM','6 PM','7 PM','8 PM'];
 const BUSY={'0,0':1,'1,0':1,'2,0':1,'3,0':1,'4,0':1,'2,3':1,'4,1':1,'4,2':1}; // [día,hora] ocupado
 {
   const sc=S.dic, a=sc.a, out=sc.b;
   const q=T(sc,`left:${X0}px;top:280px;font-size:54px;color:${C.carbon}`,'¿Quieres empezar <span class="xb">ya?</span>','a md');
-  track(sc,q,io(a,out,{d:60}));
+  track(sc,q,io(V.quieres,out,{d:60}));
   const h=T(sc,`left:${X0-6}px;top:355px;font-size:120px;color:${C.carbon};letter-spacing:-3px`,'DICIEMBRE','a xb'); h.dataset.fit=MAXW;
-  track(sc,h,io(a+BEAT/8,out,{d:130}));
+  track(sc,h,io(V.quieres+0.25,out,{d:130}));
   const ch=T(sc,`left:${X0}px;top:500px;padding:14px 30px;background:${C.olivo};color:${C.hueso};font-size:34px;letter-spacing:6px;${CUT(18)}`,'HORARIOS DISPONIBLES','a xb');
-  track(sc,ch,io(a+BEAT/4,out,{d:0,dx:-160,f:2.8,z:0.7}));
-  // cuadrícula: días x horas
+  track(sc,ch,io(V.todavia,out,{d:0,dx:-160,f:2.8,z:0.7}));
   const LW=140, CW=115, GAP=10, MID=20, RH=96, GY=620;
   const cx=j=>X0+LW+j*(CW+GAP)+(j>=3?MID:0);
+  const g0=V.quieres+0.5;
   HRS.forEach((hr,j)=>{
     const e=T(sc,`left:${cx(j)}px;top:${GY}px;width:${CW}px;height:60px;background:${C.olivo};color:${C.hueso};font-size:30px;display:flex;align-items:center;justify-content:center`,hr,'a xb');
-    track(sc,e,io(a+BEAT/2+j*0.05,out,{d:-40}));
+    track(sc,e,io(g0+j*0.04,out,{d:-40}));
   });
   DAYS.forEach((d,i)=>{
     const y=GY+76+i*(RH+GAP);
     const lb=T(sc,`left:${X0}px;top:${y}px;width:${LW-14}px;height:${RH}px;font-size:40px;color:${C.carbon};display:flex;align-items:center`,d,'a xb');
-    track(sc,lb,io(a+BEAT+i*0.08,out,{d:0,dx:-60}));
+    track(sc,lb,io(g0+0.2+i*0.06,out,{d:0,dx:-60}));
     HRS.forEach((_,j)=>{
       const busy=BUSY[`${i},${j}`];
       const e=T(sc,`left:${cx(j)}px;top:${y}px;width:${CW}px;height:${RH}px;background:${busy?C.ocre:C.hueso};border:3px solid ${busy?C.ocre:C.piedra};display:flex;align-items:center;justify-content:center`,busy?'':checkSvg(C.olivo,44));
-      track(sc,e,io(a+BEAT+0.1+(i+j)*0.05,out,{d:0,s0:0.2,f:3.2,z:0.6}));
+      track(sc,e,io(g0+0.3+(i+j)*0.04,out,{d:0,s0:0.2,f:3.2,z:0.6}));
     });
   });
-  // leyenda
   const ly=GY+76+5*(RH+GAP)+20;
   const lg=T(sc,`left:${X0}px;top:${ly}px;display:flex;align-items:center;gap:18px;font-size:34px;color:${C.carbon}`,
     `<span style="width:40px;height:40px;background:${C.hueso};border:3px solid ${C.piedra};display:inline-flex;align-items:center;justify-content:center">${checkSvg(C.olivo,26)}</span><span class="xb">Disponible</span>&nbsp;&nbsp;<span style="width:40px;height:40px;background:${C.ocre};display:inline-block"></span><span class="xb">Ocupado</span>`);
-  track(sc,lg,io(bt(4,3),out,{d:30}));
+  track(sc,lg,io(V.todavia+0.3,out,{d:30}));
   const sn=T(sc,`left:${X0}px;top:${ly+80}px;width:${MAXW}px;padding:22px 30px;background:${C.carbon};color:${C.hueso};font-size:36px;white-space:normal;line-height:1.3`,
     `<span class="xb" style="color:${C.ocre}">Sin sesiones:</span> 14, 24, 25, 29, 30 y 31 de diciembre.`,'a md');
-  track(sc,sn,io(bt(4,4),out,{d:0,dx:-160,f:2.8,z:0.7}));
+  track(sc,sn,io(V.todavia+0.6,out,{d:0,dx:-160,f:2.8,z:0.7}));
   const nt=T(sc,`left:${X0}px;top:${ly+250}px;font-size:32px;color:${C.gris}`,'Hora de inicio · sesiones de 1 hora · lunes a viernes','a md'); nt.dataset.fit=MAXW;
-  track(sc,nt,io(bt(5),out,{d:30}));
+  track(sc,nt,io(V.todavia+0.9,out,{d:30}));
 }
 
-/* 5 · CTA (compás 6) */
+/* 5 · CTA */
 {
-  const sc=S.cta, a=sc.a, out=DUR+1, CX=540;
-  const LW=260, LH=Math.round(LW*1699/2400);
+  const sc=S.cta, a=sc.a, out=DUR+1;
+  const LW=260, LH=Math.round(LW*1699/2400), CX=540;
   const logo=T(sc,`left:${CX-LW/2}px;top:${470-LH}px;width:${LW}px;height:${LH}px;transform-origin:50% 100%`,`__LOGO__`);
   track(sc,logo,t=>{const e=spring(t-a,1.8,0.42);return {s:lerp(0.55,1,e),y:(1-e)*60,o:seg(t,a,a+0.05)};});
   prop(sc,t=>{const c=expOut(seg(t,a,a+0.5))*(LW+LH+20);logo.style.clipPath=`polygon(0px ${LH}px,${c}px ${LH}px,0px ${LH-c}px)`;});
   const l0=T(sc,`left:0;top:530px;width:1080px;text-align:center;font-size:56px;color:${C.carbon}`,'Escríbeme por DM:','a md');
-  track(sc,l0,io(a+BEAT/4,out,{d:60}));
-  [['ENERO','y apartas tu lugar para enero'],['PRESENCIAL','y empiezas este mes']].forEach(([w,s],i)=>{
+  track(sc,l0,io(V.dm+0.1,out,{d:60}));
+  [['ENERO','y apartas tu lugar para enero',V.kEnero],['PRESENCIAL','y empiezas este mes',V.kPres]].forEach(([w,s,at],i)=>{
     const y=640+i*290;
     const b=T(sc,`left:${X0}px;top:${y}px;width:${MAXW}px;height:170px;background:${i?C.olivo:C.carbon};color:${C.hueso};display:flex;align-items:center;justify-content:center;font-size:90px;letter-spacing:4px;${CUT(36)}`,
       `<span class="md" style="color:${C.ocre}">“</span><span class="xb">${w}</span><span class="md" style="color:${C.ocre}">”</span>`);
     b.style.transformOrigin='50% 50%';
-    track(sc,b,io(a+BEAT/2+i*BEAT/2,out,{d:0,s0:0.4,f:3,z:0.55}));
+    track(sc,b,io(at,out,{d:0,s0:0.4,f:3,z:0.55}));
     const sub=T(sc,`left:0;top:${y+190}px;width:1080px;text-align:center;font-size:42px;color:${C.carbon}`,s,'a md');
-    track(sc,sub,io(a+BEAT/2+i*BEAT/2+0.12,out,{d:40}));
+    track(sc,sub,io(at+0.15,out,{d:40}));
   });
   const cl=T(sc,`left:0;top:1260px;width:1080px;text-align:center;font-size:56px;letter-spacing:8px;color:${C.ocre}`,'CUPOS LIMITADOS','a xb');
-  track(sc,cl,t=>{const st=io(bt(6,3),out,{d:50})(t);const p=t>bt(6,4)?1+0.04*Math.sin((t-bt(6,4))*8):1;return {...st,s:p};});
+  track(sc,cl,t=>({...io(V.cupos,out,{d:50})(t),s:beat(t,V.cupos+0.3,0.04)}));
   const hd=T(sc,`left:0;top:1370px;width:1080px;text-align:center;font-size:52px;color:${C.olivo}`,'@abrahamrdz.fit','a xb');
-  track(sc,hd,io(bt(6,4),out,{d:50}));
+  track(sc,hd,io(V.handle,out,{d:50}));
 }
 
 /* ---------- ajuste de texto a la columna ---------- */
@@ -342,7 +354,9 @@ window.seek=function(tn){
     s.props.forEach(f=>f(t));
     s.tracks.forEach(tr=>applyTrack(tr,t));
   });
-  const z=1+0.07*expInOut(seg(t,bt(NBARS),DUR));
+  // cámara: acercamiento lento en cada escena para que nunca se quede quieta
+  let cs=SCENES[0]; SCENES.forEach(s=>{if(t>=s.a) cs=s;});
+  const z=1+0.03*seg(t,cs.a,Math.min(cs.b,DUR));
   cam.style.transform=`scale(${z.toFixed(4)})`;
   return true;
 };
@@ -366,7 +380,7 @@ window.renderAudio=async function(){
   const fade=ctx.createGain(); fade.gain.setValueAtTime(1,0); fade.gain.setValueAtTime(1,DURN-0.5); fade.gain.linearRampToValueAtTime(0,DURN);
   master.connect(comp); comp.connect(fade); fade.connect(ctx.destination);
   const bus=(g,pan=0)=>{const x=ctx.createGain();x.gain.value=g;const p=ctx.createStereoPanner();p.pan.value=pan;x.connect(p);p.connect(master);return x;};
-  const drums=bus(0.8), sfx=bus(1);
+  const drums=bus(0.5), sfx=bus(0.6);
   const noise=(t,dur,out)=>{const s=ctx.createBufferSource();s.buffer=nb;s.connect(out);s.start(Math.max(0,t),(t*7.3+10)%1,dur);return s;};
   const env=(g,t,peak,att,dec)=>{t=Math.max(0,t);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(peak,t+att);g.gain.exponentialRampToValueAtTime(0.0001,t+att+dec);};
   const ON=(o,t,d)=>{o.start(Math.max(0,t));o.stop(Math.max(0,t)+d);};
@@ -492,28 +506,20 @@ window.renderAudio=async function(){
   {const W=f=>(t,...a)=>f(o2n(t),...a);
    impact=W(impact);popS=W(popS);blip=W(blip);ding=W(ding);swish=W(swish);click=W(click);
    whoosh=W(whoosh);pop=W(pop);boom=W(boom);buzz=W(buzz);drop=W(drop);dim=W(dim);thud=W(thud);}
-  // transiciones
-  SCENES.slice(1).forEach(s=>whoosh(s.a,1));
-  // 1 · enero
-  tagIn(0.02); zip(0.05,0.5); impact(0.15,1.2,45); boom(0.15,0.5); ding(0.2,N.E6,0.7);
-  for(let i=0;i<4;i++) blip(BEAT+i*0.06,PENTA[i*2],0.7);
-  popS(bt(1,3),N.G5); popS(bt(1,3)+BEAT/4,N.A5,0.7);
-  // 2 · horarios
-  tagIn(bt(2)); popS(bt(2)+BEAT/8,N.E5);
-  zip(bt(2)+BEAT/2-0.04,0.6); impact(bt(2)+BEAT/2,1,50); ding(bt(2)+BEAT/2+0.03,N.E6,0.6);
-  zip(bt(2)+BEAT-0.04,0.6); impact(bt(2)+BEAT,1,45); ding(bt(2)+BEAT+0.03,N.B5,0.6);
-  popS(bt(2,3),N.G5); pop(bt(2,4),0.8);
-  // 3 · incluye
-  tagIn(bt(3)); for(let i=0;i<4;i++){pop(bt(3)+BEAT/4+i*BEAT/4,0.5);blip(bt(3)+BEAT/4+i*BEAT/4,PENTA[i+2],0.9);}
-  popS(bt(3,3)+BEAT/2,N.A5,0.6);
-  // 4 · diciembre
-  popS(bt(4),N.E5); impact(bt(4)+BEAT/8,1.1,45); zip(bt(4)+BEAT/4-0.04,0.5);
-  for(let k=0;k<10;k++) tick(o2n(bt(4)+BEAT+0.1+k*0.05),2200+k*150,0.5);
-  popS(bt(4,3),N.G5,0.7); zip(bt(4,4)-0.04,0.5); impact(bt(4,4),0.6,60); popS(bt(5),N.A5,0.5);
-  // 5 · CTA
-  swish(bt(6),0.5,0.9); chime(bt(6)+0.05,[N.E5,N.B5,N.E6],0.8,0.07);
-  pop(bt(6)+BEAT/2,0.9); impact(bt(6)+BEAT/2,0.8,55); pop(bt(6)+BEAT,0.9); impact(bt(6)+BEAT,0.8,49);
-  impact(bt(6,3),0.8); ding(bt(6,3)+0.03,N.E6,0.7); chime(bt(6,4)+0.03,[N.E5,N.G5,N.B5,N.E6],0.7,0.05);
+  // efectos suaves, solo en los momentos clave (la voz lleva el ritmo)
+  SCENES.slice(1).forEach(s=>whoosh(s.a,0.6));
+  // enero
+  tagIn(V.abierta); impact(V.enero,0.8,48); ding(V.enero+0.05,N.E6,0.4); popS(V.aparta,N.G5,0.5);
+  // horarios
+  popS(V.espacios,N.E5,0.4); zip(V.manana-0.04,0.4); impact(V.manana,0.6,55); zip(V.noche-0.04,0.4); impact(V.noche,0.6,50); popS(V.lunes,N.A5,0.5);
+  // incluye
+  [V.r1,V.r2,V.r3,V.r4].forEach((t,i)=>blip(t,PENTA[i+2],0.6));
+  // diciembre
+  popS(V.quieres,N.E5,0.5); for(let k=0;k<8;k++) tick(o2n(V.quieres+0.8+k*0.06),2200+k*150,0.3); popS(V.todavia,N.G5,0.5);
+  // CTA
+  chime(V.dm+0.05,[N.E5,N.B5,N.E6],0.5,0.07);
+  pop(V.kEnero,0.6); pop(V.kPres,0.6); ding(V.cupos+0.3,N.E6,0.5);
+  chime(V.handle+0.2,[N.E5,N.G5,N.B5,N.E6],0.45,0.06);
 
   const buf=await ctx.startRendering();
   const L=buf.getChannelData(0),R=buf.getChannelData(1);let pk=0;for(let i=0;i<L.length;i++){pk=Math.max(pk,Math.abs(L[i]),Math.abs(R[i]));}
