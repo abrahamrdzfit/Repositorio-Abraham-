@@ -47,8 +47,8 @@ const X0=90, MAXW=800;                             // columna de contenido (zona
    Por ahora es 1:1 con la música. Cuando llegue la voz se cambian estos tiempos
    (igual que en el reel 1) y todo se reacomoda solo. */
 // Tiempos de la versión con voz: cada compás empieza (al medio tiempo más cercano) cuando la voz dice esa parte.
-const VOZ=[]; // se llena cuando llegue la grabación
-const USE_VOZ=false, DUR_VOZ=0;
+const VOZ=[0,3.12,4.93,8.63,11.87,15.3,17.77,20.64,23.46,28.53,31.36,34.63,38.6,45.13,52.88,58.53,65.77,70.77,74.73,79.88,84.43,87.33,91.1,98.43,101.2,103.2,107.6];
+const USE_VOZ=true, DUR_VOZ=111.6;
 let NEW=USE_VOZ?VOZ.map(v=>Math.round(v/(BEAT/2))*(BEAT/2)).map(v=>+v.toFixed(3)):[...Array(NBARS)].map((_,k)=>+(k*BAR).toFixed(3));
 let DURN=USE_VOZ?DUR_VOZ:DUR;
 const H1=1.95, H2=2.15, TAIL=0.25;

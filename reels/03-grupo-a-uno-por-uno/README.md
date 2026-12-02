@@ -61,3 +61,12 @@ OUT=../reel-grupo-a-uno-por-uno.mp4 node render.js full 4
 ```
 
 Cuando llegue la voz se llenan `VOZ` y `DUR_VOZ` en `fuente/src.html` y se pone `USE_VOZ=true`, igual que en el reel 2.
+
+## Versión con tu voz (`reel-grupo-a-uno-por-uno-voz.mp4`)
+
+- **Duración:** 111.6 s · 1080×1920 · 30 fps · voz a −15 LUFS
+- **Voz:** sacada de tu grabación con teleprompter (`voz-limpia.m4a`). Lleva filtro de graves, reducción de ruido, compresión suave y normalización. No se aceleró.
+- **Sincronía:** cada escena entra en el medio tiempo más cercano a cuando dices esa frase. Las anclas fueron los cambios de página del teleprompter y tus pausas. La música va pareja a 100 BPM y baja sola cuando hablas. El logo entra un poco antes de "Escríbeme ENTRENAR" para que la palabra se escriba mientras la dices.
+- **Tiempos por escena** (`VOZ` en `fuente/src.html`): gancho 0.0 · cuánto tomar 3.0 · parte 2 4.8 · qué hacen 8.7 · por kilo 12.0 · no te suma 15.3 · creatina 17.7 · monohidrato 20.7 · dosis 23.4 · cafeína 28.5 · 3–6 mg 31.5 · más no es mejor 34.5 · bucle 1 38.7 · beta-alanina 45.0 · semanas 52.8 · bicarbonato 58.5 · estómago 65.7 · bucle 2 70.8 · nitratos 74.7 · orina rosa 79.8 · glicerol 84.3 · en calor 87.3 · ninguno todavía 91.2 · suma 98.4 · logo 101.1 · enviar 103.2 · cierre 107.7
+
+Para regenerarla: `node build.js && node render.js audio && OUT=out/video-musica.mp4 node render.js full 4`, luego se mezcla con `voz-limpia.m4a` (música −9 dB con sidechain a la voz).
