@@ -38,7 +38,7 @@ body{font-family:'Montserrat',sans-serif;font-weight:500;color:#1B2013;-webkit-f
 <script>
 'use strict';
 /* ---------- tiempo ---------- */
-const BPM=100, BEAT=60/BPM, BAR=4*BEAT, NBARS=12, DUR=26.8; // historia con voz, tiempos en segundos de la voz
+const BPM=100, BEAT=60/BPM, BAR=4*BEAT, NBARS=14, DUR=33.2; // historia con voz, tiempos en segundos de la voz
 const bt=(n,b=1)=>(n-1)*BAR+(b-1)*BEAT;           // compás n, tiempo b (1-indexado)
 const C={carbon:'#1B2013',olivo:'#384210',piedra:'#A39C87',ocre:'#C4882F',arena:'#EDE8DE',hueso:'#FBFAF7',gris:'#5E5B4E'};
 const X0=90, MAXW=900;                             // columna de contenido (zona segura: x<930, 250<y<1500)
@@ -48,7 +48,7 @@ const X0=90, MAXW=900;                             // columna de contenido (zona
    (igual que en el reel 1) y todo se reacomoda solo. */
 // Tiempos de la versión con voz: cada compás empieza (al medio tiempo más cercano) cuando la voz dice esa parte.
 const VOZ=[0,6.48,12.04,18.32,19.9,21.43];
-const USE_VOZ=false, DUR_VOZ=26.8;
+const USE_VOZ=false, DUR_VOZ=33.2;
 let NEW=USE_VOZ?VOZ.map(v=>Math.round(v/(BEAT/2))*(BEAT/2)).map(v=>+v.toFixed(3)):[...Array(NBARS)].map((_,k)=>+(k*BAR).toFixed(3));
 let DURN=USE_VOZ?DUR_VOZ:DUR;
 const H1=1.95, H2=2.15, TAIL=0.25;
@@ -86,11 +86,11 @@ function spring(dt,f=2.6,z=0.62){
 /* ---------- escenas ---------- */
 const cam=document.getElementById('cam');
 const SCENES=[
-  {id:'enero', a:0,     b:6.45,  bg:C.arena},
-  {id:'hor',   a:6.45,  b:12.0,  bg:C.carbon},
-  {id:'inc',   a:12.0,  b:18.25, bg:C.hueso},
-  {id:'dic',   a:18.25, b:21.4,  bg:C.arena},
-  {id:'cta',   a:21.4,  b:DUR+1, bg:C.hueso},
+  {id:'enero', a:0,     b:8.6,   bg:C.arena},
+  {id:'hor',   a:8.6,   b:14.45, bg:C.carbon},
+  {id:'inc',   a:14.45, b:24.55, bg:C.hueso},
+  {id:'dic',   a:24.55, b:27.75, bg:C.arena},
+  {id:'cta',   a:27.75, b:DUR+1, bg:C.hueso},
 ];
 SCENES.forEach(s=>{s.root=document.createElement('div');s.root.className='sc';cam.appendChild(s.root);s.tracks=[];s.props=[];});
 const S=Object.fromEntries(SCENES.map(s=>[s.id,s]));
@@ -194,11 +194,11 @@ function checkRow(sc,x,y,txt,at,out,fs=50){
 }
 // tiempos de la voz
 const V={
-  abierta:0.2, enero:1.3, anio:1.8, aparta:2.85, arranca:4.3,
-  hor:6.48, espacios:8.37, manana:9.15, noche:9.75, lunes:10.15,
-  inc:12.04, r1:12.45, r2:13.6, r3:14.86, r4:16.28, sede:16.9,
-  quieres:18.32, dic:19.0, todavia:19.6,
-  dm:21.43, kEnero:22.0, kPres:22.75, cupos:23.94, handle:24.5,
+  abierta:0.2, enero:1.2, anio:1.6, usuarios:2.3, aparta:5.28, arranca:6.7,
+  hor:8.75, espacios:10.64, manana:11.42, noche:12.02, lunes:12.42,
+  inc:14.6, r1:16.0, r2:17.84, r3:18.71, r4:20.65, sede:22.2,
+  quieres:24.69, dic:25.3, todavia:25.96,
+  dm:27.8, kEnero:28.37, kPres:29.12, cupos:30.31, handle:30.87,
 };
 
 /* 1 · ENERO 2027 */
@@ -214,7 +214,7 @@ const V={
   track(sc,yr,io(V.anio,out,{d:0,dx:-120}));
   const pu=T(sc,`left:${X0}px;top:930px;width:${MAXW}px;padding:26px 34px;background:${C.olivo};color:${C.hueso};font-size:46px;white-space:normal;line-height:1.3;${CUT(30)}`,
     'Para usuarios <span class="xb" style="color:'+C.ocre+'">comprometidos</span> que quieran <span class="xb">entrenar mejor en enero.</span>','a md');
-  track(sc,pu,io(V.anio+0.4,out,{d:0,dx:-220,f:2.8,z:0.7}));
+  track(sc,pu,io(V.usuarios,out,{d:0,dx:-220,f:2.8,z:0.7}));
   const a1=T(sc,`left:${X0}px;top:1175px;font-size:60px;color:${C.carbon}`,'Aparta tu lugar desde hoy','a xb'); a1.dataset.fit=MAXW;
   track(sc,a1,io(V.aparta,out,{d:70}));
   const a2=T(sc,`left:${X0}px;top:1260px;font-size:46px;color:${C.carbon}`,'y arranca el año entrenando con plan.','a md'); a2.dataset.fit=MAXW;
