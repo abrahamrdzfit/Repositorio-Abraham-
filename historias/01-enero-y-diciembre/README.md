@@ -1,4 +1,4 @@
-# Historia: lista de espera ENERO 2027 + horarios DICIEMBRE 2026
+# Historia: agenda abierta ENERO 2027 + horarios DICIEMBRE 2026
 
 - **Archivo:** `historia-enero-y-diciembre.mp4` · 1080×1920 · 30 fps · 15.0 s · H.264 + AAC
 - **Portada:** `portada.png`
@@ -6,7 +6,7 @@
 
 | Tiempo | Escena | En pantalla |
 |---|---|---|
-| 0.0–2.4 s | Enero | ENTRENAMIENTO PRESENCIAL · LISTA DE ESPERA ABIERTA · ENERO 2027 · Aparta tu lugar desde hoy y arranca el año entrenando con plan. |
+| 0.0–2.4 s | Enero | ENTRENAMIENTO PRESENCIAL · LISTA DE ESPERA ABIERTA (en la versión con voz: AGENDA ABIERTA · Para usuarios comprometidos que quieran entrenar mejor en enero) · ENERO 2027 · Aparta tu lugar desde hoy y arranca el año entrenando con plan. |
 | 2.4–4.8 | Nuevos horarios (carbón) | Más espacios en la MAÑANA y NOCHE · Escríbeme y armamos el que te acomode · Arrancas el lunes 4 de enero |
 | 4.8–7.2 | Incluye (versión de 15 s) | Valoración inicial · Programa personalizado · Corrección de técnica · Ajuste cada 4 semanas. En la versión con voz: TU PLANEACIÓN se vería así: ejercicios que sí te gustan · monitoreo continuo · progresión con propósito · ¿No sabes entrenar? Aprendes sin miedo y sin sentirte desorientado. |
 | 7.2–12.0 | Diciembre | ¿Quieres empezar ya? DICIEMBRE · horarios disponibles por día y hora · Sin sesiones: 14, 24, 25, 29, 30 y 31 |
