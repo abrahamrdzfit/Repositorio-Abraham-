@@ -19,9 +19,8 @@ h1{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.
 .ocre{color:var(--ocre)} .oscuro .ocre{color:var(--ocre-claro)}
 p.cuerpo{font-weight:500;font-size:42px;line-height:1.3;color:var(--gris)}
 .oscuro p.cuerpo{color:var(--piedra)}
-.foto{position:absolute;mix-blend-mode:multiply;display:block;
--webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 100%);
--webkit-mask-composite:source-in;mask-composite:intersect}
+.foto{position:absolute;display:block;z-index:0}
+.bloq,.top,.pie{z-index:2}
 .linea{width:90px;height:8px;background:var(--olivo)}
 .pie{position:absolute;left:90px;right:90px;bottom:80px;display:flex;justify-content:space-between;font-weight:600;font-size:26px;color:var(--olivo)}
 .pie span:last-child{color:var(--piedra)}
@@ -45,7 +44,7 @@ p.cuerpo{font-weight:500;font-size:42px;line-height:1.3;color:var(--gris)}
     <div class="kicker">Hola, soy Abraham</div>
     <h1 style="margin-top:28px;font-size:92px">El entrenador<br>que sí sabe de<br><span class="ocre">nutrición.</span></h1>
   </div>
-  <img class="foto" src="img/retrato-bn.jpg" style="height:840px;right:20px;bottom:0">
+  <img class="foto" src="img/retrato-bn.png" style="height:800px;right:10px;bottom:0">
 </section>
 
 <!-- 2 · Quién soy -->
@@ -56,7 +55,7 @@ p.cuerpo{font-weight:500;font-size:42px;line-height:1.3;color:var(--gris)}
     <h1 style="margin-top:28px">Entreno<br>presencial y<br><span class="ocre">en línea.</span></h1>
     <p class="cuerpo" style="margin-top:30px">Smart Fit Plaza Real, Monterrey.<br>Y estudio Nutrición en FaSPyN UANL.</p>
   </div>
-  <img class="foto" src="img/frente.jpg" style="height:630px;right:60px;bottom:0">
+  <img class="foto" src="img/frente.png" style="height:650px;right:80px;bottom:0">
 </section>
 
 <!-- 3 · Lo que no hago -->
@@ -92,7 +91,7 @@ p.cuerpo{font-weight:500;font-size:42px;line-height:1.3;color:var(--gris)}
     <h1 style="margin-top:28px">¿Y tú qué<br>estás <span class="ocre">buscando?</span></h1>
     <p class="cuerpo" style="margin-top:30px">Ganar fuerza, ordenar tu comida<br>o simplemente empezar bien.</p>
   </div>
-  <img class="foto" src="img/pensando.jpg" style="width:760px;left:150px;bottom:30px">
+  <img class="foto" src="img/pensando.png" style="width:640px;left:220px;bottom:30px">
 </section>
 
 <!-- 6 · Cierre -->
@@ -103,7 +102,7 @@ p.cuerpo{font-weight:500;font-size:42px;line-height:1.3;color:var(--gris)}
     <h1 style="margin-top:28px;font-size:80px">Escríbeme<br><span class="ocre">“HOLA”</span><br>por DM.</h1>
     <p class="cuerpo" style="margin-top:30px;font-size:38px">Te pregunto<br>cómo vas y vemos<br>qué te conviene.</p>
   </div>
-  <img class="foto" src="img/lado.jpg" style="height:720px;right:30px;bottom:130px">
+  <img class="foto" src="img/lado.png" style="height:720px;right:30px;bottom:130px">
   <div class="pie"><span>@abrahamrdz.fit</span><span>Estructura primero.</span></div>
 </section>
 </body></html>

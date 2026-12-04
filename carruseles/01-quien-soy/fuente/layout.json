@@ -1,0 +1,1382 @@
+[
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/retrato-bn.png",
+    "x": 416.578125,
+    "y": 550,
+    "w": 653.421875,
+    "h": 800
+   },
+   {
+    "t": "text",
+    "x": 902.34375,
+    "y": 81,
+    "w": 87.65625,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "01",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/06",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Hola, soy Abraham",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 281.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 92,
+     "weight": 800,
+     "spacing": -1.84,
+     "upper": true,
+     "lh": 93.84,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "El entrenador",
+       "color": "rgb(27, 32, 19)",
+       "size": 92,
+       "weight": 800,
+       "spacing": -1.84,
+       "upper": true,
+       "lh": 93.84,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "que sí sabe de",
+       "color": "rgb(27, 32, 19)",
+       "size": 92,
+       "weight": 800,
+       "spacing": -1.84,
+       "upper": true,
+       "lh": 93.84,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "nutrición.",
+       "color": "rgb(196, 136, 47)",
+       "size": 92,
+       "weight": 800,
+       "spacing": -1.84,
+       "upper": true,
+       "lh": 93.84,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/frente.png",
+    "x": 640.984375,
+    "y": 700,
+    "w": 359.015625,
+    "h": 650
+   },
+   {
+    "t": "text",
+    "x": 897.296875,
+    "y": 81,
+    "w": 92.703125,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "02",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/06",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Quién soy",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 269.25,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 88,
+     "weight": 800,
+     "spacing": -1.76,
+     "upper": true,
+     "lh": 89.76,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Entreno",
+       "color": "rgb(27, 32, 19)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "presencial y",
+       "color": "rgb(27, 32, 19)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "en línea.",
+       "color": "rgb(196, 136, 47)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 561.25,
+    "w": 900,
+    "h": 109.1875,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 42,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 54.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Smart Fit Plaza Real, Monterrey.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Y estudio Nutrición en FaSPyN UANL.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(27, 32, 19)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-hueso.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "rect",
+    "color": "rgb(163, 156, 135)",
+    "x": 90,
+    "y": 744.78125,
+    "w": 90,
+    "h": 8
+   },
+   {
+    "t": "text",
+    "x": 897.28125,
+    "y": 81,
+    "w": 92.71875,
+    "h": 32,
+    "base": {
+     "color": "rgb(251, 250, 247)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "03",
+       "color": "rgb(226, 188, 114)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/06",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 360,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Te lo digo de frente",
+       "color": "rgb(163, 156, 135)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 430,
+    "w": 900,
+    "h": 244.78125,
+    "base": {
+     "color": "rgb(251, 250, 247)",
+     "size": 80,
+     "weight": 800,
+     "spacing": -1.6,
+     "upper": true,
+     "lh": 81.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "No te voy a",
+       "color": "rgb(251, 250, 247)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "prometer ",
+       "color": "rgb(251, 250, 247)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      },
+      {
+       "text": "cambios",
+       "color": "rgb(163, 156, 135)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "en 30 días.",
+       "color": "rgb(163, 156, 135)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 822.78125,
+    "w": 900,
+    "h": 163.1875,
+    "base": {
+     "color": "rgb(251, 250, 247)",
+     "size": 80,
+     "weight": 800,
+     "spacing": -1.6,
+     "upper": true,
+     "lh": 81.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Te voy a dar",
+       "color": "rgb(251, 250, 247)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "estructura.",
+       "color": "rgb(226, 188, 114)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "rect",
+    "color": "rgb(168, 72, 44)",
+    "x": 571.765625,
+    "y": 546.09375,
+    "w": 405.53125,
+    "h": 12
+   },
+   {
+    "t": "rect",
+    "color": "rgb(168, 72, 44)",
+    "x": 84,
+    "y": 627.6875,
+    "w": 494.328125,
+    "h": 12
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 304,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 499.484375,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 694.96875,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 890.453125,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "text",
+    "x": 894.484375,
+    "y": 81,
+    "w": 95.515625,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "04",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/06",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 220,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Cómo trabajo",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 365,
+    "w": 60,
+    "h": 42,
+    "base": {
+     "color": "rgb(196, 136, 47)",
+     "size": 34,
+     "weight": 800,
+     "spacing": 1.7,
+     "upper": false,
+     "lh": 40.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "01",
+       "color": "rgb(196, 136, 47)",
+       "size": 34,
+       "weight": 800,
+       "spacing": 1.7,
+       "upper": false,
+       "lh": 40.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 186,
+    "y": 351,
+    "w": 385.0625,
+    "h": 104.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 54,
+     "weight": 800,
+     "spacing": -1.08,
+     "upper": true,
+     "lh": 56.7,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Una rutina",
+       "color": "rgb(27, 32, 19)",
+       "size": 54,
+       "weight": 800,
+       "spacing": -1.08,
+       "upper": true,
+       "lh": 56.7,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "que sí puedas seguir.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 37.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 560.484375,
+    "w": 60,
+    "h": 42,
+    "base": {
+     "color": "rgb(196, 136, 47)",
+     "size": 34,
+     "weight": 800,
+     "spacing": 1.7,
+     "upper": false,
+     "lh": 40.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "02",
+       "color": "rgb(196, 136, 47)",
+       "size": 34,
+       "weight": 800,
+       "spacing": 1.7,
+       "upper": false,
+       "lh": 40.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 186,
+    "y": 546.484375,
+    "w": 285.375,
+    "h": 104.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 54,
+     "weight": 800,
+     "spacing": -1.08,
+     "upper": true,
+     "lh": 56.7,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Comida",
+       "color": "rgb(27, 32, 19)",
+       "size": 54,
+       "weight": 800,
+       "spacing": -1.08,
+       "upper": true,
+       "lh": 56.7,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "que sí disfrutes.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 37.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 755.96875,
+    "w": 60,
+    "h": 42,
+    "base": {
+     "color": "rgb(196, 136, 47)",
+     "size": 34,
+     "weight": 800,
+     "spacing": 1.7,
+     "upper": false,
+     "lh": 40.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "03",
+       "color": "rgb(196, 136, 47)",
+       "size": 34,
+       "weight": 800,
+       "spacing": 1.7,
+       "upper": false,
+       "lh": 40.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 186,
+    "y": 741.96875,
+    "w": 512.28125,
+    "h": 104.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 54,
+     "weight": 800,
+     "spacing": -1.08,
+     "upper": true,
+     "lh": 56.7,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Ajustes",
+       "color": "rgb(27, 32, 19)",
+       "size": 54,
+       "weight": 800,
+       "spacing": -1.08,
+       "upper": true,
+       "lh": 56.7,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "según cómo vas avanzando.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 37.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 1238,
+    "w": 307.046875,
+    "h": 32,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Con cabeza, con gusto.",
+       "color": "rgb(56, 66, 16)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 766.15625,
+    "y": 1238,
+    "w": 223.84375,
+    "h": 32,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "@abrahamrdz.fit",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/pensando.png",
+    "x": 220,
+    "y": 607.015625,
+    "w": 640,
+    "h": 712.984375
+   },
+   {
+    "t": "text",
+    "x": 896.90625,
+    "y": 81,
+    "w": 93.09375,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "05",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/06",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Ahora tú",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 179.5,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 88,
+     "weight": 800,
+     "spacing": -1.76,
+     "upper": true,
+     "lh": 89.76,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "¿Y tú qué",
+       "color": "rgb(27, 32, 19)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "estás ",
+       "color": "rgb(27, 32, 19)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      },
+      {
+       "text": "buscando?",
+       "color": "rgb(196, 136, 47)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 471.5,
+    "w": 900,
+    "h": 109.1875,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 42,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 54.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Ganar fuerza, ordenar tu comida",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "o simplemente empezar bien.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/lado.png",
+    "x": 595.890625,
+    "y": 500,
+    "w": 454.109375,
+    "h": 720
+   },
+   {
+    "t": "text",
+    "x": 895.8125,
+    "y": 81,
+    "w": 94.1875,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "06",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/06",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 480,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Platiquemos",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 480,
+    "h": 244.78125,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 80,
+     "weight": 800,
+     "spacing": -1.6,
+     "upper": true,
+     "lh": 81.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Escríbeme",
+       "color": "rgb(27, 32, 19)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "“HOLA”",
+       "color": "rgb(196, 136, 47)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "por DM.",
+       "color": "rgb(27, 32, 19)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 536.78125,
+    "w": 480,
+    "h": 148.171875,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 38,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 49.4,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Te pregunto",
+       "color": "rgb(94, 91, 78)",
+       "size": 38,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 49.4,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "cómo vas y vemos",
+       "color": "rgb(94, 91, 78)",
+       "size": 38,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 49.4,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "qué te conviene.",
+       "color": "rgb(94, 91, 78)",
+       "size": 38,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 49.4,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 1238,
+    "w": 223.84375,
+    "h": 32,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "@abrahamrdz.fit",
+       "color": "rgb(56, 66, 16)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 729.640625,
+    "y": 1238,
+    "w": 260.359375,
+    "h": 32,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Estructura primero.",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ }
+]

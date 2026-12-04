@@ -21,12 +21,19 @@ Sin promesas de 30 días. Con estructura, con cabeza y con gusto.
 
 ¿Qué estás buscando ahorita? Escríbeme "HOLA" por DM y platicamos.
 
+## Archivos
+
+- `slide-0N.png`: 2160 × 2700 (doble resolución), listos para Instagram.
+- `carrusel-quien-soy.pptx`: texto editable. Necesita **Montserrat** instalada (Google Fonts) para verse igual.
+
 ## Regenerar
 
 ```bash
 cd fuente
-python3 preparar_fotos.py <foto> img/<nombre>.jpg   # solo si cambias fotos
-node render.js                                      # exporta ../slide-0N.png
+python3 recortar.py <foto> img/<nombre>.png     # fotos a color: silueta nítida en PNG transparente
+python3 tono_bn.py <foto> img/retrato-bn.png    # retrato B/N: blanco de estudio → arena (sin recorte)
+node render.js                                  # PNGs 2x + layout.json
+python3 hacer_pptx.py                           # PPTX con las mismas posiciones
 ```
 
-Las fotos se procesan para que el fondo de estudio quede blanco y, con `mix-blend-mode: multiply`, se funda con el arena de la marca.
+Las fotos no se difuminan: las de color se recortan por el fondo del estudio y conservan su sombra natural; el retrato B/N se tiñe para que su fondo sea exactamente el arena de la marca.
