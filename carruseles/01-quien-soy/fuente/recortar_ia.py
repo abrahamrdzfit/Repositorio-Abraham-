@@ -88,6 +88,7 @@ for f in sys.argv[3:]:
     aa = np.maximum(a, 1e-3)[..., None]
     fg = np.where(edge[..., None], np.clip((rgb - (1 - aa) * bg) / aa, 0, 255), rgb)
     rgba = np.dstack([fg, a * 255]).astype(np.uint8)
+    if os.environ.get('MASCARA'): Image.fromarray((a * 255).astype(np.uint8)).save(os.path.join(out, os.path.splitext(os.path.basename(f))[0] + '-mascara.png'))
     o = Image.fromarray(rgba, 'RGBA'); o = o.crop(o.getbbox())
     n = os.path.splitext(os.path.basename(f))[0]
     o.save(os.path.join(out, n + '.png'))
