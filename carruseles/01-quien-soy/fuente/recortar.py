@@ -29,6 +29,11 @@ def recortar(src, dst, umbral=175, cerrar=0):
             for x in (0, W-1):
                 if inv.getpixel((x, y)) == 128: ImageDraw.floodfill(inv, (x, y), 255)
         bg = np.asarray(inv) == 255
+    # huecos encerrados (entre brazo y cuerpo, entre piernas): fondo claro que no toca la orilla.
+    # Solo zonas grandes (apertura 15 px) para no tocar reloj, lentes ni pulseras.
+    hueco = fondo_like & ~bg
+    hueco = np.asarray(Image.fromarray((hueco * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(15)).filter(ImageFilter.MaxFilter(17))) > 0
+    bg = bg | (hueco & fondo_like)
     sujeto = Image.fromarray(np.where(bg, 0, 255).astype(np.uint8))
     # cercanía al sujeto (para conservar solo sombras pegadas a él)
     cerca = np.asarray(sujeto.filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(70))).astype(np.float32) / 255

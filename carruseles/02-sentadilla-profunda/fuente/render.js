@@ -10,12 +10,12 @@ const { chromium } = require('playwright'); const path = require('path'); const 
       spacing: parseFloat(c.letterSpacing) || 0, upper: c.textTransform === 'uppercase', lh: parseFloat(c.lineHeight) || parseFloat(c.fontSize) * 1.2, align: c.textAlign }; };
     const out = { bg: getComputedStyle(sec).backgroundColor, items: [] };
     sec.querySelectorAll('img').forEach(im => out.items.push({ t: 'img', src: im.getAttribute('src'), ...R(im.getBoundingClientRect()) }));
-    sec.querySelectorAll('.linea').forEach(el => out.items.push({ t: 'rect', color: getComputedStyle(el).backgroundColor, ...R(el.getBoundingClientRect()) }));
+    sec.querySelectorAll('.linea,.ficha,.etiqueta').forEach(el => out.items.push({ t: 'rect', color: getComputedStyle(el).backgroundColor, ...R(el.getBoundingClientRect()) }));
     sec.querySelectorAll('.lista li').forEach((li, k, all) => { const r = R(li.getBoundingClientRect());
       out.items.push({ t: 'rect', color: getComputedStyle(li).borderTopColor, x: r.x, y: r.y, w: r.w, h: 3 });
       if (k === all.length - 1) out.items.push({ t: 'rect', color: getComputedStyle(li).borderTopColor, x: r.x, y: r.y + r.h - 3, w: r.w, h: 3 }); });
     // bloques de texto: elementos hoja de texto
-    sec.querySelectorAll('.kicker,h1,p.cuerpo,.cita,.num,.pie span,.lista .n,.lista .t').forEach(el => {
+    sec.querySelectorAll('.kicker,h1,p.cuerpo,.cita,.heroe,.ficha span,.etiqueta span,.modo b,.modo span,.num,.pie span,.lista .n,.lista .t').forEach(el => {
       const lines = [[]]; const base = css(el);
       const walk = (node, st) => node.childNodes.forEach(n => {
         if (n.nodeType === 3) { const t = n.textContent.replace(/\s+/g, ' '); if (t.trim() || t === ' ') lines[lines.length - 1].push({ text: t, ...st }); }
@@ -27,7 +27,7 @@ const { chromium } = require('playwright'); const path = require('path'); const 
       out.items.push({ t: 'text', ...R(el.getBoundingClientRect()), base, lines });
     });
     sec.querySelectorAll('.tach').forEach(el => [...el.getClientRects()].forEach(r => {
-      out.items.push({ t: 'rect', color: 'rgb(168, 72, 44)', x: r.left - o.left - 6, y: r.top - o.top + r.height / 2 - 6, w: r.width + 12, h: 12 }); }));
+      out.items.push({ t: 'rect', top: true, color: 'rgb(168, 72, 44)', x: r.left - o.left - 6, y: r.top - o.top + r.height / 2 - 6, w: r.width + 12, h: 12 }); }));
     return out;
   }));
   fs.writeFileSync(path.join(__dirname, 'layout.json'), JSON.stringify(layout, null, 1));
