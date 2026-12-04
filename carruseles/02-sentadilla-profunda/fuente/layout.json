@@ -1,0 +1,1653 @@
+[
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/frente.png",
+    "x": 579.1875,
+    "y": 570,
+    "w": 430.8125,
+    "h": 780
+   },
+   {
+    "t": "text",
+    "x": 902.875,
+    "y": 81,
+    "w": 87.125,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "01",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Mito vs. dato",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 54.59375,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 42,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 54.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Seguramente has escuchado esto:",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 342.59375,
+    "w": 900,
+    "h": 208.3125,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 62,
+     "weight": 800,
+     "spacing": -1.24,
+     "upper": false,
+     "lh": 69.44,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "“Si bajas mucho en la",
+       "color": "rgb(27, 32, 19)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "sentadilla, te vas a",
+       "color": "rgb(27, 32, 19)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "lastimar las ",
+       "color": "rgb(27, 32, 19)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      },
+      {
+       "text": "rodillas.",
+       "color": "rgb(196, 136, 47)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      },
+      {
+       "text": "”",
+       "color": "rgb(27, 32, 19)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(27, 32, 19)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-hueso.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "text",
+    "x": 897.828125,
+    "y": 81,
+    "w": 92.171875,
+    "h": 32,
+    "base": {
+     "color": "rgb(251, 250, 247)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "02",
+       "color": "rgb(226, 188, 114)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 480,
+    "w": 900,
+    "h": 293.71875,
+    "base": {
+     "color": "rgb(251, 250, 247)",
+     "size": 96,
+     "weight": 800,
+     "spacing": -1.92,
+     "upper": true,
+     "lh": 97.92,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "…pero",
+       "color": "rgb(251, 250, 247)",
+       "size": 96,
+       "weight": 800,
+       "spacing": -1.92,
+       "upper": true,
+       "lh": 97.92,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "deberías saber",
+       "color": "rgb(251, 250, 247)",
+       "size": 96,
+       "weight": 800,
+       "spacing": -1.92,
+       "upper": true,
+       "lh": 97.92,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "esto.",
+       "color": "rgb(226, 188, 114)",
+       "size": 96,
+       "weight": 800,
+       "spacing": -1.92,
+       "upper": true,
+       "lh": 97.92,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "rect",
+    "color": "rgb(56, 66, 16)",
+    "x": 90,
+    "y": 698.1875,
+    "w": 90,
+    "h": 8
+   },
+   {
+    "t": "text",
+    "x": 897.8125,
+    "y": 81,
+    "w": 92.1875,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "03",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 240,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Lo que dice la evidencia",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 310,
+    "w": 900,
+    "h": 318.1875,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 78,
+     "weight": 800,
+     "spacing": -1.56,
+     "upper": true,
+     "lh": 79.56,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Si no tienes lesión,",
+       "color": "rgb(27, 32, 19)",
+       "size": 78,
+       "weight": 800,
+       "spacing": -1.56,
+       "upper": true,
+       "lh": 79.56,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "bajar profundo",
+       "color": "rgb(27, 32, 19)",
+       "size": 78,
+       "weight": 800,
+       "spacing": -1.56,
+       "upper": true,
+       "lh": 79.56,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "no daña",
+       "color": "rgb(196, 136, 47)",
+       "size": 78,
+       "weight": 800,
+       "spacing": -1.56,
+       "upper": true,
+       "lh": 79.56,
+       "align": "start"
+      },
+      {
+       "text": " tu rodilla",
+       "color": "rgb(27, 32, 19)",
+       "size": 78,
+       "weight": 800,
+       "spacing": -1.56,
+       "upper": true,
+       "lh": 79.56,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "por sí solo.",
+       "color": "rgb(27, 32, 19)",
+       "size": 78,
+       "weight": 800,
+       "spacing": -1.56,
+       "upper": true,
+       "lh": 79.56,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 776.1875,
+    "w": 900,
+    "h": 163.78125,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 42,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 54.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Tu rodilla está hecha para doblarse.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Lo que más pesa es cómo controlas",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "el movimiento y cuánta carga usas.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 1238,
+    "w": 264.09375,
+    "h": 32,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Sentadilla profunda",
+       "color": "rgb(56, 66, 16)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 766.15625,
+    "y": 1238,
+    "w": 223.84375,
+    "h": 32,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "@abrahamrdz.fit",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/lado.png",
+    "x": 585.890625,
+    "y": 570,
+    "w": 454.109375,
+    "h": 720
+   },
+   {
+    "t": "text",
+    "x": 895.015625,
+    "y": 81,
+    "w": 94.984375,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "04",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Y este también",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 138.875,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 62,
+     "weight": 800,
+     "spacing": -1.24,
+     "upper": false,
+     "lh": 69.44,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "“Que la rodilla ",
+       "color": "rgb(163, 156, 135)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      },
+      {
+       "text": "no pase",
+       "color": "rgb(163, 156, 135)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "la punta del pie.",
+       "color": "rgb(163, 156, 135)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      },
+      {
+       "text": "”",
+       "color": "rgb(163, 156, 135)",
+       "size": 62,
+       "weight": 800,
+       "spacing": -1.24,
+       "upper": false,
+       "lh": 69.44,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 444.875,
+    "w": 480,
+    "h": 218.375,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 42,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 54.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Si pasa, no pasa nada.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Depende de tus",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "proporciones y de",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "cómo te mueves.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "rect",
+    "color": "rgb(168, 72, 44)",
+    "x": 554.34375,
+    "y": 290,
+    "w": 261.265625,
+    "h": 12
+   },
+   {
+    "t": "rect",
+    "color": "rgb(168, 72, 44)",
+    "x": 84,
+    "y": 359.4375,
+    "w": 520.5,
+    "h": 12
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "img",
+    "src": "img/pensando.png",
+    "x": 220,
+    "y": 607.015625,
+    "w": 640,
+    "h": 712.984375
+   },
+   {
+    "t": "text",
+    "x": 897.4375,
+    "y": 81,
+    "w": 92.5625,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "05",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Entonces",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 179.5,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 88,
+     "weight": 800,
+     "spacing": -1.76,
+     "upper": true,
+     "lh": 89.76,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "¿Qué tan",
+       "color": "rgb(27, 32, 19)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "abajo ",
+       "color": "rgb(27, 32, 19)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      },
+      {
+       "text": "bajo?",
+       "color": "rgb(196, 136, 47)",
+       "size": 88,
+       "weight": 800,
+       "spacing": -1.76,
+       "upper": true,
+       "lh": 89.76,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 471.5,
+    "w": 900,
+    "h": 109.1875,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 42,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 54.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Hasta donde controles el movimiento.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Ni más, ni menos.",
+       "color": "rgb(94, 91, 78)",
+       "size": 42,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 54.6,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 278,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 473.484375,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 668.96875,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "rect",
+    "color": "rgb(221, 214, 198)",
+    "x": 90,
+    "y": 864.453125,
+    "w": 900,
+    "h": 3
+   },
+   {
+    "t": "text",
+    "x": 896.34375,
+    "y": 81,
+    "w": 93.65625,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "06",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Lo que sí importa",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 339,
+    "w": 60,
+    "h": 42,
+    "base": {
+     "color": "rgb(196, 136, 47)",
+     "size": 34,
+     "weight": 800,
+     "spacing": 1.7,
+     "upper": false,
+     "lh": 40.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "01",
+       "color": "rgb(196, 136, 47)",
+       "size": 34,
+       "weight": 800,
+       "spacing": 1.7,
+       "upper": false,
+       "lh": 40.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 186,
+    "y": 325,
+    "w": 661.515625,
+    "h": 104.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 54,
+     "weight": 800,
+     "spacing": -1.08,
+     "upper": true,
+     "lh": 56.7,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Control",
+       "color": "rgb(27, 32, 19)",
+       "size": 54,
+       "weight": 800,
+       "spacing": -1.08,
+       "upper": true,
+       "lh": 56.7,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Baja sin rebotar ni perder la postura.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 37.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 534.484375,
+    "w": 60,
+    "h": 42,
+    "base": {
+     "color": "rgb(196, 136, 47)",
+     "size": 34,
+     "weight": 800,
+     "spacing": 1.7,
+     "upper": false,
+     "lh": 40.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "02",
+       "color": "rgb(196, 136, 47)",
+       "size": 34,
+       "weight": 800,
+       "spacing": 1.7,
+       "upper": false,
+       "lh": 40.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 186,
+    "y": 520.484375,
+    "w": 585.0625,
+    "h": 104.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 54,
+     "weight": 800,
+     "spacing": -1.08,
+     "upper": true,
+     "lh": 56.7,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Rango",
+       "color": "rgb(27, 32, 19)",
+       "size": 54,
+       "weight": 800,
+       "spacing": -1.08,
+       "upper": true,
+       "lh": 56.7,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Gánalo poco a poco, sin forzarlo.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 37.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 729.96875,
+    "w": 60,
+    "h": 42,
+    "base": {
+     "color": "rgb(196, 136, 47)",
+     "size": 34,
+     "weight": 800,
+     "spacing": 1.7,
+     "upper": false,
+     "lh": 40.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "03",
+       "color": "rgb(196, 136, 47)",
+       "size": 34,
+       "weight": 800,
+       "spacing": 1.7,
+       "upper": false,
+       "lh": 40.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 186,
+    "y": 715.96875,
+    "w": 668.328125,
+    "h": 104.484375,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 54,
+     "weight": 800,
+     "spacing": -1.08,
+     "upper": true,
+     "lh": 56.7,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Carga",
+       "color": "rgb(27, 32, 19)",
+       "size": 54,
+       "weight": 800,
+       "spacing": -1.08,
+       "upper": true,
+       "lh": 56.7,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "Súbela cuando la técnica esté sólida.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 37.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 923.453125,
+    "w": 900,
+    "h": 93.59375,
+    "base": {
+     "color": "rgb(94, 91, 78)",
+     "size": 36,
+     "weight": 500,
+     "spacing": 0,
+     "upper": false,
+     "lh": 46.8,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Si te duele, no lo fuerces. Si el dolor",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 46.8,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "no se va, revísalo con un profesional.",
+       "color": "rgb(94, 91, 78)",
+       "size": 36,
+       "weight": 500,
+       "spacing": 0,
+       "upper": false,
+       "lh": 46.8,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 1238,
+    "w": 260.359375,
+    "h": 32,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Estructura primero.",
+       "color": "rgb(56, 66, 16)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 766.15625,
+    "y": 1238,
+    "w": 223.84375,
+    "h": 32,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "@abrahamrdz.fit",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "bg": "rgb(237, 232, 222)",
+  "items": [
+   {
+    "t": "img",
+    "src": "img/retrato-bn.png",
+    "x": 416.578125,
+    "y": 550,
+    "w": 653.421875,
+    "h": 800
+   },
+   {
+    "t": "img",
+    "src": "img/ar-monograma-olivo.svg",
+    "x": 90,
+    "y": 80,
+    "w": 48.015625,
+    "h": 34
+   },
+   {
+    "t": "text",
+    "x": 896.84375,
+    "y": 81,
+    "w": 93.15625,
+    "h": 32,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 26,
+     "weight": 700,
+     "spacing": 3.12,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "07",
+       "color": "rgb(196, 136, 47)",
+       "size": 26,
+       "weight": 800,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      },
+      {
+       "text": "/07",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 700,
+       "spacing": 3.12,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 200,
+    "w": 900,
+    "h": 34,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 28,
+     "weight": 700,
+     "spacing": 5.6,
+     "upper": true,
+     "lh": 33.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Guárdalo",
+       "color": "rgb(56, 66, 16)",
+       "size": 28,
+       "weight": 700,
+       "spacing": 5.6,
+       "upper": true,
+       "lh": 33.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 262,
+    "w": 900,
+    "h": 244.78125,
+    "base": {
+     "color": "rgb(27, 32, 19)",
+     "size": 80,
+     "weight": 800,
+     "spacing": -1.6,
+     "upper": true,
+     "lh": 81.6,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Mándaselo a",
+       "color": "rgb(27, 32, 19)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "quien te dijo",
+       "color": "rgb(27, 32, 19)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ],
+     [
+      {
+       "text": "que no ",
+       "color": "rgb(27, 32, 19)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      },
+      {
+       "text": "bajaras.",
+       "color": "rgb(196, 136, 47)",
+       "size": 80,
+       "weight": 800,
+       "spacing": -1.6,
+       "upper": true,
+       "lh": 81.6,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 1196,
+    "w": 380,
+    "h": 32,
+    "base": {
+     "color": "rgb(56, 66, 16)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "@abrahamrdz.fit",
+       "color": "rgb(56, 66, 16)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   },
+   {
+    "t": "text",
+    "x": 90,
+    "y": 1238,
+    "w": 380,
+    "h": 32,
+    "base": {
+     "color": "rgb(163, 156, 135)",
+     "size": 26,
+     "weight": 600,
+     "spacing": 0,
+     "upper": false,
+     "lh": 31.2,
+     "align": "start"
+    },
+    "lines": [
+     [
+      {
+       "text": "Con cabeza, con gusto.",
+       "color": "rgb(163, 156, 135)",
+       "size": 26,
+       "weight": 600,
+       "spacing": 0,
+       "upper": false,
+       "lh": 31.2,
+       "align": "start"
+      }
+     ]
+    ]
+   }
+  ]
+ }
+]
