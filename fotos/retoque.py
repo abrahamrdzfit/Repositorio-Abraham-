@@ -16,6 +16,20 @@ for n, zonas in ZONAS.items():
     o = Image.fromarray(a, 'RGBA'); o.save(f'recortes/{n}.png')
     f = Image.new('RGB', (o.width + 160, o.height + 160), ARENA); f.paste(o, (80, 80), o); f.save(f'recortes/{n}-arena.png'); print('retocado', n)
 
+# IMG_3714: tela gris a la derecha de la esquina del cajón (x > borde del cajón, entre la short y el cajón)
+im = Image.open('recortes/IMG_3714.png'); a = np.asarray(im).copy(); H, W = a.shape[:2]
+c = a[..., :3].astype(int); croma = c.max(2) - c.min(2)
+base = np.where(a[H - 5, :, 3] > 200)[0]; xb = base.max()
+yy, xx = np.mgrid[0:H, 0:W]
+gris = (croma < 16) & ((c[..., 2] - c[..., 1]) > 2)
+zona = (xx > xb) & (yy > H - 560) & (yy < H - 400)
+a[..., 3] = np.where(zona & gris, 0, a[..., 3])
+madera = (c[:, xb - 10, 0] - c[:, xb - 10, 2]) > 45
+ytop = int(np.where(madera[H // 2:])[0].min() + H // 2) if madera[H // 2:].any() else H
+filas_caja = np.where(madera)[0]; ytop = int(filas_caja[filas_caja > H - 700].min()) if (filas_caja > H - 700).any() else H
+a[ytop + 15:, xb + 2:, 3] = 0          # a la derecha del cajón, debajo de su borde: solo fondo
+Image.fromarray(a, 'RGBA').save('recortes/IMG_3714.png')
+
 # Paso final para todos: conserva solo la figura principal (persona + cajón) y quita restos sueltos
 import glob
 from PIL import ImageDraw
