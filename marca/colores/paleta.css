@@ -1,0 +1,19 @@
+/* Paleta AR · Abraham Rodríguez (@abrahamrdz.fit) */
+:root{
+  /* principales */
+  --carbon:#1B2013;  /* texto, fondos de bucle */
+  --olivo:#384210;   /* color de marca, logo, títulos */
+  --piedra:#A39C87;  /* líneas, equipo, secundarios */
+  --ocre:#C4882F;    /* acento: una palabra por pantalla */
+  --arena:#EDE8DE;   /* fondo de video, cajas */
+  --hueso:#FBFAF7;   /* fondo de papel / PDF */
+  /* funcionales */
+  --olivo-claro:#9AA65A; /* ✓ correcto, músculo activo */
+  --terracota:#A8482C;   /* ✗ error, alerta */
+  --ocre-claro:#E2BC72;  /* acento sobre fondo oscuro */
+  --sombra:#3A4230;      /* figuras, segundo plano */
+  --gris:#5E5B4E;        /* texto de apoyo en video */
+  --texto-2:#6D6857;     /* notas en PDF */
+  --linea:#DDD6C6;       /* divisiones de tabla */
+  --fuente:'Montserrat',Arial,Helvetica,sans-serif;
+}

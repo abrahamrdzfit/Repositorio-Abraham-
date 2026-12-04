@@ -1,0 +1,21 @@
+{
+  "principales": {
+    "carbon": {"hex": "#1B2013", "rgb": [27, 32, 19], "cmyk_aprox": [16, 0, 41, 87], "uso": "Texto, fondos de bucle"},
+    "olivo":  {"hex": "#384210", "rgb": [56, 66, 16], "cmyk_aprox": [15, 0, 76, 74], "uso": "Color de marca, logo, títulos"},
+    "piedra": {"hex": "#A39C87", "rgb": [163, 156, 135], "cmyk_aprox": [0, 4, 17, 36], "uso": "Líneas, equipo, secundarios"},
+    "ocre":   {"hex": "#C4882F", "rgb": [196, 136, 47], "cmyk_aprox": [0, 31, 76, 23], "uso": "Acento: una palabra o detalle por pantalla"},
+    "arena":  {"hex": "#EDE8DE", "rgb": [237, 232, 222], "cmyk_aprox": [0, 2, 6, 7], "uso": "Fondo de video, cajas"},
+    "hueso":  {"hex": "#FBFAF7", "rgb": [251, 250, 247], "cmyk_aprox": [0, 0, 2, 2], "uso": "Fondo de papel / PDF"}
+  },
+  "funcionales": {
+    "olivo_claro": {"hex": "#9AA65A", "uso": "Correcto (✓), músculo activo"},
+    "terracota":   {"hex": "#A8482C", "uso": "Error (✗), alerta"},
+    "ocre_claro":  {"hex": "#E2BC72", "uso": "Acento sobre fondo oscuro"},
+    "sombra":      {"hex": "#3A4230", "uso": "Figuras, segundo plano"},
+    "gris":        {"hex": "#5E5B4E", "uso": "Texto de apoyo en video"},
+    "texto_2":     {"hex": "#6D6857", "uso": "Notas en PDF"},
+    "linea":       {"hex": "#DDD6C6", "uso": "Divisiones de tabla"}
+  },
+  "proporcion": {"arena_hueso": 0.60, "carbon": 0.25, "olivo": 0.10, "ocre": 0.05},
+  "nota": "CMYK aproximado por conversión directa; validar con la imprenta o pedir equivalentes Pantone."
+}

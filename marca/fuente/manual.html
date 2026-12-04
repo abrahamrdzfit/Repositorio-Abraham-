@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Manual de marca AR · Abraham Rodríguez</title>
+<style>
+@font-face{font-family:'Montserrat';src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7;
+--olivoClaro:#9AA65A;--terracota:#A8482C;--ocreClaro:#E2BC72;--sombra:#3A4230;--gris:#5E5B4E;--linea:#DDD6C6;--texto2:#6D6857}
+@page{size:11in 8.5in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;color:var(--carbon);background:#ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:500}
+.page{width:11in;height:8.5in;padding:.55in .6in .5in;position:relative;overflow:hidden;background:var(--hueso);page-break-after:always;display:flex;flex-direction:column}
+.page.dark{background:var(--carbon);color:var(--hueso)}
+.page.olive{background:var(--olivo);color:var(--hueso)}
+.page.sand{background:var(--arena)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--texto2);border-bottom:1px solid var(--linea);padding-bottom:8px;margin-bottom:22px}
+.dark .top,.olive .top{color:var(--piedra);border-color:rgba(251,250,247,.15)}
+.top img{height:14px}
+.sec{font-size:10px;font-weight:800;letter-spacing:3px;color:var(--olivo);text-transform:uppercase}
+.dark .sec,.olive .sec{color:var(--ocreClaro)}
+h1{font-weight:900;font-size:44px;letter-spacing:-1.5px;line-height:1;color:var(--olivo);margin:6px 0 10px;text-transform:uppercase}
+.dark h1,.olive h1{color:var(--hueso)}
+h1 em{font-style:normal;color:var(--ocre)}
+h2{font-weight:800;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin-bottom:7px}
+.dark h2,.olive h2{color:var(--ocreClaro)}
+p,li{font-size:12px;line-height:1.55}
+li.x,li.ok{list-style:none;margin-left:-15px}
+.lead{font-size:14.5px;line-height:1.5;max-width:640px;font-weight:500}
+ul{padding-left:15px}
+li{margin-bottom:3px}
+b{font-weight:700}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mt{margin-top:18px}.mt2{margin-top:10px}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:8.5px;font-weight:600;color:var(--piedra);padding-top:8px;border-top:1px solid var(--linea)}
+.dark .foot,.olive .foot{border-color:rgba(251,250,247,.15)}
+.foot b{color:var(--olivo)} .dark .foot b,.olive .foot b{color:var(--ocreClaro)}
+.box{background:var(--arena);padding:12px 14px;border-left:4px solid var(--ocre)}
+.no{border-left-color:var(--terracota)}
+.tag{display:inline-block;background:var(--arena);font-size:9px;font-weight:700;padding:4px 9px;border-radius:20px;letter-spacing:.5px;margin:0 4px 4px 0}
+.tag.o{background:var(--olivo);color:var(--hueso)}
+table{width:100%;border-collapse:collapse;font-size:11px}
+th{background:var(--carbon);color:var(--hueso);font-weight:700;text-align:left;padding:7px 8px;font-size:9.5px;letter-spacing:.8px;text-transform:uppercase}
+td{padding:7px 8px;border-bottom:1px solid var(--linea);vertical-align:top;line-height:1.4}
+td.k{font-weight:700;white-space:nowrap}
+code{font-family:'Montserrat';font-weight:700;background:var(--arena);padding:1px 4px;font-size:9.5px}
+.logo{display:block}
+.ok::before{content:'✓ ';color:var(--olivoClaro);font-weight:900}
+.x::before{content:'✗ ';color:var(--terracota);font-weight:900}
+/* swatches */
+.sw{height:170px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:10px;line-height:1.5}
+.sw .n{font-weight:900;font-size:16px;text-transform:uppercase;letter-spacing:.5px}
+.sw .h{font-weight:800;font-size:11px}
+.sw2{height:62px;padding:8px 10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:9.5px;line-height:1.35}
+.sw2 .n{font-weight:800;font-size:11px}
+/* tipo */
+.spec{font-size:8.5px;font-weight:700;color:var(--texto2);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+/* phones */
+.phone{width:212px;height:377px;position:relative;overflow:hidden;background:var(--arena);flex:none;box-shadow:0 0 0 1px var(--linea)}
+.phone img{width:100%;height:100%;object-fit:cover;display:block}
+.cap{font-size:10px;font-weight:600;color:var(--texto2);margin-top:6px;line-height:1.4;max-width:215px}
+</style></head><body>
+
+<!-- 1 PORTADA -->
+<div class="page olive" style="padding:.7in .8in">
+  <div style="display:flex;justify-content:space-between;font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--ocreClaro)"><span>Manual de marca · v1.0</span><span>Diciembre 2026</span></div>
+  <div style="flex:1;display:flex;align-items:center;gap:60px">
+    <img src="../logo/ar-monograma-hueso.svg" style="width:330px">
+    <div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;color:var(--ocreClaro)">Coach</div>
+      <div style="font-size:52px;font-weight:900;letter-spacing:-1.5px;line-height:.95;margin:8px 0 14px">ABRAHAM<br>RODRÍGUEZ</div>
+      <div style="font-size:16px;font-weight:700">@abrahamrdz.fit</div>
+      <div style="width:60px;height:5px;background:var(--ocre);margin:26px 0 18px"></div>
+      <div style="font-size:15px;font-weight:600;line-height:1.5">Identidad, logo, tipografía, color<br>y reglas de uso por formato.</div>
+    </div>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--piedra)"><span>Con cabeza, con gusto.</span><span>Estructura primero.</span></div>
+</div>
+
+<!-- 2 INDICE + ESENCIA -->
+<div class="page">
+  <div class="top"><span>Manual de marca AR</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="g2" style="grid-template-columns:1fr 1.4fr;gap:50px;flex:1">
+    <div>
+      <div class="sec">Contenido</div>
+      <h1>Índice</h1>
+      <table class="mt2" style="font-size:10.5px">
+        <tr><td class="k">01</td><td>Esencia de la marca</td></tr>
+        <tr><td class="k">02</td><td>Logo: monograma, construcción y versiones</td></tr>
+        <tr><td class="k">03</td><td>Área de protección, tamaños y usos incorrectos</td></tr>
+        <tr><td class="k">04</td><td>Color: paleta, roles y contraste</td></tr>
+        <tr><td class="k">05</td><td>Tipografía: Montserrat y jerarquías</td></tr>
+        <tr><td class="k">06</td><td>Elementos gráficos e ilustración</td></tr>
+        <tr><td class="k">07</td><td>Voz y tono</td></tr>
+        <tr><td class="k">08</td><td>Formato Reel AR</td></tr>
+        <tr><td class="k">09</td><td>Historias</td></tr>
+        <tr><td class="k">10</td><td>Documentos PDF (rutinas, recetarios, planes)</td></tr>
+        <tr><td class="k">11</td><td>Formatos futuros</td></tr>
+        <tr><td class="k">12</td><td>Kit de archivos y qué falta definir</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="sec">01 · Esencia</div>
+      <h1>El entrenador que <em>sí sabe</em> de nutrición</h1>
+      <p class="lead">Abraham Rodríguez es entrenador personal en Monterrey (presencial en Smart Fit Plaza Real y en línea) y estudiante de Nutrición en FaSPyN UANL. La marca AR traduce la ciencia del entrenamiento y la nutrición en acciones prácticas, sin promesas milagro.</p>
+      <div class="g2 mt" style="gap:18px">
+        <div><h2>Taglines</h2><p style="font-size:15px;font-weight:800;line-height:1.35">Con cabeza, con gusto.<br>Estructura primero.</p></div>
+        <div><h2>Arquetipo</h2><p>Sabio + uno más del barrio. Sabe del tema, no presume. Regio, directo, cercano, con humor ligero.</p></div>
+        <div><h2>Valores visuales</h2><p><b>Orden</b> (estructura, retícula, números) · <b>Claridad</b> (una idea por pantalla) · <b>Calidez</b> (tonos tierra, no neón) · <b>Honestidad</b> (sin efectos llamativos ni promesas).</p></div>
+        <div><h2>Personalidad en 4 palabras</h2><p><span class="tag o">Estructurado</span><span class="tag o">Cercano</span><span class="tag">Honesto</span><span class="tag">Práctico</span></p></div>
+      </div>
+      <div class="box mt"><p><b>Regla madre:</b> si una pieza se ve como "fitness genérico" (negro con verde neón, degradados, fuego, flechas brillantes), no es AR. AR se ve terroso, ordenado y tipográfico.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 02</span></div>
+</div>
+
+<!-- 3 LOGO -->
+<div class="page">
+  <div class="top"><span>02 · Logo</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">02 · Logo</div>
+  <h1>Monograma <em>AR</em></h1>
+  <div class="g2" style="grid-template-columns:1.15fr 1fr;gap:40px;flex:1">
+    <div style="position:relative">
+      <svg viewBox="-150 -150 2700 2000" style="width:100%;background:var(--arena)">
+        <g stroke="#A39C87" stroke-width="5" stroke-dasharray="20 14" fill="none">
+          <line x1="-150" y1="0" x2="2550" y2="0"/><line x1="-150" y1="304" x2="2550" y2="304"/>
+          <line x1="-150" y1="835" x2="2550" y2="835"/><line x1="-150" y1="1136" x2="2550" y2="1136"/><line x1="-150" y1="1699" x2="2550" y2="1699"/>
+          <line x1="-150" y1="1955" x2="1078" y2="-172"/><line x1="1854" y1="1955" x2="749" y2="41"/>
+        </g>
+        <g fill="#384210" opacity=".92"><polygon points="0,1699 977,10 1351,658 998,658 975,619 351,1699"/><polygon points="1178,0 2228,0 2399,301 1917,1136 1630,1136 1954,1699 1603,1699 1279,1136 870,1136 1042,835 1743,835 2046,304 1351,304"/></g>
+        <g font-family="Montserrat" font-weight="800" font-size="62" fill="#C4882F">
+          <text x="2420" y="170">x</text><text x="2420" y="1000">x</text><text x="300" y="1500">60°</text>
+        </g>
+      </svg>
+      <p class="cap" style="max-width:none">Retícula de construcción: todas las diagonales van a 60°; las barras horizontales tienen el mismo grosor (x). Proporción del monograma ≈ 1.41 : 1 (ancho : alto).</p>
+    </div>
+    <div>
+      <h2>Qué es</h2>
+      <p>Las iniciales <b>A</b> y <b>R</b> entrelazadas en trazos geométricos gruesos. La A se construye con una sola diagonal y su barra; la R comparte la diagonal y se abre en un bucle cuadrado con pierna a 60°. Comunica <b>estructura</b> (ángulos exactos, grosor constante) y <b>movimiento</b> (diagonales hacia adelante).</p>
+      <h2 class="mt">Reglas de construcción</h2>
+      <ul>
+        <li>Ángulo único: <b>60°</b> respecto a la horizontal.</li>
+        <li>Grosor único: el alto de cada barra horizontal (≈ 18% de la altura total) = módulo <b>x</b>.</li>
+        <li>Esquinas siempre rectas, sin redondeo ni biseles.</li>
+        <li>Siempre en una sola tinta plana. Sin contornos, sombras, degradados ni 3D.</li>
+      </ul>
+      <h2 class="mt">Versiones del logo</h2>
+      <table>
+        <tr><td class="k">Monograma</td><td>Uso principal: perfil, cierre de reels, encabezados, merch, marca de agua.</td></tr>
+        <tr><td class="k">Firma horizontal</td><td>Monograma + "Coach / ABRAHAM RODRÍGUEZ / @abrahamrdz.fit". Documentos y PDFs.</td></tr>
+        <tr><td class="k">Firma vertical</td><td>Monograma centrado + @abrahamrdz.fit (+ tagline). Pantalla final de reels y portadas.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 03</span></div>
+</div>
+
+<!-- 4 VERSIONES COLOR + FIRMAS -->
+<div class="page">
+  <div class="top"><span>02 · Logo</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">02 · Logo</div>
+  <h1>Versiones de <em>color</em> y firmas</h1>
+  <div class="g4">
+    <div><div style="background:var(--hueso);box-shadow:0 0 0 1px var(--linea);height:130px;display:grid;place-items:center"><img src="../logo/ar-monograma-olivo.svg" style="width:120px"></div><p class="cap"><b>Principal.</b> Olivo sobre hueso o arena.</p></div>
+    <div><div style="background:var(--olivo);height:130px;display:grid;place-items:center"><img src="../logo/ar-monograma-hueso.svg" style="width:120px"></div><p class="cap"><b>Negativo.</b> Hueso sobre olivo.</p></div>
+    <div><div style="background:var(--carbon);height:130px;display:grid;place-items:center"><img src="../logo/ar-monograma-hueso.svg" style="width:120px"></div><p class="cap"><b>Negativo oscuro.</b> Hueso sobre carbón.</p></div>
+    <div><div style="background:var(--arena);height:130px;display:grid;place-items:center"><img src="../logo/ar-monograma-carbon.svg" style="width:120px"></div><p class="cap"><b>Monocromo.</b> Carbón; para 1 tinta, sellos, fotocopias.</p></div>
+  </div>
+  <div class="g2 mt" style="grid-template-columns:1.25fr 1fr">
+    <div>
+      <h2>Firma horizontal (documentos)</h2>
+      <div style="background:var(--hueso);box-shadow:0 0 0 1px var(--linea);padding:22px 26px;display:flex;align-items:center;gap:16px">
+        <img src="../logo/ar-monograma-olivo.svg" style="height:58px">
+        <div><div style="font-size:10px;color:var(--piedra);font-weight:600;letter-spacing:2px;text-transform:uppercase">Coach</div>
+        <div style="font-weight:800;font-size:19px;letter-spacing:.5px;line-height:1.15">ABRAHAM RODRÍGUEZ</div>
+        <div style="font-weight:700;font-size:13px;color:var(--olivo)">@abrahamrdz.fit</div></div>
+      </div>
+      <p class="cap" style="max-width:none">Altura del monograma = alto del bloque de texto. Separación = ½ ancho del monograma (≈ 1x). "Coach" en piedra 600 espaciado; nombre 800 mayúsculas; usuario en olivo 700.</p>
+    </div>
+    <div>
+      <h2>Firma vertical (cierre de video)</h2>
+      <div style="background:var(--arena);padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px">
+        <img src="../logo/ar-monograma-olivo.svg" style="height:58px">
+        <div style="font-weight:800;font-size:17px">@abrahamrdz.fit</div>
+        <div style="font-weight:600;font-size:10px;color:var(--texto2)">Con cabeza, con gusto.</div>
+      </div>
+      <p class="cap" style="max-width:none">El logo aparece <b>solo al final</b> del reel, con entrada elástica y revelado diagonal siguiendo el ángulo de 60°.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 04</span></div>
+</div>
+
+<!-- 5 PROTECCION + INCORRECTOS -->
+<div class="page">
+  <div class="top"><span>03 · Uso del logo</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">03 · Uso del logo</div>
+  <h1>Protección, tamaño y <em>lo que no</em></h1>
+  <div class="g2" style="grid-template-columns:1fr 1.6fr;gap:36px">
+    <div>
+      <div style="background:var(--arena);padding:22px;display:grid;place-items:center">
+        <div style="padding:26px;outline:2px dashed var(--ocre);position:relative"><img src="../logo/ar-monograma-olivo.svg" style="width:170px;display:block;outline:1px solid var(--piedra)"></div>
+      </div>
+      <p class="mt2"><b>Área de protección:</b> 1x por cada lado (x = grosor de la barra ≈ 18% de la altura del monograma). Nada de texto, bordes ni otros logos dentro.</p>
+      <table class="mt2">
+        <tr><th>Medio</th><th>Tamaño mínimo (alto)</th></tr>
+        <tr><td>Pantalla</td><td>24 px monograma · 40 px firma horizontal</td></tr>
+        <tr><td>Impreso</td><td>8 mm monograma · 14 mm firma horizontal</td></tr>
+        <tr><td>Bordado / merch</td><td>15 mm (el hueco entre A y R es fino)</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Usos incorrectos</h2>
+      <div class="g4" style="gap:10px">
+        <div><div style="background:var(--arena);height:86px;display:grid;place-items:center"><img src="../logo/ar-monograma-olivo.svg" style="width:90px;height:48px;object-fit:fill"></div><p class="cap x">Deformar o estirar</p></div>
+        <div><div style="background:var(--arena);height:86px;display:grid;place-items:center"><img src="../logo/ar-monograma-olivo.svg" style="width:80px;transform:rotate(-15deg)"></div><p class="cap x">Rotar o inclinar</p></div>
+        <div><div style="background:var(--arena);height:86px;display:grid;place-items:center"><div style="width:80px;height:57px;background:linear-gradient(90deg,#9AA65A,#C4882F);-webkit-mask:url(../logo/ar-monograma-olivo.svg) center/contain no-repeat"></div></div><p class="cap x">Degradados o colores fuera de paleta</p></div>
+        <div><div style="background:var(--arena);height:86px;display:grid;place-items:center"><img src="../logo/ar-monograma-olivo.svg" style="width:80px;filter:drop-shadow(5px 5px 3px rgba(0,0,0,.5))"></div><p class="cap x">Sombras, brillos, 3D</p></div>
+        <div><div style="background:var(--olivo);height:86px;display:grid;place-items:center"><img src="../logo/ar-monograma-carbon.svg" style="width:80px"></div><p class="cap x">Poco contraste (carbón/olivo sobre olivo)</p></div>
+        <div><div style="background:var(--arena);height:86px;display:grid;place-items:center;overflow:hidden"><div style="position:relative"><img src="../logo/ar-monograma-olivo.svg" style="width:80px"><span style="position:absolute;left:8px;top:16px;font-weight:900;font-size:18px;color:var(--ocre)">FIT</span></div></div><p class="cap x">Agregar o encimar elementos</p></div>
+        <div><div style="background:url(img/ej-reel-press.png) center/cover;height:86px;display:grid;place-items:center"><img src="../logo/ar-monograma-olivo.svg" style="width:70px;opacity:.6"></div><p class="cap x">Transparencias o fondos cargados</p></div>
+        <div><div style="background:#0c0c0e;height:86px;display:grid;place-items:center"><img src="../logo/ar-monograma-hueso.svg" style="width:70px;filter:sepia(1) saturate(8) hue-rotate(40deg) brightness(1.6)"></div><p class="cap x">Estilo "fitness neón"</p></div>
+      </div>
+      <div class="box mt"><p>Fuera del monograma, el nombre se escribe siempre <b>Abraham Rodríguez</b> (con acento) y el usuario <b>@abrahamrdz.fit</b> en minúsculas. No usar correo ni teléfono en piezas públicas salvo que se pida.</p></div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 05</span></div>
+</div>
+
+<!-- 6 COLOR -->
+<div class="page">
+  <div class="top"><span>04 · Color</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">04 · Color</div>
+  <h1>Paleta <em>AR</em></h1>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:0">
+    <div class="sw" style="background:var(--carbon);color:var(--hueso)"><span class="n">Carbón</span><span class="h">#1B2013</span>RGB 27 32 19<br>CMYK~ 16 0 41 87<br>Texto, fondos de bucle</div>
+    <div class="sw" style="background:var(--olivo);color:var(--hueso)"><span class="n">Olivo</span><span class="h">#384210</span>RGB 56 66 16<br>CMYK~ 15 0 76 74<br>Color de marca, logo, títulos</div>
+    <div class="sw" style="background:var(--piedra);color:var(--carbon)"><span class="n">Piedra</span><span class="h">#A39C87</span>RGB 163 156 135<br>CMYK~ 0 4 17 36<br>Líneas, equipo, secundarios</div>
+    <div class="sw" style="background:var(--ocre);color:var(--carbon)"><span class="n">Ocre</span><span class="h">#C4882F</span>RGB 196 136 47<br>CMYK~ 0 31 76 23<br>Acento: la palabra clave</div>
+    <div class="sw" style="background:var(--arena);color:var(--carbon)"><span class="n">Arena</span><span class="h">#EDE8DE</span>RGB 237 232 222<br>CMYK~ 0 2 6 7<br>Fondo de video, cajas</div>
+    <div class="sw" style="background:var(--hueso);color:var(--carbon);box-shadow:inset 0 0 0 1px var(--linea)"><span class="n">Hueso</span><span class="h">#FBFAF7</span>RGB 251 250 247<br>CMYK~ 0 0 2 2<br>Fondo de papel / PDF</div>
+  </div>
+  <div class="g2 mt" style="grid-template-columns:1.2fr 1fr;gap:30px">
+    <div>
+      <h2>Colores funcionales (solo con significado)</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr)">
+        <div class="sw2" style="background:var(--olivoClaro)"><span class="n">Olivo claro</span>#9AA65A<br>✓ correcto, músculo activo</div>
+        <div class="sw2" style="background:var(--terracota);color:var(--hueso)"><span class="n">Terracota</span>#A8482C<br>✗ error, alerta</div>
+        <div class="sw2" style="background:var(--ocreClaro)"><span class="n">Ocre claro</span>#E2BC72<br>Acento sobre oscuro</div>
+        <div class="sw2" style="background:var(--sombra);color:var(--hueso)"><span class="n">Sombra</span>#3A4230<br>Figuras, 2º plano</div>
+        <div class="sw2" style="background:var(--gris);color:var(--hueso)"><span class="n">Gris</span>#5E5B4E<br>Texto de apoyo</div>
+        <div class="sw2" style="background:var(--texto2);color:var(--hueso)"><span class="n">Texto 2</span>#6D6857<br>Notas en PDF</div>
+        <div class="sw2" style="background:var(--linea)"><span class="n">Línea</span>#DDD6C6<br>Divisiones</div>
+      </div>
+      <h2 class="mt">Proporción de uso</h2>
+      <div style="display:flex;height:22px;font-size:8.5px;font-weight:800;align-items:stretch">
+        <div style="flex:60;background:var(--arena);display:flex;align-items:center;padding-left:6px">60% ARENA / HUESO</div>
+        <div style="flex:25;background:var(--carbon);color:var(--hueso);display:flex;align-items:center;padding-left:6px">25% CARBÓN</div>
+        <div style="flex:10;background:var(--olivo);color:var(--hueso);display:flex;align-items:center;padding-left:6px">10% OLIVO</div>
+        <div style="flex:5;background:var(--ocre)"></div>
+      </div>
+      <p class="mt2">Fondo claro casi siempre; carbón para texto y escenas de pausa; olivo para marca y títulos; <b>ocre en una sola palabra o detalle por pantalla</b> (≈5%).</p>
+    </div>
+    <div>
+      <h2>Contraste (WCAG)</h2>
+      <table>
+        <tr><th>Combinación</th><th>Ratio</th><th>Uso</th></tr>
+        <tr><td>Carbón / hueso</td><td>15.9</td><td class="ok">Todo</td></tr>
+        <tr><td>Olivo / hueso</td><td>10.3</td><td class="ok">Todo</td></tr>
+        <tr><td>Hueso / olivo</td><td>10.3</td><td class="ok">Todo</td></tr>
+        <tr><td>Ocre claro / carbón</td><td>9.2</td><td class="ok">Acento sobre oscuro</td></tr>
+        <tr><td>Terracota / hueso</td><td>5.5</td><td class="ok">Alertas</td></tr>
+        <tr><td>Ocre / carbón</td><td>5.5</td><td class="ok">Acento sobre oscuro</td></tr>
+        <tr><td>Ocre / hueso · arena</td><td>2.9 · 2.5</td><td>Titulares, kickers 800 y detalles; nunca párrafos</td></tr>
+        <tr><td>Piedra / hueso</td><td>2.6</td><td class="x">Nunca para texto pequeño</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach · CMYK aproximado: validar con la imprenta</span><span>@abrahamrdz.fit · 06</span></div>
+</div>
+
+<!-- 7 TIPOGRAFIA -->
+<div class="page">
+  <div class="top"><span>05 · Tipografía</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">05 · Tipografía</div>
+  <div class="g2" style="grid-template-columns:1fr 1.25fr;gap:40px;flex:1">
+    <div>
+      <div style="font-size:120px;font-weight:900;letter-spacing:-5px;line-height:.9;color:var(--olivo)">Aa</div>
+      <div style="font-size:34px;font-weight:800;letter-spacing:-1px;margin-top:6px">Montserrat</div>
+      <p class="mt2">Una sola familia para todo. Geométrica, sólida, con mayúsculas anchas que sostienen bien el estilo "pocas palabras, muy grandes". Licencia libre (SIL Open Font License) en Google Fonts.</p>
+      <div class="mt" style="display:grid;gap:5px">
+        <div style="font-weight:900;font-size:20px">Black 900 · <span style="font-size:13px">Títulos de documento</span></div>
+        <div style="font-weight:800;font-size:20px">ExtraBold 800 · <span style="font-size:13px">Titulares de video</span></div>
+        <div style="font-weight:700;font-size:20px">Bold 700 · <span style="font-size:13px">Etiquetas, kickers</span></div>
+        <div style="font-weight:600;font-size:20px">SemiBold 600 · <span style="font-size:13px">Datos, pies</span></div>
+        <div style="font-weight:500;font-size:20px">Medium 500 · <span style="font-size:13px">Cuerpo y aclaraciones</span></div>
+      </div>
+      <div class="box mt"><p><b>Respaldo:</b> si no está Montserrat (p. ej. en una app), usar Arial Bold / Helvetica; nunca una tipografía decorativa, script o condensada.</p></div>
+    </div>
+    <div>
+      <h2>Jerarquía en pantalla</h2>
+      <div style="background:var(--arena);padding:18px 20px">
+        <div class="spec">Kicker · 700 · mayúsculas · espaciado +0.2em</div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--carbon)">SEGURO TE HA PASADO ESTO:</div>
+        <div class="spec mt2">Titular · 800 · mayúsculas · interletra −0.02em</div>
+        <div style="font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.05">Y LO SIENTES<br><span style="color:var(--terracota)">PURO HOMBRO.</span></div>
+        <div class="spec mt2">Énfasis · la palabra clave en ocre (o terracota si es error)</div>
+        <div style="font-size:30px;font-weight:800;letter-spacing:-.5px;line-height:1.05">NO TE FALTA VOLUNTAD.<br>TE FALTA <span style="color:var(--ocre)">ESTRUCTURA.</span></div>
+        <div class="spec mt2">Aclaración · 500 · tipo oración</div>
+        <div style="font-size:15px;font-weight:500">la parte <b style="font-weight:800">clavicular</b> del pecho.</div>
+        <div class="spec mt2">Cita (mito) · 800 · tipo oración entre comillas</div>
+        <div style="font-size:22px;font-weight:800;line-height:1.1">“Tómate esto, a mí sí me <span style="color:var(--ocre)">funcionó.</span>”</div>
+      </div>
+      <h2 class="mt">Reglas</h2>
+      <ul>
+        <li>Titulares de video en <b>MAYÚSCULAS 800</b>; aclaraciones en minúsculas 500. Máximo 3 líneas por pantalla.</li>
+        <li>Interlineado apretado en titulares (1.0–1.05); cuerpo 1.45–1.55.</li>
+        <li>Nunca cursivas, subrayados decorativos ni contornos de texto. Para negar: tachado grueso.</li>
+        <li>Números grandes en 900 (contadores, ángulos, "35 MIN").</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 07</span></div>
+</div>
+
+<!-- 8 ESCALAS -->
+<div class="page">
+  <div class="top"><span>05 · Tipografía</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">05 · Tipografía</div>
+  <h1>Escalas por <em>formato</em></h1>
+  <div class="g2">
+    <div>
+      <h2>Video vertical · lienzo 1080 × 1920 px</h2>
+      <table>
+        <tr><th>Rol</th><th>Tamaño</th><th>Peso</th><th>Notas</th></tr>
+        <tr><td class="k">Número / dato héroe</td><td>130–150 px</td><td>800–900</td><td>"30 A 45°", "16"</td></tr>
+        <tr><td class="k">Titular principal</td><td>90–110 px</td><td>800</td><td>Interletra −3 px</td></tr>
+        <tr><td class="k">Titular secundario</td><td>56–70 px</td><td>800</td><td>2ª y 3ª línea</td></tr>
+        <tr><td class="k">Aclaración</td><td>44–54 px</td><td>500</td><td>Palabra clave en 800</td></tr>
+        <tr><td class="k">Kicker</td><td>30–36 px</td><td>700–800</td><td>Espaciado 5–8 px</td></tr>
+        <tr><td class="k">Usuario en cierre</td><td>70 px</td><td>800</td><td>Centrado bajo el logo</td></tr>
+      </table>
+      <p class="mt2">Columna de texto: margen izquierdo <b>90 px</b>, ancho máximo <b>800 px</b>, alineado a la izquierda (centrado solo en el cierre).</p>
+    </div>
+    <div>
+      <h2>Documento · carta (8.5 × 11 in)</h2>
+      <table>
+        <tr><th>Rol</th><th>Tamaño</th><th>Peso</th><th>Notas</th></tr>
+        <tr><td class="k">Título</td><td>34–40 pt</td><td>900</td><td>Olivo, interletra −1.5</td></tr>
+        <tr><td class="k">Kicker</td><td>10 pt</td><td>800</td><td>Mayúsculas, espaciado 2</td></tr>
+        <tr><td class="k">Subtítulo de bloque</td><td>10 pt</td><td>800</td><td>Olivo, mayúsculas, +1.5</td></tr>
+        <tr><td class="k">Cuerpo</td><td>9.5–10.5 pt</td><td>500</td><td>Interlineado 1.5</td></tr>
+        <tr><td class="k">Encabezado de tabla</td><td>9 pt</td><td>700</td><td>Hueso sobre carbón</td></tr>
+        <tr><td class="k">Notas / pie</td><td>8.5–9 pt</td><td>500–600</td><td>Texto 2 o piedra</td></tr>
+      </table>
+      <h2 class="mt">Carrusel / post · 1080 × 1350 px</h2>
+      <p>Titular 80–96 px / 800 · cuerpo 40–46 px / 500 · kicker 28 px / 700 · márgenes 90 px. Una idea por slide.</p>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 08</span></div>
+</div>
+
+<!-- 9 ELEMENTOS GRAFICOS -->
+<div class="page">
+  <div class="top"><span>06 · Elementos gráficos</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">06 · Elementos gráficos</div>
+  <h1>Recursos <em>visuales</em></h1>
+  <div class="g4" style="gap:14px">
+    <div><div style="background:var(--arena);height:96px;padding:14px;display:flex;flex-direction:column;justify-content:center"><div style="font-weight:900;font-size:28px;color:var(--ocre)">01<span style="color:var(--piedra)">/03</span></div><div style="font-weight:800;font-size:11px;letter-spacing:1px">POR QUÉ PASA</div></div><p class="cap"><b>Numeración de bloques</b> 01/03 para ordenar la explicación.</p></div>
+    <div><div style="background:var(--arena);height:96px;display:flex;gap:6px;align-items:center;justify-content:center"><span style="width:34px;height:34px;background:var(--olivo);color:var(--hueso);display:grid;place-items:center;font-weight:800">A</span><span style="width:34px;height:34px;background:var(--piedra);display:grid;place-items:center;font-weight:800">B</span><span style="width:34px;height:34px;box-shadow:inset 0 0 0 2px var(--carbon);display:grid;place-items:center;font-weight:800">C</span><span style="width:34px;height:34px;background:var(--ocre);display:grid;place-items:center;font-weight:800">D</span></div><p class="cap"><b>Fichas cuadradas</b> para categorías (A–D, días, L M M J V). Esquinas rectas.</p></div>
+    <div><div style="background:var(--arena);height:96px;padding:14px;display:flex;flex-direction:column;justify-content:center;gap:4px"><div style="font-weight:800;font-size:14px">NO TE FALTA</div><div style="font-weight:800;font-size:13px;text-decoration:line-through;text-decoration-color:var(--terracota);text-decoration-thickness:4px">FUERZA DE VOLUNTAD</div></div><p class="cap"><b>Tachado grueso</b> en terracota para desmentir una idea.</p></div>
+    <div><div style="background:var(--arena);height:96px;padding:14px 16px;display:flex;flex-direction:column;justify-content:center;gap:6px"><div style="font-size:8px;font-weight:800;letter-spacing:1px">PIERNA DE ARRIBA</div><div style="height:12px;background:var(--olivo);width:85%"></div><div style="font-size:8px;font-weight:800;letter-spacing:1px">PIERNA DE ABAJO</div><div style="height:12px;background:var(--piedra);width:35%"></div></div><p class="cap"><b>Barras comparativas</b> planas, sin ejes ni sombras.</p></div>
+    <div><div style="height:96px;position:relative;overflow:hidden;background:var(--arena);background-image:linear-gradient(rgba(120,118,96,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(120,118,96,.18) 1px,transparent 1px);background-size:9px 9px"></div><p class="cap"><b>Cuadrícula</b> de fondo (40 px en video, 10% de opacidad) con deriva lenta. Opcional; recuerda "estructura".</p></div>
+    <div><div style="background:var(--arena);height:96px;display:flex;align-items:center;justify-content:center;gap:16px;font-size:32px;font-weight:900"><span style="color:var(--olivoClaro)">✓</span><span style="color:var(--terracota)">✗</span><span style="background:var(--ocre);font-size:11px;font-weight:800;letter-spacing:1.5px;padding:5px 10px;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)">AGENDA ABIERTA</span></div><p class="cap"><b>Señales</b> ✓ ✗ y <b>etiqueta ocre</b> con corte diagonal.</p></div>
+    <div><div style="background:var(--carbon);height:96px;padding:14px;display:flex;flex-direction:column;justify-content:center"><div style="font-weight:800;font-size:13px;color:var(--hueso)">PERO EL ERROR NÚMERO UNO</div><div style="font-weight:800;font-size:13px;color:var(--ocreClaro)">ESTÁ EN EL DE ABAJO.</div></div><p class="cap"><b>Pantalla de bucle</b> en carbón para retener a mitad del video.</p></div>
+    <div><div style="background:var(--arena);height:96px;display:grid;place-items:center"><svg viewBox="0 0 120 80" width="110"><rect x="10" y="74" width="100" height="2" fill="#A39C87"/><rect x="62" y="56" width="26" height="18" fill="#A39C87"/><circle cx="72" cy="14" r="6" fill="#1B2013"/><line x1="72" y1="20" x2="70" y2="40" stroke="#1B2013" stroke-width="8" stroke-linecap="round"/><line x1="70" y1="40" x2="74" y2="55" stroke="#9AA65A" stroke-width="7" stroke-linecap="round"/><circle cx="68" cy="40" r="5" fill="#C4882F"/><line x1="70" y1="42" x2="62" y2="70" stroke="#3A4230" stroke-width="6" stroke-linecap="round"/></svg></div><p class="cap"><b>Figuras pictograma</b>: cuerpo carbón, equipo piedra, zona que trabaja en ocre / olivo claro.</p></div>
+  </div>
+  <div class="g2 mt">
+    <div class="box"><h2>Siempre</h2><ul><li>Formas planas, una tinta por elemento.</li><li>Esquinas rectas en video (en PDF se permiten etiquetas tipo píldora).</li><li>Mucho aire: fondo limpio, texto grande y pocos elementos.</li><li>Movimiento al ritmo de la música (ver Formato Reel).</li></ul></div>
+    <div class="box no"><h2>Nunca</h2><ul><li>Sombras, brillos, degradados, biseles o 3D.</li><li>Neón, negro puro #000 o blanco puro #FFF como fondo.</li><li>Stickers, emojis gigantes, fuego, flechas brillantes.</li><li>Tarjetas oscuras translúcidas con esquinas redondeadas (estilo de una versión vieja, ya no se usa).</li></ul></div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 09</span></div>
+</div>
+
+<!-- 10 VOZ -->
+<div class="page">
+  <div class="top"><span>07 · Voz y tono</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">07 · Voz y tono</div>
+  <h1>Cómo <em>suena</em> AR</h1>
+  <div class="g3">
+    <div><h2>1 · Oferta directa</h2><p style="font-weight:800;font-size:13px;line-height:1.3">"¿Quieres que te ayude a…?"</p><p class="mt2">Resultado concreto → qué hago distinto → <b>"Escríbeme directo en comentarios"</b> o palabra clave por DM.</p><p><span class="tag o">Venta</span></p></div>
+    <div><h2>2 · Identificación</h2><p style="font-weight:800;font-size:13px;line-height:1.3">"Seguro te ha pasado esto:"</p><p class="mt2">Situación cotidiana muy específica → por qué pasa (simple) → 1 a 3 acciones claras.</p><p><span class="tag o">Confianza</span><span class="tag">Alcance</span></p></div>
+    <div><h2>3 · Mito vs. dato</h2><p style="font-weight:800;font-size:13px;line-height:1.3">"Seguramente has escuchado esto…"</p><p class="mt2">El mito → "…pero deberías saber esto." → lo que dice la evidencia, sin exagerar → la acción práctica.</p><p><span class="tag">Alcance</span><span class="tag">Educación</span></p></div>
+  </div>
+  <div class="g2 mt">
+    <div>
+      <h2>Así hablamos</h2>
+      <ul>
+        <li>De <b>tú</b>, a una sola persona. Regio, directo, natural; sin forzar modismos.</li>
+        <li>Ciencia traducida a algo práctico: el porqué en simple y qué hacer.</li>
+        <li>Honesto antes que vendedor. Si la evidencia es limitada, se dice.</li>
+        <li>Frases cortas. Una idea por pantalla o por slide.</li>
+        <li>Cada pieza se clasifica: <b>alcance, confianza o venta</b>.</li>
+        <li>Cierres con palabra clave en mayúsculas: <code>RECETAS</code> <code>STEP</code>; o "Guárdalo", "Compártelo".</li>
+        <li>Firma de cierre: <b>"Con cabeza, con gusto."</b> / <b>"Estructura primero."</b></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Nunca</h2>
+      <ul>
+        <li class="x">Sonar a IA: "¡Claro que sí!", "En el mundo del fitness…", "Descubre el secreto", exclamaciones en cada frase, listas de emojis.</li>
+        <li class="x">Prometer resultados en X días o decir que algo "quema grasa".</li>
+        <li class="x">Afirmar qué músculo trabaja más con una variante (p. ej. "inclinado = más glúteo"). Hablar de técnica, control y estabilidad; si el tema es una zona, decir "mejor estimulación y mayor rendimiento".</li>
+        <li class="x">Dar consulta clínica: casos clínicos se refieren con nutriólogo.</li>
+        <li class="x">Regañar. Ej.: "Es diciembre. Se vale."</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 10</span></div>
+</div>
+
+<!-- 11 REEL -->
+<div class="page">
+  <div class="top"><span>08 · Formato Reel AR</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">08 · Formato Reel AR</div>
+  <h1>Reels <em>animados</em></h1>
+  <div style="display:grid;grid-template-columns:auto 1fr 1fr;gap:26px;flex:1">
+    <div>
+      <div style="width:162px;height:288px;position:relative;background:var(--arena);box-shadow:0 0 0 1px var(--linea)">
+        <div style="position:absolute;left:0;top:0;right:0;height:21px;background:rgba(168,72,44,.3)"></div>
+        <div style="position:absolute;left:0;bottom:0;right:0;height:63px;background:rgba(168,72,44,.3)"></div>
+        <div style="position:absolute;right:0;top:0;bottom:0;width:22.5px;background:rgba(168,72,44,.3)"></div>
+        <div style="position:absolute;left:13.5px;top:37.5px;width:120px;bottom:63px;outline:1.5px dashed var(--olivo)"></div>
+        <div style="position:absolute;left:18px;top:60px;font-weight:800;font-size:12px;line-height:1.05">TEXTO<br>AQUÍ<br><span style="color:var(--ocre)">DENTRO.</span></div>
+        <div style="position:absolute;left:4px;bottom:24px;font-size:7px;font-weight:700;color:var(--terracota)">ZONA DE UI · 420 px</div>
+      </div>
+      <p class="cap">Zona segura: arriba 250 px, abajo 420 px, derecha 150 px. Contenido en x 90–930, y 250–1500.</p>
+    </div>
+    <div>
+      <h2>Especificaciones</h2>
+      <table>
+        <tr><td class="k">Lienzo</td><td>1080 × 1920 px, 30 fps, H.264 + AAC</td></tr>
+        <tr><td class="k">Duración</td><td>45–50 s (con voz hasta ~75 s)</td></tr>
+        <tr><td class="k">Ritmo</td><td>100 BPM · compás = 2.4 s · cada escena dura 1 compás</td></tr>
+        <tr><td class="k">Música</td><td>Propia, generada en código; baja sola cuando hay voz</td></tr>
+        <tr><td class="k">Voz</td><td>Limpia, normalizada a −15 LUFS; la animación se ajusta a la voz, no al revés</td></tr>
+        <tr><td class="k">Fondo</td><td>Arena; bucles en carbón; video real a pantalla completa cuando hay toma</td></tr>
+        <tr><td class="k">Logo</td><td>Solo en el cierre</td></tr>
+        <tr><td class="k">Portada</td><td>El cuadro del gancho; título dentro del recorte central 1080 × 1440</td></tr>
+      </table>
+      <h2 class="mt">Movimiento</h2>
+      <p>Entradas en tiempos del compás (¼ y ½ de tiempo), curvas exponenciales y resortes suaves; cámara con ligero zoom. Nada de transiciones de plantilla (giros, destellos, glitch).</p>
+    </div>
+    <div>
+      <h2>Estructura por compases</h2>
+      <table>
+        <tr><td class="k">1–2</td><td><b>Gancho</b> (0–4.8 s): frase de la estructura + figura o tu video</td></tr>
+        <tr><td class="k">3</td><td><b>Intro</b>: el problema en una pantalla</td></tr>
+        <tr><td class="k">4–…</td><td><b>Bloques 01/03, 02/03, 03/03</b></td></tr>
+        <tr><td class="k">~6 y ~12</td><td><b>Bucles</b> en carbón: "Ahorita te digo", "Al final te digo…"</td></tr>
+        <tr><td class="k">final −4</td><td><b>Resumen</b> en una línea</td></tr>
+        <tr><td class="k">últimos 3</td><td><b>CTA</b>: logo, @abrahamrdz.fit, palabra clave, tagline</td></tr>
+      </table>
+      <h2 class="mt">Entregables por reel</h2>
+      <ul><li>Video final + portada PNG.</li><li>Caption sugerido y clasificación.</li><li>Guion de voz (solo texto, en orden de escenas).</li><li>README con storyboard por compás y código en <code>fuente/</code>.</li></ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 11</span></div>
+</div>
+
+<!-- 12 EJEMPLOS -->
+<div class="page sand">
+  <div class="top"><span>08 · Ejemplos reales</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">08 · 09 · Ejemplos reales</div>
+  <h1>Así <em>se ve</em> AR</h1>
+  <div style="display:flex;gap:22px;justify-content:space-between;flex:1">
+    <div><div class="phone"><img src="img/ej-reel-press.png"></div><p class="cap"><b>Identificación.</b> Kicker + titular 800, la palabra de error en terracota, figura pictograma.</p></div>
+    <div><div class="phone"><img src="img/ej-reel-semaforo.png"></div><p class="cap"><b>Mito vs. dato.</b> Fondo carbón con cuadrícula, cita en tipo oración, acento ocre, fichas A–D.</p></div>
+    <div><div class="phone"><img src="img/ej-reel-stepup.png"></div><p class="cap"><b>Técnica.</b> Titular grande + secundario, una palabra en ocre, figura en movimiento.</p></div>
+    <div><div class="phone"><img src="img/ej-historia-enero.png"></div><p class="cap"><b>Historia.</b> Cuadrícula, kicker espaciado, etiqueta ocre, palabra héroe en olivo, fecha espaciada.</p></div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 12</span></div>
+</div>
+
+<!-- 13 HISTORIAS + PDF -->
+<div class="page">
+  <div class="top"><span>09 · Historias · 10 · Documentos</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="g2" style="grid-template-columns:1fr 1.25fr;gap:36px;flex:1">
+    <div>
+      <div class="sec">09 · Historias</div>
+      <h1 style="font-size:36px">Historias</h1>
+      <p>Tu canal de más volumen. Mismo lienzo que los reels (1080 × 1920) y mismo sistema, más directo.</p>
+      <ul class="mt2">
+        <li>Versiones de <b>15 s</b> (una historia) o más largas si son secuencia.</li>
+        <li>Fondo hueso o arena con <b>cuadrícula</b> de 40 px.</li>
+        <li>Kicker espaciado arriba ("ENTRENAMIENTO PRESENCIAL"), <b>etiqueta ocre</b> con la acción ("AGENDA ABIERTA"), palabra héroe gigante en olivo 900, dato en ocre espaciado.</li>
+        <li>Respetar zona segura de arriba (barra de progreso y nombre) y la caja de respuesta abajo.</li>
+        <li>Stickers de Instagram (encuesta, link, pregunta) en la zona baja-media; recolorearlos a carbón u olivo cuando la app lo permita.</li>
+        <li>Fotos y video personales: luz natural, color real, sin filtros saturados. El texto va en bloque sólido arena o carbón, no flotando sobre zonas cargadas.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="sec">10 · Documentos PDF</div>
+      <h1 style="font-size:36px">Rutinas y PDFs</h1>
+      <div style="display:flex;gap:18px">
+        <img src="img/ej-rutina-1.png" style="width:190px;box-shadow:0 0 0 1px var(--linea);align-self:flex-start">
+        <div>
+          <p>Formato aprobado. Carta vertical, una hoja por día, fondo hueso.</p>
+          <ul class="mt2">
+            <li><b>Encabezado:</b> firma horizontal + campos en blanco de Cliente y Fecha de inicio; línea olivo de 3 pt.</li>
+            <li><b>Kicker</b> en ocre 800 mayúsculas + <b>título</b> olivo 900 + etiquetas píldora (sesiones, duración, nivel).</li>
+            <li><b>Caja de calentamiento</b> en arena con filo ocre.</li>
+            <li><b>Tabla:</b> encabezado carbón; #, ejercicio (+ imagen o nota), series, reps, RIR, descanso, columnas Sem 1–4 en blanco. Superseries marcadas en ocre.</li>
+            <li><b>Abajo:</b> "Cómo progresar" + recuadro de notas.</li>
+            <li><b>Pie:</b> nombre a la izquierda, "Sígueme en Instagram @abrahamrdz.fit" a la derecha. Sin correo.</li>
+          </ul>
+          <p class="mt2">Mismo esqueleto para <b>recetarios, planes de alimentación, guías y cuestionarios</b>: cambia la tabla, se quedan encabezado, título, cajas y pie.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 13</span></div>
+</div>
+
+<!-- 14 FUTUROS -->
+<div class="page">
+  <div class="top"><span>11 · Formatos futuros</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">11 · Formatos futuros</div>
+  <h1>Cómo aplicar AR a <em>lo que viene</em></h1>
+  <table>
+    <tr><th style="width:150px">Formato</th><th style="width:150px">Medida</th><th>Reglas</th></tr>
+    <tr><td class="k">Carrusel IG</td><td>1080 × 1350 (4:5)</td><td>Slide 1 = arranque de la estructura en titular gigante. Una idea por slide, numerar 01/07. Último slide = resumen + CTA + firma vertical. Fondo arena; un slide carbón a la mitad como "bucle".</td></tr>
+    <tr><td class="k">Post cuadrado</td><td>1080 × 1080</td><td>Igual que carrusel, recortado. Para anuncios simples (horarios, cupo).</td></tr>
+    <tr><td class="k">Portada de reel</td><td>1080 × 1920</td><td>Cuadro del gancho. Título dentro del recorte central 1080 × 1440 que muestra la cuadrícula del perfil. Sin logo.</td></tr>
+    <tr><td class="k">Destacadas</td><td>1080 × 1920 (círculo central)</td><td>Fondo olivo, ícono o palabra corta en hueso 800 (RUTINAS, RECETAS, CLIENTES, AGENDA). Todas iguales.</td></tr>
+    <tr><td class="k">Foto de perfil</td><td>1080 × 1080</td><td>Monograma hueso sobre olivo (archivo <code>perfil-olivo-1080.png</code>) o foto tuya con fondo liso.</td></tr>
+    <tr><td class="k">Recetario / e-book</td><td>Carta vertical</td><td>Portada olivo con monograma hueso; interiores como la rutina: título 900, cajas arena, tablas carbón. Foto del platillo a sangre con color real.</td></tr>
+    <tr><td class="k">Plan de alimentación</td><td>Carta vertical</td><td>Esqueleto de rutina; tabla por tiempo de comida; equivalentes en cajas arena. Sin lenguaje clínico.</td></tr>
+    <tr><td class="k">Presentación / clase</td><td>1920 × 1080</td><td>Fondo hueso, títulos olivo 900, una idea por lámina, bucles en carbón.</td></tr>
+    <tr><td class="k">WhatsApp / DM</td><td>Texto + imagen 1080 × 1350</td><td>Saludo con nombre, mensajes cortos, una pregunta para avanzar. Imágenes de precios/servicios con el sistema del carrusel.</td></tr>
+    <tr><td class="k">Feast Fit</td><td>Según la app</td><td>Nombres de planes en mayúsculas con estructura ("FULL BODY · AVANZADO · 3 DÍAS"). Recursos en PDF con este manual.</td></tr>
+    <tr><td class="k">Merch</td><td>Variable</td><td>Monograma en 1 tinta: olivo sobre prenda hueso/arena, hueso sobre prenda olivo/carbón. Tagline opcional en la espalda.</td></tr>
+  </table>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 14</span></div>
+</div>
+
+<!-- 15 KIT + PENDIENTES -->
+<div class="page">
+  <div class="top"><span>12 · Kit y pendientes</span><img src="../logo/ar-monograma-olivo.svg"></div>
+  <div class="sec">12 · Kit de archivos y qué falta</div>
+  <h1>Para pasarlo a un <em>proyecto</em></h1>
+  <div class="g2" style="gap:36px">
+    <div>
+      <h2>Incluido en la carpeta <code>marca/</code></h2>
+      <table>
+        <tr><td class="k">logo/</td><td>Monograma SVG y PNG (olivo, hueso, carbón) y perfil 1080 px (olivo, arena, carbón)</td></tr>
+        <tr><td class="k">colores/</td><td><code>paleta.css</code> y <code>paleta.json</code> con todos los códigos</td></tr>
+        <tr><td class="k">tipografia/</td><td>Montserrat variable (woff2) y enlace oficial</td></tr>
+        <tr><td class="k">BRIEF-MARCA-AR.md</td><td>Todo este manual en texto, para pegar como instrucciones de un proyecto o mandarlo a un diseñador</td></tr>
+        <tr><td class="k">fuente/</td><td>HTML de este manual y script para regenerar el PDF</td></tr>
+      </table>
+      <div class="box mt"><p><b>Ojo:</b> el SVG del monograma se reconstruyó a partir del PNG (coincide en 99.5%). Sirve para trabajar, pero conviene que un diseñador lo valide y entregue el archivo maestro oficial.</p></div>
+    </div>
+    <div>
+      <h2>Qué pedir para una versión más sólida</h2>
+      <ul>
+        <li><b>Logo maestro</b> vectorial oficial (AI/SVG/PDF) con retícula de 60° y firmas horizontal y vertical como archivos.</li>
+        <li><b>Colores para imprenta</b>: equivalentes Pantone y CMYK probados en papel y tela.</li>
+        <li><b>Set de íconos</b> propio (24–30) en el estilo pictograma: equipo, comida, tiempo, sueño, progreso.</li>
+        <li><b>Sistema de figuras</b>: biblioteca de poses (sentadilla, press, jalón, step up…) con reglas de color.</li>
+        <li><b>Plantillas editables</b> (Canva o Figma): carrusel, historia, portada, destacadas, recetario, plan, rutina.</li>
+        <li><b>Dirección de foto y video</b>: encuadres, luz y color de tus tomas en el gym y la cocina.</li>
+        <li><b>Guía de movimiento y sonido</b>: entrada del logo, transiciones al compás, logo sonoro.</li>
+        <li><b>Merch y presencial</b>: playera, termo, tarjeta, credencial, lona del espacio.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span><b>Abraham Rodríguez</b> · Coach</span><span>@abrahamrdz.fit · 15</span></div>
+</div>
+
+<!-- 16 CONTRA -->
+<div class="page dark" style="justify-content:center;align-items:center;text-align:center">
+  <img src="../logo/ar-monograma-hueso.svg" style="width:220px">
+  <div style="font-size:26px;font-weight:800;margin-top:28px">@abrahamrdz.fit</div>
+  <div style="width:50px;height:4px;background:var(--ocre);margin:18px auto"></div>
+  <div style="font-size:15px;font-weight:600;color:var(--piedra)">Con cabeza, con gusto. · Estructura primero.</div>
+</div>
+
+</body></html>
