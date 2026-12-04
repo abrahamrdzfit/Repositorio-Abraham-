@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Carrusel · Quién soy · AR</title>
+<style>
+@font-face{font-family:'Montserrat';src:url('montserrat-latin.woff2') format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7;
+--terracota:#A8482C;--ocre-claro:#E2BC72;--gris:#5E5B4E;--linea:#DDD6C6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#888;font-family:'Montserrat',Arial,sans-serif;color:var(--carbon)}
+.s{width:1080px;height:1350px;position:relative;overflow:hidden;background:var(--arena);margin:0 0 20px}
+.s.oscuro{background:var(--carbon);color:var(--hueso)}
+.top{position:absolute;left:90px;right:90px;top:80px;display:flex;justify-content:space-between;align-items:center}
+.top img{height:34px}
+.num{font-weight:700;font-size:26px;letter-spacing:.12em}
+.num b{color:var(--ocre);font-weight:800}.num span{color:var(--piedra)}
+.oscuro .num b{color:var(--ocre-claro)}
+.kicker{font-weight:700;font-size:28px;letter-spacing:.2em;text-transform:uppercase;color:var(--olivo)}
+.oscuro .kicker{color:var(--piedra)}
+h1{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;font-size:88px}
+.ocre{color:var(--ocre)} .oscuro .ocre{color:var(--ocre-claro)}
+p.cuerpo{font-weight:500;font-size:42px;line-height:1.3;color:var(--gris)}
+.oscuro p.cuerpo{color:var(--piedra)}
+.foto{position:absolute;mix-blend-mode:multiply;display:block;
+-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 10%,#000 100%);
+-webkit-mask-composite:source-in;mask-composite:intersect}
+.linea{width:90px;height:8px;background:var(--olivo)}
+.pie{position:absolute;left:90px;right:90px;bottom:80px;display:flex;justify-content:space-between;font-weight:600;font-size:26px;color:var(--olivo)}
+.pie span:last-child{color:var(--piedra)}
+.bloq{position:absolute;left:90px}
+.tach{position:relative;color:var(--piedra)}
+.tach:after{content:'';position:absolute;left:-6px;right:-6px;top:50%;height:12px;margin-top:-6px;background:var(--terracota)}
+.lista{list-style:none}
+.lista li{display:flex;gap:36px;align-items:baseline;padding:44px 0;border-top:3px solid var(--linea)}
+.lista li:last-child{border-bottom:3px solid var(--linea)}
+.lista .n{font-weight:800;font-size:34px;color:var(--ocre);letter-spacing:.05em;min-width:60px}
+.lista .t{font-weight:800;font-size:54px;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+.lista .t small{display:block;font-weight:500;font-size:36px;text-transform:none;letter-spacing:0;color:var(--gris);margin-top:10px}
+.cta{display:inline-block;background:var(--olivo);color:var(--hueso);font-weight:800;font-size:46px;letter-spacing:.06em;padding:26px 44px}
+.cta b{color:var(--ocre-claro)}
+</style></head><body>
+
+<!-- 1 · Portada -->
+<section class="s" id="s1">
+  <div class="top"><img src="img/ar-monograma-olivo.svg"><div class="num"><b>01</b><span>/06</span></div></div>
+  <div class="bloq" style="top:200px;width:900px">
+    <div class="kicker">Hola, soy Abraham</div>
+    <h1 style="margin-top:28px;font-size:92px">El entrenador<br>que sí sabe de<br><span class="ocre">nutrición.</span></h1>
+  </div>
+  <img class="foto" src="img/retrato-bn.jpg" style="height:840px;right:20px;bottom:0">
+</section>
+
+<!-- 2 · Quién soy -->
+<section class="s" id="s2">
+  <div class="top"><img src="img/ar-monograma-olivo.svg"><div class="num"><b>02</b><span>/06</span></div></div>
+  <div class="bloq" style="top:200px;width:900px">
+    <div class="kicker">Quién soy</div>
+    <h1 style="margin-top:28px">Entreno<br>presencial y<br><span class="ocre">en línea.</span></h1>
+    <p class="cuerpo" style="margin-top:30px">Smart Fit Plaza Real, Monterrey.<br>Y estudio Nutrición en FaSPyN UANL.</p>
+  </div>
+  <img class="foto" src="img/frente.jpg" style="height:630px;right:60px;bottom:0">
+</section>
+
+<!-- 3 · Lo que no hago -->
+<section class="s oscuro" id="s3">
+  <div class="top"><img src="img/ar-monograma-hueso.svg"><div class="num"><b>03</b><span>/06</span></div></div>
+  <div class="bloq" style="top:360px;width:900px">
+    <div class="kicker">Te lo digo de frente</div>
+    <h1 style="margin-top:36px;font-size:80px">No te voy a<br>prometer <span class="tach">cambios</span><br><span class="tach">en 30 días.</span></h1>
+    <div class="linea" style="margin:70px 0;background:var(--piedra)"></div>
+    <h1 style="font-size:80px">Te voy a dar<br><span class="ocre">estructura.</span></h1>
+  </div>
+</section>
+
+<!-- 4 · Cómo trabajo -->
+<section class="s" id="s4">
+  <div class="top"><img src="img/ar-monograma-olivo.svg"><div class="num"><b>04</b><span>/06</span></div></div>
+  <div class="bloq" style="top:220px;width:900px">
+    <div class="kicker">Cómo trabajo</div>
+    <ul class="lista" style="margin-top:50px">
+      <li><span class="n">01</span><span class="t">Una rutina<small>que sí puedas seguir.</small></span></li>
+      <li><span class="n">02</span><span class="t">Comida<small>que sí disfrutes.</small></span></li>
+      <li><span class="n">03</span><span class="t">Ajustes<small>según cómo vas avanzando.</small></span></li>
+    </ul>
+  </div>
+  <div class="pie"><span>Con cabeza, con gusto.</span><span>@abrahamrdz.fit</span></div>
+</section>
+
+<!-- 5 · Pregunta -->
+<section class="s" id="s5">
+  <div class="top"><img src="img/ar-monograma-olivo.svg"><div class="num"><b>05</b><span>/06</span></div></div>
+  <div class="bloq" style="top:200px;width:900px">
+    <div class="kicker">Ahora tú</div>
+    <h1 style="margin-top:28px">¿Y tú qué<br>estás <span class="ocre">buscando?</span></h1>
+    <p class="cuerpo" style="margin-top:30px">Ganar fuerza, ordenar tu comida<br>o simplemente empezar bien.</p>
+  </div>
+  <img class="foto" src="img/pensando.jpg" style="width:760px;left:150px;bottom:30px">
+</section>
+
+<!-- 6 · Cierre -->
+<section class="s" id="s6">
+  <div class="top"><img src="img/ar-monograma-olivo.svg"><div class="num"><b>06</b><span>/06</span></div></div>
+  <div class="bloq" style="top:200px;width:480px">
+    <div class="kicker">Platiquemos</div>
+    <h1 style="margin-top:28px;font-size:80px">Escríbeme<br><span class="ocre">“HOLA”</span><br>por DM.</h1>
+    <p class="cuerpo" style="margin-top:30px;font-size:38px">Te pregunto<br>cómo vas y vemos<br>qué te conviene.</p>
+  </div>
+  <img class="foto" src="img/lado.jpg" style="height:720px;right:30px;bottom:130px">
+  <div class="pie"><span>@abrahamrdz.fit</span><span>Estructura primero.</span></div>
+</section>
+</body></html>
