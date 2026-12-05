@@ -1,0 +1,358 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Recetario AR · Abraham Rodríguez</title>
+<style>
+@font-face{font-family:'Montserrat';src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;color:var(--carbon);background:var(--hueso);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{page-break-after:always;overflow:hidden;width:8.5in;height:11in;padding:.45in .5in .4in;position:relative;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--olivo);padding-bottom:14px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{height:46px}
+.brand .n{font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand .h{font-weight:600;font-size:11px;color:var(--ocre)}
+.brand .r{font-size:9.5px;color:var(--piedra);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.fields{font-size:10px;font-weight:600;display:grid;gap:7px;min-width:220px}
+.fields div{display:flex;gap:6px;align-items:flex-end}
+.fields span.l{flex:1;border-bottom:1px solid var(--piedra);height:12px}
+h1{font-weight:900;font-size:40px;letter-spacing:-1.5px;line-height:1;margin-top:20px;color:var(--olivo)}
+.sub{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.tag{background:var(--arena);font-size:9.5px;font-weight:700;padding:5px 10px;border-radius:20px;letter-spacing:.5px}
+.tag.o{background:var(--olivo);color:var(--hueso)}
+.warm{font-size:10px;background:var(--arena);border-left:4px solid var(--ocre);padding:8px 12px;margin-bottom:12px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:var(--carbon);color:var(--hueso);font-weight:700;text-align:left;padding:7px 6px;font-size:9px;letter-spacing:.8px;text-transform:uppercase}
+th.c,td.c{text-align:center}
+td{padding:7px 6px;border-bottom:1px solid #ddd6c6;vertical-align:middle}
+td.num{font-weight:900;color:var(--ocre);font-size:13px;width:28px;text-align:center}
+td.ex b{font-weight:700;font-size:10.5px}
+td.ex small{display:block;color:#6d6857;font-size:8.5px;margin-top:2px;font-weight:500}
+td.w{width:52px;border-left:1px solid #ddd6c6;background:#fff}
+tr.ss td.num{border-left:4px solid var(--ocre)}
+.sslabel td{background:var(--arena);font-weight:800;font-size:8.5px;letter-spacing:1px;color:var(--olivo);padding:4px 8px;text-transform:uppercase}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
+.box h3{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin-bottom:6px}
+.box p,.box li{font-size:9.5px;line-height:1.5}
+.box ul{padding-left:14px}
+.notes{border:1px solid var(--piedra);border-radius:6px;padding:8px 10px;flex:1}
+.notes .ln{border-bottom:1px solid #ddd6c6;height:20px}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--piedra);font-weight:600;border-top:1px solid #ddd6c6;padding-top:8px}
+footer b{color:var(--olivo)}
+
+.kick{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--ocre);text-transform:uppercase;margin-top:18px}
+h1{margin-top:4px}
+h2{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin:16px 0 8px}
+p.t{font-size:11px;line-height:1.6;margin-bottom:6px}
+.portada{background:var(--olivo);color:var(--hueso);padding:.8in .75in .6in;justify-content:space-between}
+.portada .mono{height:70px}
+.portada .k{font-size:12px;font-weight:700;letter-spacing:4px;color:#E2BC72}
+.portada .t{font-weight:900;font-size:84px;line-height:.95;letter-spacing:-3px;margin-top:14px}
+.portada .s{font-weight:800;font-size:26px;letter-spacing:5px;color:#E2BC72;margin-top:18px}
+.portada .d{font-size:15px;line-height:1.55;font-weight:500;max-width:5.2in;margin-top:28px;color:#EDE8DE}
+.portada .chips{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.portada .chips span{border:2px solid #EDE8DE;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:7px 12px}
+.portada .pie{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:600;color:#EDE8DE}
+.portada .pie b{display:block;font-size:15px;font-weight:800;color:var(--hueso)}
+.indice{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:4px}
+.indice div{display:flex;gap:10px;font-size:10.5px;padding:6px 0;border-bottom:1px solid #ddd6c6}
+.indice div b{color:var(--ocre);font-weight:900;width:22px}
+.indice div i{font-style:normal;margin-left:auto;color:#6d6857;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.receta{border-top:3px solid var(--olivo);padding-top:12px;margin-top:16px;flex:1;display:flex;flex-direction:column}
+.receta + .receta{margin-top:18px}
+.rh{display:flex;align-items:baseline;gap:12px}
+.rh .num{font-weight:900;font-size:30px;color:var(--ocre);letter-spacing:-1px}
+.rh .nom{font-weight:900;font-size:25px;color:var(--olivo);letter-spacing:-.5px;line-height:1.05;text-transform:uppercase}
+.rmeta{display:flex;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+.mac{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.mac div{background:var(--arena);padding:7px 10px;font-size:8.5px;font-weight:700;letter-spacing:1px;color:#6d6857;text-transform:uppercase}
+.mac div b{display:block;font-size:20px;font-weight:900;color:var(--carbon);letter-spacing:0;text-transform:none}
+.rcuerpo{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.rcuerpo h3{font-size:10.5px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin-bottom:5px}
+.rcuerpo ul{list-style:none}
+.rcuerpo ul li{font-size:12px;line-height:1.45;padding:4px 0;border-bottom:1px dotted #ddd6c6}
+.rcuerpo ol{padding-left:16px}
+.rcuerpo ol li{font-size:12px;line-height:1.5;margin-bottom:7px}
+.tip{margin-top:auto;font-size:11px;background:var(--arena);border-left:4px solid var(--ocre);padding:6px 10px}
+.pasos{counter-reset:p;margin-top:6px}
+.paso{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid #ddd6c6}
+.paso b{font-weight:900;font-size:20px;color:var(--ocre)}
+.paso div{font-size:10.5px;line-height:1.5}
+.paso div strong{display:block;font-size:11.5px;font-weight:800;color:var(--olivo);text-transform:uppercase;letter-spacing:.3px}
+table.menu{font-size:9.5px;margin-top:6px}
+table.menu td{padding:9px 6px;vertical-align:top}
+table.menu td:first-child{font-weight:800;color:var(--olivo);width:70px}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.mp div{border:1px solid #ddd6c6;padding:12px 14px}
+.mp div b{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--olivo);margin-bottom:4px}
+.mp div p{font-size:10px;line-height:1.5}
+.mp div span{font-weight:900;color:var(--ocre);font-size:14px;margin-right:6px}
+.big{font-weight:900;font-size:56px;color:var(--olivo);letter-spacing:-2px;line-height:1;margin-top:6px}
+.big span{color:var(--ocre)}
+.aviso{margin-top:auto;font-size:8.5px;line-height:1.5;color:#6d6857;border-top:1px solid #ddd6c6;padding-top:10px;margin-bottom:10px}
+.oferta{background:var(--carbon);color:var(--hueso);padding:22px 24px;margin-top:14px}
+.oferta .k{font-size:9.5px;font-weight:700;letter-spacing:2px;color:#E2BC72}
+.oferta .n{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.oferta .p{font-size:12px;margin-top:8px;line-height:1.5;color:#EDE8DE}
+.oferta .p b{color:#E2BC72}
+.oferta.claro{background:var(--arena);color:var(--carbon)}
+.oferta.claro .k{color:var(--ocre)} .oferta.claro .p{color:var(--carbon)} .oferta.claro .p b{color:var(--olivo)}
+</style></head><body>
+<div class="page portada">
+<div><img class="mono" src="ar-monograma-hueso.svg" alt="AR"></div>
+<div>
+ <div class="k">RECETARIO GRATIS</div>
+ <div class="t">COMER<br>BIEN, SIN<br>DRAMA</div>
+ <div class="s">16 RECETAS</div>
+ <div class="d">Recetas fáciles, con sus porciones, de alguien que entrena y estudia nutrición. Más el plan del domingo para cocinar una vez y comer toda la semana, y el modo posada para diciembre.</div>
+ <div class="chips"><span>16 RECETAS</span><span>PLAN DEL DOMINGO</span><span>MENÚ SEMANAL</span><span>MODO POSADA</span></div>
+</div>
+<div class="pie"><div><b>Abraham Rodríguez</b>Coach · @abrahamrdz.fit</div><div>Con cabeza, con gusto.</div></div>
+</div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Antes de cocinar</div>
+<h1>CÓMO USAR ESTE RECETARIO</h1>
+<p class="t" style="margin-top:12px">Cada receta es para <b>una porción</b> y trae sus calorías y su proteína, carbohidratos y grasa <b>aproximados</b>. No son para contar al gramo: son para que sepas qué estás comiendo y puedas ajustar.</p>
+<h2>Cómo ajustar a lo que necesitas</h2>
+<p class="t"><b>¿Te quedas con hambre?</b> Sube verdura y proteína antes que lo demás. <b>¿Entrenas fuerte ese día?</b> Agrega una tortilla, más arroz o una fruta. <b>¿Quieres algo más ligero?</b> Baja la grasa: menos aceite, aguacate o queso.</p>
+<h2>Las 16 recetas</h2>
+<div class="indice"><div><b>01</b>Huevos a la mexicana con frijoles<i>Desayuno</i></div><div><b>02</b>Avena de fresa para llevar<i>Desayuno</i></div><div><b>03</b>Molletes de pavo con pico de gallo<i>Desayuno</i></div><div><b>04</b>Hot cakes de avena y plátano<i>Desayuno</i></div><div><b>05</b>Bowl de pollo estilo burrito<i>Comida</i></div><div><b>06</b>Tacos de arrachera con nopales<i>Comida</i></div><div><b>07</b>Picadillo con papa y calabacita<i>Comida</i></div><div><b>08</b>Pasta con atún y espinaca<i>Comida</i></div><div><b>09</b>Salmón con camote y brócoli<i>Comida</i></div><div><b>10</b>Tostadas de atún<i>Cena</i></div><div><b>11</b>Quesadillas de champiñón con panela<i>Cena</i></div><div><b>12</b>Tilapia al limón con ensalada<i>Cena</i></div><div><b>13</b>Omelette de espinaca y champiñón<i>Cena</i></div><div><b>14</b>Yogur con fresas y granola<i>Snack</i></div><div><b>15</b>Licuado de chocolate y plátano<i>Snack</i></div><div><b>16</b>Pudín de chía y cacao<i>Snack</i></div></div>
+<div class="aviso"><b>Aviso:</b> los valores son aproximados y cambian según marcas y porciones. Este recetario es general y no sustituye una consulta con un nutriólogo, sobre todo si tienes alguna condición de salud, alergia o indicación médica. Es para tu uso personal: no se permite revender ni compartir.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 01–02 · Desayuno</div>
+<div class="receta">
+ <div class="rh"><div class="num">01</div><div class="nom">Huevos a la mexicana con frijoles</div></div>
+ <div class="rmeta"><span class="tag o">DESAYUNO</span><span class="tag">15 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>480</b>kcal aprox.</div><div><b>31 g</b>proteína</div><div><b>51 g</b>carbohidratos</div><div><b>17 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>2 huevos</li><li>2 claras</li><li>½ jitomate picado</li><li>¼ de cebolla picada</li><li>Chile serrano al gusto</li><li>1 cdita de aceite</li><li>⅓ taza de frijoles de la olla</li><li>2 tortillas de maíz</li></ul></div><div><h3>Preparación</h3><ol><li>Sofríe jitomate, cebolla y chile en el aceite 2–3 min.</li><li>Agrega huevos y claras batidos con sal y revuelve a fuego medio.</li><li>Sirve con los frijoles calientes y las tortillas.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Las claras suman proteína sin hacer el plato más pesado.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">02</div><div class="nom">Avena de fresa para llevar</div></div>
+ <div class="rmeta"><span class="tag o">DESAYUNO</span><span class="tag">5 MIN + NOCHE</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>340</b>kcal aprox.</div><div><b>23 g</b>proteína</div><div><b>52 g</b>carbohidratos</div><div><b>6 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>½ taza de avena</li><li>⅔ taza de leche descremada</li><li>½ taza de yogur griego natural</li><li>6 fresas en cubos</li><li>1 cdita de chía</li><li>1 cdita de miel</li></ul></div><div><h3>Preparación</h3><ol><li>Mezcla avena, leche, yogur, chía y miel en un frasco.</li><li>Tapa y deja en el refri toda la noche.</li><li>En la mañana agrega las fresas y listo.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Prepara 3 frascos el domingo y tienes desayuno hasta el miércoles.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 03–04 · Desayuno</div>
+<div class="receta">
+ <div class="rh"><div class="num">03</div><div class="nom">Molletes de pavo con pico de gallo</div></div>
+ <div class="rmeta"><span class="tag o">DESAYUNO</span><span class="tag">10 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>380</b>kcal aprox.</div><div><b>28 g</b>proteína</div><div><b>44 g</b>carbohidratos</div><div><b>11 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>2 rebanadas de pan integral</li><li>¼ taza de frijoles refritos sin manteca</li><li>40 g de queso panela rallado</li><li>2 rebanadas de jamón de pavo</li><li>Pico de gallo: jitomate y cebolla</li></ul></div><div><h3>Preparación</h3><ol><li>Unta los frijoles en el pan y agrega jamón y panela.</li><li>Hornea o pon en el comal tapado 5 min.</li><li>Sirve con el pico de gallo encima.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> El panela gratina menos que el manchego, pero aporta más proteína.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">04</div><div class="nom">Hot cakes de avena y plátano</div></div>
+ <div class="rmeta"><span class="tag o">DESAYUNO</span><span class="tag">15 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>430</b>kcal aprox.</div><div><b>34 g</b>proteína</div><div><b>45 g</b>carbohidratos</div><div><b>14 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>½ taza de avena</li><li>½ plátano</li><li>1 huevo</li><li>2 claras</li><li>½ scoop de proteína de vainilla</li><li>Canela y polvo para hornear</li><li>2 cditas de crema de cacahuate</li></ul></div><div><h3>Preparación</h3><ol><li>Licúa todo menos la crema de cacahuate.</li><li>Cocina en sartén antiadherente a fuego bajo, 2 min por lado.</li><li>Sirve con la crema de cacahuate encima.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Si no tienes proteína, agrega otra clara.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 05–06 · Comida</div>
+<div class="receta">
+ <div class="rh"><div class="num">05</div><div class="nom">Bowl de pollo estilo burrito</div></div>
+ <div class="rmeta"><span class="tag o">COMIDA</span><span class="tag">15 MIN (CON TODO COCIDO)</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>600</b>kcal aprox.</div><div><b>53 g</b>proteína</div><div><b>70 g</b>carbohidratos</div><div><b>12 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>130 g de pechuga de pollo cocida</li><li>¾ taza de arroz cocido</li><li>¼ taza de frijoles</li><li>¼ taza de elote</li><li>Jitomate y lechuga</li><li>¼ de aguacate</li></ul></div><div><h3>Preparación</h3><ol><li>Sazona el pollo con comino, ajo, sal y limón y desmenúzalo.</li><li>Arma el bowl: arroz, frijoles, pollo, elote y verduras.</li><li>Termina con aguacate y salsa al gusto.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Con el plan del domingo, este bowl se arma en 5 minutos.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">06</div><div class="nom">Tacos de arrachera con nopales</div></div>
+ <div class="rmeta"><span class="tag o">COMIDA</span><span class="tag">20 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>500</b>kcal aprox.</div><div><b>31 g</b>proteína</div><div><b>49 g</b>carbohidratos</div><div><b>22 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>120 g de arrachera</li><li>2 nopales</li><li>¼ de cebolla en rodajas</li><li>3 tortillas de maíz</li><li>¼ de aguacate</li><li>Salsa y limón</li></ul></div><div><h3>Preparación</h3><ol><li>Asa la arrachera 3–4 min por lado y córtala en tiras.</li><li>Asa nopales y cebolla en el mismo comal.</li><li>Arma los tacos con aguacate y salsa.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Carne asada sin dejarla: solo ajusta cuántas tortillas.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 07–08 · Comida</div>
+<div class="receta">
+ <div class="rh"><div class="num">07</div><div class="nom">Picadillo con papa y calabacita</div></div>
+ <div class="rmeta"><span class="tag o">COMIDA</span><span class="tag">25 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>540</b>kcal aprox.</div><div><b>34 g</b>proteína</div><div><b>58 g</b>carbohidratos</div><div><b>20 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>130 g de carne molida de res (90/10)</li><li>1 papa chica en cubos</li><li>1 calabacita en cubos</li><li>½ jitomate</li><li>¼ de cebolla</li><li>1 cdita de aceite</li><li>2 tortillas de maíz</li></ul></div><div><h3>Preparación</h3><ol><li>Dora la carne con la cebolla en el aceite.</li><li>Agrega la papa y el jitomate licuado; tapa 10 min.</li><li>Agrega la calabacita, cocina 5 min más y sirve con tortillas.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Rinde bien en tupper: haz doble y guarda la mitad.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">08</div><div class="nom">Pasta con atún y espinaca</div></div>
+ <div class="rmeta"><span class="tag o">COMIDA</span><span class="tag">15 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>460</b>kcal aprox.</div><div><b>36 g</b>proteína</div><div><b>53 g</b>carbohidratos</div><div><b>11 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>1 taza de pasta cocida</li><li>1 lata de atún en agua drenada</li><li>½ jitomate en cubos</li><li>1 puño de espinaca</li><li>2 cditas de aceite de oliva</li><li>Ajo, sal y pimienta</li></ul></div><div><h3>Preparación</h3><ol><li>Saltea el ajo en el aceite y agrega el jitomate.</li><li>Agrega espinaca y atún, mezcla 2 min.</li><li>Incorpora la pasta caliente y sazona.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Funciona frío también: comida para llevar al trabajo.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 09–10 · Comida · Cena</div>
+<div class="receta">
+ <div class="rh"><div class="num">09</div><div class="nom">Salmón con camote y brócoli</div></div>
+ <div class="rmeta"><span class="tag o">COMIDA</span><span class="tag">25 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>490</b>kcal aprox.</div><div><b>32 g</b>proteína</div><div><b>39 g</b>carbohidratos</div><div><b>23 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>130 g de salmón</li><li>1 camote chico</li><li>1 taza de brócoli</li><li>1 cdita de aceite de oliva</li><li>Limón, ajo y paprika</li></ul></div><div><h3>Preparación</h3><ol><li>Hornea el camote en cubos con paprika 20 min a 200 °C.</li><li>Agrega el salmón y el brócoli a la charola los últimos 12 min.</li><li>Termina con limón.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Todo en una charola: menos trastes.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">10</div><div class="nom">Tostadas de atún</div></div>
+ <div class="rmeta"><span class="tag o">CENA</span><span class="tag">10 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>330</b>kcal aprox.</div><div><b>32 g</b>proteína</div><div><b>34 g</b>carbohidratos</div><div><b>7 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>1 lata de atún en agua drenada</li><li>3 tostadas horneadas</li><li>Pepino, jitomate y cebolla picados</li><li>2 cdas de yogur griego (en vez de mayonesa)</li><li>¼ de aguacate</li></ul></div><div><h3>Preparación</h3><ol><li>Mezcla atún, verduras, yogur, limón y sal.</li><li>Sirve sobre las tostadas.</li><li>Termina con aguacate y salsa.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> El yogur da la cremosidad de la mayonesa con más proteína.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 11–12 · Cena</div>
+<div class="receta">
+ <div class="rh"><div class="num">11</div><div class="nom">Quesadillas de champiñón con panela</div></div>
+ <div class="rmeta"><span class="tag o">CENA</span><span class="tag">15 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>390</b>kcal aprox.</div><div><b>20 g</b>proteína</div><div><b>48 g</b>carbohidratos</div><div><b>14 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>3 tortillas de maíz</li><li>60 g de queso panela</li><li>1 taza de champiñones</li><li>1 puño de espinaca</li><li>Salsa de jitomate</li></ul></div><div><h3>Preparación</h3><ol><li>Saltea champiñones y espinaca con sal y ajo.</li><li>Rellena las tortillas con panela y las verduras.</li><li>Dóralas en el comal y sirve con salsa.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Agrega pollo deshebrado si quieres más proteína.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">12</div><div class="nom">Tilapia al limón con ensalada</div></div>
+ <div class="rmeta"><span class="tag o">CENA</span><span class="tag">15 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>360</b>kcal aprox.</div><div><b>34 g</b>proteína</div><div><b>33 g</b>carbohidratos</div><div><b>10 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>150 g de filete de tilapia</li><li>½ taza de arroz cocido</li><li>Lechuga, jitomate y pepino</li><li>1½ cditas de aceite de oliva</li></ul></div><div><h3>Preparación</h3><ol><li>Sazona la tilapia con limón, ajo y pimienta.</li><li>Cocínala en sartén con la mitad del aceite, 3 min por lado.</li><li>Sirve con arroz y la ensalada con el resto del aceite.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Cena ligera que sí llena.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 13–14 · Cena · Snack</div>
+<div class="receta">
+ <div class="rh"><div class="num">13</div><div class="nom">Omelette de espinaca y champiñón</div></div>
+ <div class="rmeta"><span class="tag o">CENA</span><span class="tag">10 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>350</b>kcal aprox.</div><div><b>32 g</b>proteína</div><div><b>18 g</b>carbohidratos</div><div><b>16 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>2 huevos</li><li>2 claras</li><li>1 puño de espinaca</li><li>½ taza de champiñones</li><li>30 g de queso panela</li><li>1 rebanada de pan integral</li></ul></div><div><h3>Preparación</h3><ol><li>Saltea las verduras 2 min.</li><li>Agrega huevos y claras batidos; tapa a fuego bajo.</li><li>Pon el panela, dobla y sirve con el pan tostado.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Si cenas tarde, este es el más rápido.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">14</div><div class="nom">Yogur con fresas y granola</div></div>
+ <div class="rmeta"><span class="tag o">SNACK</span><span class="tag">3 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>240</b>kcal aprox.</div><div><b>20 g</b>proteína</div><div><b>29 g</b>carbohidratos</div><div><b>5 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>¾ taza de yogur griego natural</li><li>6 fresas</li><li>2 cdas de granola</li><li>1 cdita de miel</li></ul></div><div><h3>Preparación</h3><ol><li>Sirve el yogur.</li><li>Agrega fresas, granola y miel.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> La granola al final para que quede crujiente.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Recetas 15–16 · Snack</div>
+<div class="receta">
+ <div class="rh"><div class="num">15</div><div class="nom">Licuado de chocolate y plátano</div></div>
+ <div class="rmeta"><span class="tag o">SNACK</span><span class="tag">3 MIN</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>370</b>kcal aprox.</div><div><b>37 g</b>proteína</div><div><b>43 g</b>carbohidratos</div><div><b>8 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>1 taza de leche descremada</li><li>1 scoop de proteína</li><li>1 plátano</li><li>1 cdita de cacao en polvo</li><li>2 cditas de crema de cacahuate</li><li>Hielo</li></ul></div><div><h3>Preparación</h3><ol><li>Licúa todo con hielo.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Buen post-entreno si no te da tiempo de comer completo.</div>
+</div><div class="receta">
+ <div class="rh"><div class="num">16</div><div class="nom">Pudín de chía y cacao</div></div>
+ <div class="rmeta"><span class="tag o">SNACK</span><span class="tag">5 MIN + 2 H</span><span class="tag">1 PORCIÓN</span></div>
+ <div class="mac"><div><b>230</b>kcal aprox.</div><div><b>10 g</b>proteína</div><div><b>37 g</b>carbohidratos</div><div><b>7 g</b>grasa</div></div>
+ <div class="rcuerpo"><div><h3>Ingredientes</h3><ul><li>2 cdas de chía</li><li>⅔ taza de leche descremada</li><li>1 cdita de cacao en polvo</li><li>2 cditas de miel</li><li>½ plátano en rodajas</li></ul></div><div><h3>Preparación</h3><ol><li>Mezcla chía, leche, cacao y miel.</li><li>Refrigera mínimo 2 horas, moviendo a los 15 min.</li><li>Sirve con el plátano.</li></ol></div></div>
+ <div class="tip"><b>Tip:</b> Para el antojo dulce de la noche.</div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Cocinas una vez, comes toda la semana</div>
+<h1>PLAN DEL DOMINGO</h1>
+<div class="sub"><span class="tag o">90 MINUTOS</span><span class="tag">5 COMIDAS LISTAS</span><span class="tag">3 DESAYUNOS</span></div>
+<div class="warm"><b>La idea:</b> no se trata de cocinar 20 tuppers iguales. Dejas listas las bases (proteína, arroz, frijoles y verdura picada) y entre semana solo armas.</div>
+<div class="pasos"><div class="paso"><b>0:00</b><div><strong>Arranca lo que tarda más</strong>Pon a cocer 3 tazas de arroz y, si no tienes frijoles hechos, ponlos en la olla express. Precalienta el horno a 200 °C.</div></div><div class="paso"><b>0:10</b><div><strong>Proteínas al horno y al sartén</strong>Hornea 600 g de pechuga sazonada (25 min). En sartén, el picadillo doble (receta 07).</div></div><div class="paso"><b>0:35</b><div><strong>Pica todo de una vez</strong>Pico de gallo, lechuga, pepino, calabacita y champiñones. Guarda cada uno en su recipiente con una servilleta para que no se humedezca.</div></div><div class="paso"><b>0:55</b><div><strong>Desayunos listos</strong>Arma 3 frascos de avena de fresa (receta 02) y el pudín de chía (receta 16).</div></div><div class="paso"><b>1:10</b><div><strong>Arma y guarda</strong>Deshebra el pollo. Arma 3 bowls (receta 05) y 2 tuppers de picadillo. Todo al refri; lo del jueves y viernes, al congelador.</div></div></div>
+<h2>Lista del súper para la semana</h2>
+<div class="mp">
+ <div><b>Proteína</b><p>600 g pechuga de pollo · 260 g carne molida 90/10 · 1 docena de huevos · 3 latas de atún en agua · yogur griego natural 1 kg · queso panela 250 g</p></div>
+ <div><b>Base</b><p>Arroz · avena · tortillas de maíz · pan integral · frijoles · pasta corta</p></div>
+ <div><b>Verdura y fruta</b><p>Jitomate · cebolla · lechuga · pepino · calabacita · champiñones · espinaca · fresas · plátanos · aguacates · limones</p></div>
+ <div><b>Extras</b><p>Chía · miel · aceite de oliva · crema de cacahuate · salsa · especias (comino, ajo en polvo, paprika)</p></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Ejemplo de una semana</div>
+<h1>MENÚ SEMANAL</h1>
+<p class="t" style="margin-top:12px">Así se ve una semana usando el plan del domingo. Es un ejemplo: cambia lo que no te guste por otra receta del mismo tiempo de comida.</p>
+<table class="menu">
+<thead><tr><th>Día</th><th>Desayuno</th><th>Comida</th><th>Cena</th></tr></thead>
+<tbody><tr><td>Lunes</td><td>02 Avena de fresa</td><td>05 Bowl de pollo</td><td>13 Omelette</td></tr><tr><td>Martes</td><td>01 Huevos a la mexicana</td><td>07 Picadillo</td><td>10 Tostadas de atún</td></tr><tr><td>Miércoles</td><td>02 Avena de fresa</td><td>05 Bowl de pollo</td><td>11 Quesadillas de champiñón</td></tr><tr><td>Jueves</td><td>03 Molletes de pavo</td><td>07 Picadillo (congelado)</td><td>12 Tilapia al limón</td></tr><tr><td>Viernes</td><td>04 Hot cakes</td><td>05 Bowl de pollo (congelado)</td><td>13 Omelette</td></tr><tr><td>Fin de semana</td><td>Libre</td><td>06 Tacos de arrachera · 09 Salmón</td><td>Libre o 08 Pasta con atún</td></tr></tbody></table>
+<h2>Snacks (uno o dos al día, según tu hambre)</h2>
+<div class="mp">
+ <div><span>14</span><b style="display:inline">Yogur con fresas</b><p>A media mañana o en la tarde.</p></div>
+ <div><span>15</span><b style="display:inline">Licuado de chocolate</b><p>Después de entrenar, si no alcanzas a comer.</p></div>
+ <div><span>16</span><b style="display:inline">Pudín de chía</b><p>Para el antojo dulce en la noche.</p></div>
+ <div><span>+</span><b style="display:inline">Fruta</b><p>Siempre es buena opción.</p></div>
+</div>
+<div class="warm" style="margin-top:16px"><b>¿Comiste fuera un día?</b> No pasa nada. Lo que tenías planeado se recorre al día siguiente o se congela. Lo que cuenta es la semana, no un día.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Modo posada</div>
+<div class="big">ES DICIEMBRE.<br><span>SE VALE.</span></div>
+<p class="t" style="margin-top:14px">Las fiestas no son el problema. El problema es pensar que ya echaste a perder todo y soltarlo hasta enero. Seis reglas para disfrutar sin tirar lo que llevas del año:</p>
+<div class="pasos"><div class="paso"><b>01</b><div><strong>No llegues en ayunas</strong>Si «te guardas» para la cena, llegas con un hambre que no te deja disfrutar. Ese día haz tus comidas normales con proteína.</div></div><div class="paso"><b>02</b><div><strong>Arma tu plato con orden</strong>Primero sirve proteína y algo de verdura. Luego lo que más se te antoje. No es prohibirte nada, es empezar por lo que te llena.</div></div><div class="paso"><b>03</b><div><strong>Escoge, no pruebes todo</strong>Sirve lo que de verdad te gusta. Si el bacalao es lo que esperas todo el año, que sea eso, no tres platos a la mitad.</div></div><div class="paso"><b>04</b><div><strong>Una bebida, un vaso de agua</strong>Si tomas, alterna cada bebida con agua. Te sientes mejor esa noche y al día siguiente.</div></div><div class="paso"><b>05</b><div><strong>El postre, sin culpa</strong>Un postre que disfrutes no echa a perder nada. Cómetelo con calma.</div></div><div class="paso"><b>06</b><div><strong>Al día siguiente, normal</strong>No compenses con ayunos ni con horas de cardio. Regresa a tus comidas y a tu rutina como cualquier otro día.</div></div></div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div style="font-size:11px;font-weight:800;color:var(--olivo);letter-spacing:1px;justify-content:flex-end">RECETARIO AR</div></div>
+</header>
+<div class="kick">Ya tienes las recetas</div>
+<h1 style="font-size:32px">¿QUIERES UN PLAN HECHO PARA TI?</h1>
+<p class="t" style="margin-top:14px">Este recetario es general. Si quieres que tu comida y tu entrenamiento estén armados para tu objetivo, tus horarios y lo que te gusta comer, trabajemos juntos.</p>
+<div class="oferta">
+ <div class="k">EL ENTRENADOR QUE SÍ SABE DE NUTRICIÓN</div>
+ <div class="n">ASESORÍA 1 A 1</div>
+ <div class="p">Plan de entrenamiento y alimentación en la app Feast en 48 horas, seguimiento cada semana y mensajes directos conmigo. <b>$1,500 al mes</b> o $3,900 el trimestre (ahorras $600). Cupos limitados: comenta <b>ASESORIA</b> o escríbeme por DM.</div>
+</div>
+<div class="oferta claro">
+ <div class="k">SI YA TIENES LA COMIDA Y TE FALTA EL ENTRENAMIENTO</div>
+ <div class="n">GLÚTEO 12 SEMANAS</div>
+ <div class="p">Tres fases de 4 semanas, versión principiante, intermedio y avanzado. <b>Precio fundador $449</b> (después $699). Comenta <b>GLUTEO</b>.</div>
+</div>
+<div class="oferta claro">
+ <div class="k">PARA PROBAR CÓMO ENTRENO</div>
+ <div class="n">RUTINA EXPRESS 7 DÍAS</div>
+ <div class="p">Una semana completa, gratis. Comenta <b>RUTINA</b> y te la mando.</div>
+</div>
+<div class="aviso">Con cabeza, con gusto. · Estructura primero.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+</body></html>

@@ -3,14 +3,18 @@
 | PDF | Producto | Estado |
 |---|---|---|
 | `rutina-express-7-dias.pdf` | Rutina Express 7 días (gratis, palabra RUTINA) | Listo para revisión |
+| `recetario-16-recetas.pdf` | Recetario: 16 recetas + plan del domingo + menú semanal + modo posada (gratis, palabra RECETAS) | Listo para revisión |
 
 Formato: plantilla aprobada de rutinas (`fuente/rutina.html`), carta vertical. Sin ilustraciones de Feast (no se usan en productos sin su autorización); se pueden agregar fotos propias o un QR a videos.
 
 Antes de entregarlo: llenar la «Fecha límite del precio fundador» en la última página o quitarla.
 
+Las kcal y macros del recetario se calculan en `fuente/gen_recetario.py` con una tabla de alimentos (valores aproximados por 100 g).
+
 Regenerar:
 ```bash
 cd productos-pdf/fuente
+python3 gen_recetario.py && node render.js recetario.html ../recetario-16-recetas.pdf
 python3 gen_rutina_express.py
 node render.js rutina-express.html ../rutina-express-7-dias.pdf
 ```
