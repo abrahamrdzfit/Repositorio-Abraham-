@@ -1,0 +1,227 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Rutina Express 7 días · Abraham Rodríguez</title>
+<style>
+@font-face{font-family:'Montserrat';src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;color:var(--carbon);background:var(--hueso);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{page-break-after:always;overflow:hidden;width:8.5in;height:11in;padding:.45in .5in .4in;position:relative;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--olivo);padding-bottom:14px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{height:46px}
+.brand .n{font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand .h{font-weight:600;font-size:11px;color:var(--ocre)}
+.brand .r{font-size:9.5px;color:var(--piedra);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.fields{font-size:10px;font-weight:600;display:grid;gap:7px;min-width:220px}
+.fields div{display:flex;gap:6px;align-items:flex-end}
+.fields span.l{flex:1;border-bottom:1px solid var(--piedra);height:12px}
+h1{font-weight:900;font-size:40px;letter-spacing:-1.5px;line-height:1;margin-top:20px;color:var(--olivo)}
+.sub{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.tag{background:var(--arena);font-size:9.5px;font-weight:700;padding:5px 10px;border-radius:20px;letter-spacing:.5px}
+.tag.o{background:var(--olivo);color:var(--hueso)}
+.warm{font-size:10px;background:var(--arena);border-left:4px solid var(--ocre);padding:8px 12px;margin-bottom:12px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:var(--carbon);color:var(--hueso);font-weight:700;text-align:left;padding:7px 6px;font-size:9px;letter-spacing:.8px;text-transform:uppercase}
+th.c,td.c{text-align:center}
+td{padding:7px 6px;border-bottom:1px solid #ddd6c6;vertical-align:middle}
+td.num{font-weight:900;color:var(--ocre);font-size:13px;width:28px;text-align:center}
+td.ex b{font-weight:700;font-size:10.5px}
+td.ex small{display:block;color:#6d6857;font-size:8.5px;margin-top:2px;font-weight:500}
+td.w{width:52px;border-left:1px solid #ddd6c6;background:#fff}
+tr.ss td.num{border-left:4px solid var(--ocre)}
+.sslabel td{background:var(--arena);font-weight:800;font-size:8.5px;letter-spacing:1px;color:var(--olivo);padding:4px 8px;text-transform:uppercase}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
+.box h3{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin-bottom:6px}
+.box p,.box li{font-size:9.5px;line-height:1.5}
+.box ul{padding-left:14px}
+.notes{border:1px solid var(--piedra);border-radius:6px;padding:8px 10px;flex:1}
+.notes .ln{border-bottom:1px solid #ddd6c6;height:20px}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--piedra);font-weight:600;border-top:1px solid #ddd6c6;padding-top:8px}
+footer b{color:var(--olivo)}
+
+.kick{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--ocre);text-transform:uppercase;margin-top:18px}
+h1{margin-top:4px}
+td.w{width:62px}
+table.big{font-size:12px}
+table.big td.c{white-space:nowrap}
+table.big td{padding:15px 8px}
+table.big th{padding:10px 8px;font-size:10px}
+table.big td.ex b{font-size:13px}
+table.big td.ex small{font-size:10px;margin-top:4px}
+table.big td.num{font-size:16px}
+.big-bottom .box li{font-size:11px}
+.big-bottom .notes .ln{height:28px}
+/* portada */
+.portada{background:var(--olivo);color:var(--hueso);padding:.8in .75in .6in;justify-content:space-between}
+.portada .mono{height:70px}
+.portada .k{font-size:12px;font-weight:700;letter-spacing:4px;color:#E2BC72}
+.portada .t{font-weight:900;font-size:88px;line-height:.95;letter-spacing:-3px;margin-top:14px}
+.portada .s{font-weight:800;font-size:30px;letter-spacing:6px;color:#E2BC72;margin-top:18px}
+.portada .d{font-size:15px;line-height:1.55;font-weight:500;max-width:5.2in;margin-top:28px;color:#EDE8DE}
+.portada .chips{display:flex;gap:10px;margin-top:26px}
+.portada .chips span{border:2px solid #EDE8DE;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:7px 12px}
+.portada .pie{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:600;color:#EDE8DE}
+.portada .pie b{display:block;font-size:15px;font-weight:800;color:var(--hueso)}
+/* páginas de texto */
+h2{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin:18px 0 8px}
+p.t{font-size:11px;line-height:1.6;margin-bottom:6px}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+.semana div{background:var(--arena);text-align:center;padding:10px 4px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:#6d6857}
+.semana div b{display:block;font-size:20px;font-weight:900;color:var(--carbon);letter-spacing:0;margin-bottom:3px}
+.semana div.on{background:var(--olivo);color:var(--hueso)}
+.semana div.on b{color:#E2BC72}
+.rir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.rir div{border:1px solid #ddd6c6;padding:10px;font-size:9.5px;line-height:1.4}
+.rir div b{display:block;font-size:22px;font-weight:900;color:var(--ocre)}
+.aviso{margin-top:auto;font-size:8.5px;line-height:1.5;color:#6d6857;border-top:1px solid #ddd6c6;padding-top:10px;margin-bottom:10px}
+.oferta{background:var(--carbon);color:var(--hueso);padding:22px 24px;margin-top:14px}
+.oferta .k{font-size:9.5px;font-weight:700;letter-spacing:2px;color:#E2BC72}
+.oferta .n{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.oferta .p{font-size:12px;margin-top:8px;line-height:1.5;color:#EDE8DE}
+.oferta .p b{color:#E2BC72}
+.oferta.claro{background:var(--arena);color:var(--carbon)}
+.oferta.claro .k{color:var(--ocre)} .oferta.claro .p{color:var(--carbon)} .oferta.claro .p b{color:var(--olivo)}
+</style></head><body>
+<div class="page portada">
+<div><img class="mono" src="ar-monograma-hueso.svg" alt="AR"></div>
+<div>
+ <div class="k">SEMANA DE PRUEBA · GRATIS</div>
+ <div class="t">RUTINA<br>EXPRESS</div>
+ <div class="s">7 DÍAS</div>
+ <div class="d">Una semana completa armada igual que se la armo a mis clientes: tres sesiones de cuerpo completo, con series, repeticiones, RIR y descansos claros, y una tabla para anotar lo que levantas.</div>
+ <div class="chips"><span>3 SESIONES</span><span>FULL BODY</span><span>45–60 MIN</span><span>NIVEL INTERMEDIO</span></div>
+</div>
+<div class="pie"><div><b>Abraham Rodríguez</b>Coach · @abrahamrdz.fit</div><div>Con cabeza, con gusto.</div></div>
+</div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Antes de empezar</div>
+<h1>CÓMO USAR ESTA RUTINA</h1>
+<h2>Tu semana</h2>
+<div class="semana"><div class="on"><b>L</b>DÍA A</div><div class=""><b>M</b>DESCANSO</div><div class="on"><b>M</b>DÍA B</div><div class=""><b>J</b>DESCANSO</div><div class="on"><b>V</b>DÍA C</div><div class=""><b>S</b>ACTIVO</div><div class=""><b>D</b>DESCANSO</div></div>
+<p class="t" style="margin-top:8px">Si no puedes lunes, miércoles y viernes, haz las tres sesiones en cualquier orden con <b>al menos un día de descanso entre cada una</b>. «Activo» = caminar, bici o algo que disfrutes, sin presión.</p>
+<h2>Qué es el RIR</h2>
+<p class="t"><b>RIR</b> son las repeticiones que te quedan en reserva al terminar la serie. Si la tabla dice RIR 2, termina la serie cuando sientas que todavía podías hacer 2 repeticiones más con buena técnica.</p>
+<div class="rir"><div><b>0</b>No sale ni una más.</div><div><b>1</b>Sale una más, justa.</div><div><b>2</b>Salen dos más con buena técnica.</div><div><b>3+</b>Muy ligero: sube la carga.</div></div>
+<h2>Cómo anotar</h2>
+<p class="t">En cada ejercicio anota los <b>kilos</b> que usaste en cada serie (S1, S2, S3). Si hiciste menos reps de las que dice el rango, escríbelo al lado, por ejemplo «20 kg · 7». La semana que sigue vas a saber exactamente de dónde partir.</p>
+<h2>Cómo elegir el peso</h2>
+<p class="t">Empieza con un peso con el que llegues al tope del rango con el RIR indicado. Si te sobran más de 3 reps, sube un poco. Si no llegas al mínimo, baja. La técnica va antes que el peso.</p>
+<h2>Superseries</h2>
+<p class="t">Los ejercicios marcados con filo ocre (5a y 5b) van juntos: haces una serie de cada uno sin descanso y descansas al terminar el par.</p>
+<div class="aviso"><b>Aviso:</b> consulta a tu médico antes de empezar cualquier programa de ejercicio, sobre todo si tienes alguna lesión o condición de salud. Esta rutina es general y no sustituye una valoración personalizada. Es para tu uso personal: no se permite revender ni compartir.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina Express · Día A de 3 · Lunes</div>
+<h1>FULL BODY A</h1>
+<div class="sub"><span class="tag o">DÍA A</span><span class="tag">6 EJERCICIOS · 16 SERIES</span><span class="tag">45–60 MIN</span><span class="tag">NIVEL INTERMEDIO</span></div>
+<div class="warm"><b>Antes de empezar:</b> Calienta 5–8 min (caminadora o bici) y haz 1–2 series ligeras de aproximación en los dos primeros ejercicios. <b>RIR</b> = repeticiones que te quedan en reserva al terminar la serie.</div>
+<table class="big">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">S1 kg</th><th class="c">S2 kg</th><th class="c">S3 kg</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Sentadilla goblet con mancuerna</b><small>Baja controlado, talones apoyados</small></td><td class="c">3</td><td class="c">8–10</td><td class="c">2</td><td class="c">2 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Press de banca con mancuernas</b><small>Hombros atrás y abajo</small></td><td class="c">3</td><td class="c">8–10</td><td class="c">2</td><td class="c">2 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Jalón al pecho</b><small>Lleva la barra a la parte alta del pecho</small></td><td class="c">3</td><td class="c">10–12</td><td class="c">2</td><td class="c">1:30</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Peso muerto rumano con mancuernas</b><small>Espalda neutra, baja en 3 s</small></td><td class="c">3</td><td class="c">10</td><td class="c">2</td><td class="c">2 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr class="sslabel"><td colspan="9">Superserie · sin descanso entre ejercicios</td></tr>
+<tr class="ss"><td class="num">5a</td><td class="ex"><b>Elevación lateral con mancuernas</b></td><td class="c">2</td><td class="c">12–15</td><td class="c">1</td><td class="c" rowspan="2">1 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr class="ss"><td class="num">5b</td><td class="ex"><b>Plancha frontal</b><small>Segundos en vez de reps</small></td><td class="c">2</td><td class="c">30–40 s</td><td class="c">—</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:22px">
+ <div class="box"><h3>Cómo progresar</h3><ul>
+  <li>Anota los kilos de cada serie.</li>
+  <li>Si completas <b>todas las series en el tope del rango</b> con el RIR indicado, la próxima vez sube la carga <b>2.5–5%</b>.</li>
+  <li>Controla la bajada en todos los ejercicios.</li></ul></div>
+ <div class="box notes"><h3>¿Cómo te sentiste?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina Express · Día B de 3 · Miércoles</div>
+<h1>FULL BODY B</h1>
+<div class="sub"><span class="tag o">DÍA B</span><span class="tag">6 EJERCICIOS · 15 SERIES</span><span class="tag">45–60 MIN</span><span class="tag">NIVEL INTERMEDIO</span></div>
+<div class="warm"><b>Antes de empezar:</b> Calienta 5–8 min y haz 1–2 series ligeras de aproximación en hip thrust y press inclinado. <b>RIR</b> = repeticiones que te quedan en reserva al terminar la serie.</div>
+<table class="big">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">S1 kg</th><th class="c">S2 kg</th><th class="c">S3 kg</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Hip thrust con barra o máquina</b><small>Pausa de 1 s arriba</small></td><td class="c">3</td><td class="c">10–12</td><td class="c">2</td><td class="c">2 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Press inclinado con mancuernas</b><small>Banco a ~30°</small></td><td class="c">3</td><td class="c">8–10</td><td class="c">2</td><td class="c">2 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Remo sentado en polea baja</b><small>Pecho alto, sin balancearte</small></td><td class="c">3</td><td class="c">10–12</td><td class="c">2</td><td class="c">1:30</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Zancadas caminando con mancuernas</b><small>Reps por pierna</small></td><td class="c">2</td><td class="c">10</td><td class="c">2</td><td class="c">1:30</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr class="sslabel"><td colspan="9">Superserie · sin descanso entre ejercicios</td></tr>
+<tr class="ss"><td class="num">5a</td><td class="ex"><b>Press de hombro sentado con mancuernas</b></td><td class="c">2</td><td class="c">10–12</td><td class="c">1</td><td class="c" rowspan="2">1 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr class="ss"><td class="num">5b</td><td class="ex"><b>Curl femoral acostado o sentado</b><small>Baja en 3 s</small></td><td class="c">2</td><td class="c">12–15</td><td class="c">1</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:22px">
+ <div class="box"><h3>Cómo progresar</h3><ul>
+  <li>Anota los kilos de cada serie.</li>
+  <li>Si completas <b>todas las series en el tope del rango</b> con el RIR indicado, la próxima vez sube la carga <b>2.5–5%</b>.</li>
+  <li>Controla la bajada en todos los ejercicios.</li></ul></div>
+ <div class="box notes"><h3>¿Cómo te sentiste?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina Express · Día C de 3 · Viernes</div>
+<h1>FULL BODY C</h1>
+<div class="sub"><span class="tag o">DÍA C</span><span class="tag">6 EJERCICIOS · 15 SERIES</span><span class="tag">45–60 MIN</span><span class="tag">NIVEL INTERMEDIO</span></div>
+<div class="warm"><b>Antes de empezar:</b> Calienta 5–8 min y haz 1–2 series ligeras de aproximación en prensa y remo. <b>RIR</b> = repeticiones que te quedan en reserva al terminar la serie.</div>
+<table class="big">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">S1 kg</th><th class="c">S2 kg</th><th class="c">S3 kg</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Prensa de pierna</b><small>Rango que controles sin despegar la cadera</small></td><td class="c">3</td><td class="c">10–12</td><td class="c">2</td><td class="c">2 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Remo con mancuerna a una mano</b><small>Reps por lado, apoyado en banco</small></td><td class="c">3</td><td class="c">10</td><td class="c">2</td><td class="c">1:30</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Press de pecho en máquina</b></td><td class="c">3</td><td class="c">10–12</td><td class="c">2</td><td class="c">1:30</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Puente de glúteo a una pierna</b><small>Reps por pierna, pausa de 1 s arriba</small></td><td class="c">2</td><td class="c">10–12</td><td class="c">1</td><td class="c">1:30</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr class="sslabel"><td colspan="9">Superserie · sin descanso entre ejercicios</td></tr>
+<tr class="ss"><td class="num">5a</td><td class="ex"><b>Curl de bíceps con mancuernas</b></td><td class="c">2</td><td class="c">10–12</td><td class="c">1</td><td class="c" rowspan="2">1 min</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+<tr class="ss"><td class="num">5b</td><td class="ex"><b>Extensión de tríceps en polea</b><small>Codos pegados</small></td><td class="c">2</td><td class="c">12–15</td><td class="c">1</td><td class="w"></td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:22px">
+ <div class="box"><h3>Cómo progresar</h3><ul>
+  <li>Anota los kilos de cada serie.</li>
+  <li>Si completas <b>todas las series en el tope del rango</b> con el RIR indicado, la próxima vez sube la carga <b>2.5–5%</b>.</li>
+  <li>Controla la bajada en todos los ejercicios.</li></ul></div>
+ <div class="box notes"><h3>¿Cómo te sentiste?</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Terminaste la semana</div>
+<h1>¿Y AHORA QUÉ?</h1>
+<p class="t" style="margin-top:14px">Si llegaste hasta aquí, ya sabes cómo trabajo: estructura, registro y progresión. Una semana sirve para probar; los cambios llegan cuando sigues un plan varias semanas. Estas son tus opciones para seguir:</p>
+<div class="oferta">
+ <div class="k">PROGRAMA ESTRELLA · PRECIO FUNDADOR</div>
+ <div class="n">GLÚTEO 12 SEMANAS</div>
+ <div class="p">Tres fases de 4 semanas, versión principiante, intermedio y avanzado, en PDF y en la app. Por haber hecho la Rutina Express tienes el <b>precio fundador de $449</b> (después $699).<br>Mándame <b>EXPRESS</b> por DM antes de la fecha límite y te lo aparto.</div>
+</div>
+<div class="oferta claro">
+ <div class="k">SI PREFIERES TREN SUPERIOR</div>
+ <div class="n">TORSO Y BRAZOS 10 SEMANAS</div>
+ <div class="p">Progresión de cargas semana a semana para pecho, espalda, hombro y brazo. <b>Precio fundador $449</b> (después $699). Mándame <b>EXPRESS</b> por DM.</div>
+</div>
+<div class="oferta claro">
+ <div class="k">SI QUIERES QUE LO HAGAMOS JUNTOS</div>
+ <div class="n">ASESORÍA 1 A 1</div>
+ <div class="p">Entrenamiento y nutrición hechos para ti en la app Feast, con seguimiento cada semana. <b>$1,500 al mes</b> o $3,900 el trimestre. Cupos limitados: comenta <b>ASESORIA</b> o escríbeme.</div>
+</div>
+<div class="fields" style="margin-top:22px;max-width:3.6in"><div>Fecha límite del precio fundador:<span class="l"></span></div></div>
+<div class="aviso">Con cabeza, con gusto. · Estructura primero.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+</body></html>
