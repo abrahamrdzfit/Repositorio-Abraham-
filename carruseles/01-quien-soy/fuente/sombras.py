@@ -34,11 +34,76 @@ osc = np.clip((osc - 0.025) / 0.975, 0, 1)
 # desvanecer antes de las orillas de la foto (sin recuadro)
 yy, xx = np.mgrid[0:H, 0:W]; d = np.minimum.reduce([xx, yy, W - 1 - xx, H - 1 - yy]).astype(np.float32)
 osc *= np.clip(d / 180, 0, 1) ** 1.5
+# ---- orilla nítida a resolución completa ----
+# la IA da la silueta a 1024 px; aquí se recalcula la orilla con la foto original:
+# en una franja angosta alrededor del contorno, cada píxel se compara con el color
+# del fondo y el del modelo que tiene al lado (matting por proyección).
+def mezcla(img, w, r):
+    w = w.astype(np.float32); d = np.maximum(borroso(w, r), 1e-4)
+    return np.dstack([borroso(img[..., c] * w, r) / d for c in range(3)])
+duro = m > 0.5
+def morf(x, k, f): return np.asarray(Image.fromarray(x.astype(np.uint8) * 255).filter(f(k))) > 0
+franja = morf(duro, 9, ImageFilter.MaxFilter) & ~morf(duro, 9, ImageFilter.MinFilter)
+dentro = morf(duro, 9, ImageFilter.MinFilter); fuera = ~morf(duro, 9, ImageFilter.MaxFilter)
+B = mezcla(im, fuera, 12); F = mezcla(im, dentro, 12)
+v = F - B; n2 = (v ** 2).sum(2)
+t = ((im - B) * v).sum(2) / np.maximum(n2, 1)
+t = np.clip((t - 0.5) * 1.25 + 0.5, 0, 1)
+contraste = np.clip((np.sqrt(n2) - 25) / 30, 0, 1)                    # poco contraste: se usa la silueta de la IA
+mi = np.clip((m - 0.5) * 3 + 0.5, 0, 1)
+al = np.where(franja, contraste * t + (1 - contraste) * mi, duro.astype(np.float32))
+al = np.where(m < 0.02, 0, al)
+# color limpio en la orilla (sin el blanco de la pared pegado)
+aa = np.maximum(al, 0.05)[..., None]
+fg = np.where(((al > 0) & (al < 1))[..., None], np.clip((im - (1 - aa) * B) / aa, 0, 255), im)
+# ---- cajón: quitar manchas grises y pedacitos de pared ----
+R, G, Bc = im[..., 0], im[..., 1], im[..., 2]
+tan = (R - Bc > 45) & (R - G > 18) & (lum > 110) & duro
+if tan.sum() > 5000:
+    fil = tan.sum(1); col = tan.sum(0)
+    # el cajón: filas casi todas de color madera (la persona nunca llena una fila así); el tramo más largo
+    mf = duro.sum(1); ok = (fil > 0.85 * mf) & (fil > 150)
+    tramos, ini, ult = [], None, None
+    for y in np.where(ok)[0]:
+        if ini is None or y - ult > 25: tramos.append([y, y]) if ini is None or True else None; ini = y
+        tramos[-1][1] = y; ult = y
+    y0, y1 = max(tramos, key=lambda t: t[1] - t[0])
+    col = tan[y0:y1 + 1].sum(0); fx = np.where(col > 0.5 * col.max())[0]; x0, x1 = fx.min(), fx.max(); h = y1 - y0
+    # incluir el borde superior del cajón (canto más oscuro), sin subir a la persona
+    while y0 > 0 and tan[y0 - 1, x0:x1].mean() > 0.5: y0 -= 1
+    h = y1 - y0
+    caja = np.zeros_like(duro); caja[y0:y1 + 1, x0:x1 + 1] = True
+    nrm = im / np.maximum(lum, 1)[..., None]
+    ct = np.median(nrm[tan & caja], axis=0); vt = ct - 1
+    vv = nrm - 1; sp = (vv * vt).sum(2) / (vt ** 2).sum()
+    res = np.sqrt(((vv - sp[..., None] * vt) ** 2).sum(2)) / np.sqrt((vt ** 2).sum())
+    abajo = np.arange(H)[:, None] > y0 + 0.3 * h                 # parte baja del cajón: ahí solo hay madera
+    gris = caja & (lum > 60) & (abajo | ((res < 0.3) & (sp < 0.92)))
+    adentro = np.zeros_like(duro); adentro[y0 + 3:y1 - 2, x0 + 3:x1 - 2] = True
+    al = np.maximum(al, (adentro & abajo).astype(np.float32))      # sin huecos en la madera
+    w = borroso(gris.astype(np.float32), 3) * gris
+    nuevo = ct[None, None] * lum[..., None]
+    L = lum; Lb = borroso(L, 45); med = np.median(L[tan & caja])
+    lowt = np.clip((np.arange(H)[:, None] - (y0 + 0.25 * h)) / (0.1 * h), 0, 1)   # parejo abajo, intacto arriba
+    Lf = L + (med - Lb) * 0.5 * lowt
+    nuevo = ct[None, None] * Lf[..., None]
+    fg = fg * (1 - w[..., None]) + nuevo * w[..., None]
+    # pared clara metida en la parte de arriba del cajón
+    croma = im.max(2) - im.min(2)
+    zona = np.zeros_like(duro); zona[max(0, y0 - 40):int(y0 + 0.2 * h), x0:x1 + 1] = True
+    pared = (croma < 22) & (lum > 185) & zona
+    pared = morf(pared, 3, ImageFilter.MaxFilter)
+    al = np.where(pared & ~morf(tan, 3, ImageFilter.MaxFilter), 0, al)
+    print('cajón', (x0, y0, x1, y1), 'gris corregido', int(gris.sum()))
+m = al
+# sin línea oscura pegada al contorno (restos de la orilla vieja): la sombra empieza unos píxeles afuera
+cerca = borroso((morf(al > 0.5, 11, ImageFilter.MaxFilter)).astype(np.float32), 3)
+osc = osc * (1 - cerca)
 a_sh = np.clip(osc / (1 - K), 0, 1) * (1 - m)               # nunca encima de la persona
 capa = np.zeros((H, W, 4), np.uint8); capa[..., :3] = (ARENA * K).astype(np.uint8); capa[..., 3] = (a_sh * 255).astype(np.uint8)
 lienzo = Image.fromarray(capa, 'RGBA')
-r = Image.open(rec); bb = Image.fromarray((m * 255).astype(np.uint8)).getbbox()
-lienzo.alpha_composite(r, (bb[0], bb[1]))
+lienzo.alpha_composite(Image.fromarray(np.dstack([fg, al * 255]).clip(0, 255).astype(np.uint8), 'RGBA'))
 al = np.asarray(lienzo)[..., 3]; ys, xs = np.where(al > 3)
+bb = (0, 0)
 lienzo = lienzo.crop((xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)); lienzo.save(sal)
 print(sal, lienzo.size, "desfase_sujeto", bb[0] - xs.min(), bb[1] - ys.min())
