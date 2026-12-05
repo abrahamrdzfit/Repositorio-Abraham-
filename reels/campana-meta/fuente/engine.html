@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(assets/montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7;--oclaro:#9AA65A;--terra:#A8482C;--ocreclaro:#E2BC72}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M,Arial,sans-serif}
+#stage{position:absolute;inset:0;overflow:hidden}
+#vid{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 25%}
+.el{position:absolute;left:0;top:0;width:1080px;height:1920px;pointer-events:none}
+/* subtítulos */
+#caps{position:absolute;left:90px;top:1180px;width:860px}
+#caps .ln{display:block;margin-bottom:10px}
+#caps .w{display:inline-block;background:var(--arena);color:var(--carbon);font-weight:800;font-size:76px;letter-spacing:-2px;line-height:1;padding:12px 16px 10px;margin-right:-1px;text-transform:uppercase}
+#caps .w.k{background:var(--ocre);color:var(--carbon)}
+/* piezas */
+.kicker{font-weight:700;font-size:32px;letter-spacing:6px;text-transform:uppercase}
+.blk{display:inline-block;background:var(--arena);color:var(--carbon);padding:14px 20px 12px}
+.blkc{white-space:nowrap;display:inline-block;background:var(--carbon);color:var(--hueso);padding:14px 20px 12px}
+.tit{white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:-3px;line-height:1.02}
+.full{position:absolute;inset:0;background:var(--carbon)}
+.grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(237,232,222,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(237,232,222,.07) 2px,transparent 2px);background-size:40px 40px}
+.gridl{position:absolute;inset:-80px;background-image:linear-gradient(rgba(27,32,19,.08) 2px,transparent 2px),linear-gradient(90deg,rgba(27,32,19,.08) 2px,transparent 2px);background-size:40px 40px}
+.strike{position:relative;display:inline-block}
+.strike .sl{position:absolute;left:-6px;right:-6px;top:52%;height:14px;background:var(--terra);transform-origin:0 50%}
+.ficha{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;width:84px;height:84px;font-weight:800;font-size:38px}
+.row{display:flex;align-items:center;gap:26px;margin-bottom:18px}
+.tag{display:inline-block;background:var(--ocre);color:var(--carbon);font-weight:800;text-transform:uppercase;padding:22px 70px 20px 34px;clip-path:polygon(0 0,100% 0,calc(100% - 44px) 100%,0 100%)}
+.bar{height:64px;background:var(--olivo);transform-origin:0 50%}
+#safe{position:absolute;inset:0;display:none;border-top:250px solid rgba(255,0,0,.25);border-bottom:420px solid rgba(255,0,0,.25);border-right:150px solid rgba(255,0,0,.25)}
+</style></head>
+<body><div id="stage">
+<img id="vid">
+<div id="els"></div>
+<div id="caps"></div>
+<div id="safe"></div>
+</div>
+<script src="spec.js"></script>
+<script>
+const S = window.SPEC, FPS = 30;
+const vid = document.getElementById('vid'), capsEl = document.getElementById('caps'), elsEl = document.getElementById('els');
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const eIO = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const eBack = x => { x = clamp(x); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const eElastic = x => { x = clamp(x); if (x === 0 || x === 1) return x; return Math.pow(2, -9 * x) * Math.sin((x * 10 - .75) * (2 * Math.PI) / 3.2) + 1; };
+
+// ---------- subtítulos: palabras → bloques ----------
+const fix = w => { const k = w.toLowerCase().replace(/[^a-záéíóúñü]/g, ''); return (S.fixes && S.fixes[k]) || w.replace(/[.,]/g, ''); };
+const words = S.words.map(([a, b, w]) => ({ a, b, raw: w, t: fix(w), k: (S.keys || []).includes(w.toLowerCase().replace(/[^a-záéíóúñü]/g, '')) }));
+const chunks = [];
+{
+  let cur = [];
+  const push = () => { if (cur.length) chunks.push(cur); cur = []; };
+  words.forEach((w, i) => {
+    const prev = words[i - 1];
+    const len = cur.reduce((s, x) => s + x.t.length + 1, 0) + w.t.length;
+    if (cur.length && (len > 17 || cur.length >= 3 || (prev && (/[.,]$/.test(prev.raw) || w.a - prev.b > .28)) || (S.breaks || []).includes(i))) push();
+    cur.push(w);
+  });
+  push();
+  chunks.forEach((c, i) => { c.a = c[0].a; c.b = Math.min(chunks[i + 1] ? chunks[i + 1][0].a : c[c.length - 1].b + .5, c[c.length - 1].b + .6); });
+}
+const hidden = t => (S.hideCaps || []).some(([a, b]) => t >= a && t < b);
+
+function renderCaps(t) {
+  capsEl.innerHTML = '';
+  if (hidden(t)) return;
+  const c = chunks.find(c => t >= c.a - .04 && t < c.b);
+  if (!c) return;
+  capsEl.style.top = (S.capsTop && S.capsTop(t)) || '1180px';
+  // reparto en líneas de ≤ 11 caracteres aprox
+  const lines = []; let ln = [];
+  c.forEach(w => { const l = ln.reduce((s, x) => s + x.t.length + 1, 0) + w.t.length; if (ln.length && l > 12) { lines.push(ln); ln = []; } ln.push(w); });
+  lines.push(ln);
+  lines.forEach(L => {
+    const d = document.createElement('div'); d.className = 'ln';
+    L.forEach(w => {
+      const s = document.createElement('span'); s.className = 'w' + (w.k ? ' k' : ''); s.textContent = w.t;
+      const p = (t - (w.a - .04)) / .14;
+      if (p <= 0) s.style.visibility = 'hidden';
+      else { const e = eBack(p); s.style.transform = `translateY(${(1 - e) * 18}px) scale(${.9 + .1 * e})`; s.style.opacity = clamp(p * 2); }
+      d.appendChild(s);
+    });
+    capsEl.appendChild(d);
+  });
+}
+
+// ---------- elementos ----------
+const els = S.els.map(e => { const d = document.createElement('div'); d.className = 'el'; d.innerHTML = e.html; elsEl.appendChild(d); return { ...e, d, parts: [...d.querySelectorAll('[data-in]')] }; });
+function animPart(n, t, e) {
+  const tin = +n.dataset.in, an = n.dataset.anim || 'up', dur = +(n.dataset.dur || .35);
+  const p = (t - tin) / dur;
+  if (an === 'bar') { n.style.transform = `scaleX(${eOut(p) * (+n.dataset.w || 1)})`; return; }
+  if (an === 'strike') { n.style.transform = `scaleX(${eIO(p)})`; return; }
+  if (an === 'count') { const a = +n.dataset.from, b = +n.dataset.to, dec = +(n.dataset.dec || 0); n.textContent = (a + (b - a) * eOut(p)).toFixed(dec) + (n.dataset.suf || ''); return; }
+  if (an === 'pulse') { const k = Math.max(0, t - tin); n.style.transform = `translateY(${Math.sin(k * 7) * 10}px)`; n.style.opacity = clamp(p); return; }
+  if (p <= 0) { n.style.opacity = 0; return; }
+  n.style.opacity = clamp(p * 1.6);
+  if (an === 'up') n.style.transform = `translateY(${(1 - eOut(p)) * 50}px)`;
+  else if (an === 'pop') n.style.transform = `scale(${.4 + .6 * eBack(p)})`;
+  else if (an === 'left') n.style.transform = `translateX(${(1 - eOut(p)) * -120}px)`;
+  else if (an === 'wipe') { n.style.opacity = 1; n.style.clipPath = `inset(0 ${100 - eOut(p) * 100}% 0 0)`; }
+  else if (an === 'elastic') n.style.transform = `scale(${eElastic(p)})`;
+  else if (an === 'fade') {}
+}
+function renderEls(t) {
+  for (const e of els) {
+    const on = t >= e.t0 - .001 && t < e.t1;
+    e.d.style.display = on ? 'block' : 'none';
+    if (!on) continue;
+    // entrada/salida del grupo
+    if (e.full) {
+      // revelado diagonal a 60°
+      const pi = eIO((t - e.t0) / .32), po = eIO((t - (e.t1 - .3)) / .3);
+      const off = 1110; // desplazamiento horizontal para 60° en 1920 px
+      const x1 = -off + (1080 + off) * pi, x2 = -off + (1080 + off) * po;
+      const a = x2, b = x1;
+      e.d.style.clipPath = `polygon(${a + off}px 0, ${b + off}px 0, ${b}px 1920px, ${a}px 1920px)`;
+      e.d.style.opacity = 1;
+    } else {
+      const po = clamp((t - (e.t1 - .22)) / .22);
+      e.d.style.opacity = 1 - po;
+      e.d.style.transform = `translateY(${po * 30}px)`;
+    }
+    e.parts.forEach(n => animPart(n, t, e));
+    const g = e.d.querySelector('.grid,.gridl'); if (g) g.style.transform = `translate(${(t * 6) % 40}px, ${(t * 4) % 40}px)`;
+  }
+}
+
+// ---------- zoom de cámara ----------
+function zoomAt(t) {
+  const K = S.zooms; let z = K[0][1];
+  for (let i = 0; i < K.length; i++) {
+    const [tk, zk, dk = .25] = K[i];
+    if (t >= tk) { const prev = z; z = prev + (zk - prev) * eIO((t - tk) / dk); }
+  }
+  return z;
+}
+
+const cache = {};
+function loadFrame(i) {
+  const src = `frames_${S.src}/f_${String(i + 1).padStart(5, '0')}.jpg`;
+  if (vid.getAttribute('src') === src) return Promise.resolve();
+  return new Promise(r => { vid.onload = () => r(); vid.onerror = () => r(); vid.src = src; });
+}
+window.META = { DUR: S.dur + S.endCard };
+window.showSafe = v => document.getElementById('safe').style.display = v ? 'block' : 'none';
+window.seek = async t => {
+  const fi = Math.min(S.nframes - 1, Math.floor(t * FPS + 1e-6));
+  await loadFrame(fi);
+  const z = zoomAt(t) * (1 + .012 * t / S.dur);
+  vid.style.transform = `scale(${z})`;
+  renderEls(t); renderCaps(t);
+  await new Promise(r => requestAnimationFrame(() => r()));
+};
+window.ready = document.fonts.load('800 40px M').then(() => document.fonts.ready);
+</script></body></html>
