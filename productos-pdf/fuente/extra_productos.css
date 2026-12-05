@@ -1,0 +1,51 @@
+
+/* Estilos compartidos de los PDFs de productos (se suman a los de rutina.html) */
+.kick{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--ocre);text-transform:uppercase;margin-top:18px}
+h1{margin-top:4px;font-size:34px}
+h2{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin:16px 0 8px}
+p.t{font-size:11px;line-height:1.6;margin-bottom:6px}
+td.w{width:58px}
+table.big{font-size:11.5px}
+table.big td{padding:12px 7px}
+table.big td.c{white-space:nowrap}
+table.big th{padding:9px 7px;font-size:9px}
+table.big td.ex b{font-size:12.5px}
+table.big td.ex small{font-size:9.5px;margin-top:3px}
+table.big td.num{font-size:15px}
+.big-bottom .box li{font-size:10.5px}
+.big-bottom .notes .ln{height:24px}
+.portada{background:var(--olivo);color:var(--hueso);padding:.8in .75in .6in;justify-content:space-between}
+.portada .mono{height:70px}
+.portada .k{font-size:12px;font-weight:700;letter-spacing:4px;color:#E2BC72}
+.portada .t{font-weight:900;font-size:110px;line-height:.95;letter-spacing:-4px;margin-top:14px}
+.portada .s{font-weight:800;font-size:30px;letter-spacing:6px;color:#E2BC72;margin-top:18px}
+.portada .d{font-size:15px;line-height:1.55;font-weight:500;max-width:5.2in;margin-top:28px;color:#EDE8DE}
+.portada .chips{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.portada .chips span{border:2px solid #EDE8DE;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:7px 12px}
+.portada .pie{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:600;color:#EDE8DE}
+.portada .pie b{display:block;font-size:15px;font-weight:800;color:var(--hueso)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+.semana div{background:var(--arena);text-align:center;padding:10px 4px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:#6d6857}
+.semana div b{display:block;font-size:20px;font-weight:900;color:var(--carbon);letter-spacing:0;margin-bottom:3px}
+.semana div.on{background:var(--olivo);color:var(--hueso)}
+.semana div.on b{color:#E2BC72}
+.rir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.rir div{border:1px solid #ddd6c6;padding:10px;font-size:9.5px;line-height:1.4}
+.rir div b{display:block;font-size:22px;font-weight:900;color:var(--ocre)}
+.pasos{margin-top:6px}
+.paso{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #ddd6c6}
+.paso b{font-weight:900;font-size:18px;color:var(--ocre)}
+.paso div{font-size:10.5px;line-height:1.5}
+.paso div strong{display:block;font-size:11.5px;font-weight:800;color:var(--olivo);text-transform:uppercase;letter-spacing:.3px}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.mp div{border:1px solid #ddd6c6;padding:12px 14px}
+.mp div b{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--olivo);margin-bottom:4px}
+.mp div p{font-size:10px;line-height:1.5}
+.aviso{margin-top:auto;font-size:8.5px;line-height:1.5;color:#6d6857;border-top:1px solid #ddd6c6;padding-top:10px;margin-bottom:10px}
+.oferta{background:var(--carbon);color:var(--hueso);padding:22px 24px;margin-top:14px}
+.oferta .k{font-size:9.5px;font-weight:700;letter-spacing:2px;color:#E2BC72}
+.oferta .n{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.oferta .p{font-size:12px;margin-top:8px;line-height:1.5;color:#EDE8DE}
+.oferta .p b{color:#E2BC72}
+.oferta.claro{background:var(--arena);color:var(--carbon)}
+.oferta.claro .k{color:var(--ocre)} .oferta.claro .p{color:var(--carbon)} .oferta.claro .p b{color:var(--olivo)}
