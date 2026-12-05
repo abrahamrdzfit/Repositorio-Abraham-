@@ -30,6 +30,12 @@ Formato: 1080×1920, 30 fps, H.264 + AAC. Portadas: `portada-1.png`, `portada-2.
 - Comparación: barra de peso total (×) contra barra de composición corporal (músculo / grasa / agua y otros, ✓).
 - Al final, la etiqueta de WhatsApp, "Y TE AYUDO A VER TU PROGRESO" y el cierre con el logo.
 
+## Calidad e imagen (versión 2)
+
+- Los videos originales venían muy comprimidos (unos 1.9 Mbps, como cuando se mandan por WhatsApp), con bloques y grano. Se limpiaron con desbloqueo y reducción de ruido, se subió la luz, se dio un tono un poco más cálido y se enfocó un poco (`fuente/grade.sh`).
+- La salida final va a unos 13–16 Mbps, sin compresión intermedia en los cuadros.
+- Los acercamientos son un poco más suaves para no ampliar tanto la imagen.
+
 ## Notas para el anuncio
 
 - Los subtítulos y los textos quedan dentro de la zona segura (de 250 a 1500 px), así que el botón de "Enviar mensaje" de Meta no los tapa.
@@ -41,7 +47,7 @@ Formato: 1080×1920, 30 fps, H.264 + AAC. Portadas: `portada-1.png`, `portada-2.
 Código en `fuente/`. Se necesitan Node, Playwright, ffmpeg, Python con numpy y scipy, y los videos originales copiados como `v1.mp4`, `v2.mp4` y `v3.mp4`:
 
 ```bash
-for v in v1 v2 v3; do mkdir -p frames_$v; ffmpeg -i $v.mp4 -q:v 2 frames_$v/f_%05d.jpg; done
+bash grade.sh v1 v2 v3   # limpia, corrige la luz y extrae los cuadros
 node render.js v1 peek      # hoja de contactos para revisar
 node render.js v1 full      # video sin audio → video_v1.mp4
 python3 audio.py v1 36.8 '[8.2,34.0]' '[1.76,7.06,16.38,16.54,17.16,18.34,19.88,22.76,30.78,31.68]' 34.0

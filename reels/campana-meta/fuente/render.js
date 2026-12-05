@@ -22,9 +22,9 @@ const page_ = path.join(dir, `page_${v}.html`); fs.writeFileSync(page_, html);
     const N = Math.round(DUR * 30), W = 4, per = Math.ceil(N / W);
     await Promise.all([...Array(W)].map(async (_, w) => {
       const p = await open(); const a = w * per, b = Math.min(N, a + per);
-      const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path.join(dir, `chunk_${v}_${w}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
+      const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'png', '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '12', '-tune', 'film', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', path.join(dir, `chunk_${v}_${w}.mp4`)], { stdio: ['pipe', 'inherit', 'inherit'] });
       const closed = new Promise(r => ff.on('close', r));
-      for (let f = a; f < b; f++) { await p.evaluate(t => window.seek(t), f / 30); const buf = await p.screenshot({ type: 'jpeg', quality: 95 }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
+      for (let f = a; f < b; f++) { await p.evaluate(t => window.seek(t), f / 30); const buf = await p.screenshot({ type: 'png' }); if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r)); }
       ff.stdin.end(); await closed;
     }));
     fs.writeFileSync(path.join(dir, `list_${v}.txt`), [...Array(W)].map((_, w) => `file 'chunk_${v}_${w}.mp4'`).join('\n'));

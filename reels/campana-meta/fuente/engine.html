@@ -149,7 +149,7 @@ window.showSafe = v => document.getElementById('safe').style.display = v ? 'bloc
 window.seek = async t => {
   const fi = Math.min(S.nframes - 1, Math.floor(t * FPS + 1e-6));
   await loadFrame(fi);
-  const z = zoomAt(t) * (1 + .012 * t / S.dur);
+  const z = (1 + (zoomAt(t) - 1) * .75) * (1 + .012 * t / S.dur);
   vid.style.transform = `scale(${z})`;
   renderEls(t); renderCaps(t);
   await new Promise(r => requestAnimationFrame(() => r()));
