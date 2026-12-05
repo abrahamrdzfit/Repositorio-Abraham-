@@ -93,6 +93,7 @@ function tamH(txt) {
 function precioHtml(p) {
   if (p.tipo === 'gratis') return `<div class="precio"><div><div class="k">PRECIO</div><div class="p">GRATIS</div></div><div class="der">Te llega por DM<br><b>al momento</b></div></div>`;
   if (p.tipo === 'fundador') return `<div class="precio"><div><div class="k">PRECIO FUNDADOR · 72 H</div><div class="p">${money(p.fundador)}<small>MXN</small></div></div><div class="der">Después<br><b>${money(p.normal)} MXN</b></div></div>`;
+  if (p.tipo === 'mensual') return `<div class="precio"><div><div class="k">PRECIO FUNDADOR</div><div class="p">${money(p.fundador)}<small>/MES</small></div></div><div class="der">Después<br><b>${money(p.normal)} al mes</b></div></div>`;
   return `<div class="precio"><div><div class="k">MENSUAL</div><div class="p">${money(p.mensual)}<small>/MES</small></div></div><div class="der">Trimestral ${money(p.trimestral)}<br><b>ahorras ${money(p.mensual * 3 - p.trimestral)}</b></div></div>`;
 }
 
