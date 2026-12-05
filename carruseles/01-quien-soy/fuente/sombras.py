@@ -57,6 +57,7 @@ al = np.where(m < 0.02, 0, al)
 aa = np.maximum(al, 0.05)[..., None]
 fg = np.where(((al > 0) & (al < 1))[..., None], np.clip((im - (1 - aa) * B) / aa, 0, 255), im)
 # ---- cajón: quitar manchas grises y pedacitos de pared ----
+caja = np.zeros(duro.shape, bool)
 R, G, Bc = im[..., 0], im[..., 1], im[..., 2]
 tan = (R - Bc > 45) & (R - G > 18) & (lum > 110) & duro
 if tan.sum() > 5000:
@@ -78,13 +79,13 @@ if tan.sum() > 5000:
     vv = nrm - 1; sp = (vv * vt).sum(2) / (vt ** 2).sum()
     res = np.sqrt(((vv - sp[..., None] * vt) ** 2).sum(2)) / np.sqrt((vt ** 2).sum())
     abajo = np.arange(H)[:, None] > y0 + 0.3 * h                 # parte baja del cajón: ahí solo hay madera
-    gris = caja & (lum > 60) & (abajo | ((res < 0.3) & (sp < 0.92)))
+    gris = caja & (lum > 60) & (abajo | ((res < 0.45) & (sp < 1.25)))   # toda la madera, menos piel y tenis
     adentro = np.zeros_like(duro); adentro[y0 + 3:y1 - 2, x0 + 3:x1 - 2] = True
     al = np.maximum(al, (adentro & abajo).astype(np.float32))      # sin huecos en la madera
     w = borroso(gris.astype(np.float32), 3) * gris
     nuevo = ct[None, None] * lum[..., None]
     L = lum; Lb = borroso(L, 45); med = np.median(L[tan & caja])
-    lowt = np.clip((np.arange(H)[:, None] - (y0 + 0.25 * h)) / (0.1 * h), 0, 1)   # parejo abajo, intacto arriba
+    lowt = np.clip((np.arange(H)[:, None] - (y0 + 0.04 * h)) / (0.06 * h), 0, 1)   # parejo en toda la cara del cajón
     Lf = L + (med - Lb) * 0.5 * lowt
     nuevo = ct[None, None] * Lf[..., None]
     fg = fg * (1 - w[..., None]) + nuevo * w[..., None]
@@ -97,7 +98,8 @@ if tan.sum() > 5000:
     print('cajón', (x0, y0, x1, y1), 'gris corregido', int(gris.sum()))
 m = al
 # sin línea oscura pegada al contorno (restos de la orilla vieja): la sombra empieza unos píxeles afuera
-cerca = borroso((morf(al > 0.5, 11, ImageFilter.MaxFilter)).astype(np.float32), 3)
+cajaz = morf(caja, 25, ImageFilter.MaxFilter)                      # junto al cajón la sombra sí lo toca
+cerca = borroso((morf((al > 0.5) & ~cajaz, 11, ImageFilter.MaxFilter) & ~cajaz).astype(np.float32), 3)
 osc = osc * (1 - cerca)
 a_sh = np.clip(osc / (1 - K), 0, 1) * (1 - m)               # nunca encima de la persona
 capa = np.zeros((H, W, 4), np.uint8); capa[..., :3] = (ARENA * K).astype(np.uint8); capa[..., 3] = (a_sh * 255).astype(np.uint8)
