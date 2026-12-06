@@ -6,6 +6,7 @@
 | `gluteo-12-semanas-principiante.pdf` · `-intermedio.pdf` · `-avanzado.pdf` | Glúteo 12 semanas, 3 niveles, 2 días/semana, 3 fases + descarga (palabra GLUTEO, Hotmart) | Listo para revisión |
 | `torso-brazos-10-semanas-principiante.pdf` · `-intermedio.pdf` · `-avanzado.pdf` | Torso y Brazos 10 semanas, 3 niveles, 2 días/semana, fases 4+3+3 (sem 10 descarga) (palabra TORSO, Hotmart) | Listo para revisión |
 | `full-body-8-semanas-principiante.pdf` · `-intermedio.pdf` · `-avanzado.pdf` | Full Body 3 días · 8 semanas, 3 niveles, fases 3+3+2 (sem 8 descarga) (palabra FULLBODY, Hotmart) | Listo para revisión |
+| `gym-desde-cero-8-semanas.pdf` | Gym desde cero · 8 semanas, un nivel, 3 días, con página «Antes de tu primer día» (palabra CERO, Hotmart) | Listo para revisión |
 | `recetario-16-recetas.pdf` | Recetario: 16 recetas + plan del domingo + menú semanal + modo posada (gratis, palabra RECETAS) | Listo para revisión |
 
 Formato: plantilla aprobada de rutinas (`fuente/rutina.html`), carta vertical. Sin ilustraciones de Feast (no se usan en productos sin su autorización); se pueden agregar fotos propias o un QR a videos.
@@ -20,6 +21,7 @@ Regenerar:
 ```bash
 cd productos-pdf/fuente
 python3 gen_fullbody.py && for n in principiante intermedio avanzado; do node render.js full-body-$n.html ../full-body-8-semanas-$n.pdf; done
+python3 gen_cero.py && node render.js gym-desde-cero-principiante.html ../gym-desde-cero-8-semanas.pdf
 python3 gen_torso.py && for n in principiante intermedio avanzado; do node render.js torso-brazos-$n.html ../torso-brazos-10-semanas-$n.pdf; done
 python3 gen_gluteo.py && for n in principiante intermedio avanzado; do node render.js gluteo-$n.html ../gluteo-12-semanas-$n.pdf; done
 python3 gen_recetario.py && node render.js recetario.html ../recetario-16-recetas.pdf

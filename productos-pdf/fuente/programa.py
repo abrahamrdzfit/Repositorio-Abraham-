@@ -81,6 +81,8 @@ def calentamiento(prog):
       ('Al cambiar de fase', 'Los rangos bajan, así que sube la carga respecto a la fase anterior. Usa las primeras series de la semana 1 de cada fase para encontrarla.'),
       ('Serie tope', 'En la fase 3 (intermedio y avanzado), la serie tope es la más pesada del día. Las de respaldo van con 10% menos.'),
     ]
+    if prog.get('sin_serie_tope'):
+        prog_reglas = [r for r in prog_reglas if r[0] != 'Serie tope'] + [('Constancia', 'Al principio, llegar los 3 días vale más que el peso que levantes. El peso sube solo.')]
     pr = ''.join(f'<div><b>{h}</b><p>{d}</p></div>' for h, d in prog_reglas)
     return f'''<div class="page">{HEADER}
 <div class="kick">Siempre, antes de cada sesión</div>
@@ -123,7 +125,7 @@ def dia_page(prog, nv, fi, fase, dnombre, exs):
 <div class="kick">{prog["nombre"]} · {nv["titulo"].capitalize()} · Fase {fi+1} · Semanas {semanas[0]}–{semanas[-1]}</div>
 <h1>{dnombre.upper()} · {nfase.upper()}</h1>
 <div class="sub"><span class="tag o">FASE {fi+1}</span><span class="tag">{len(exs)} EJERCICIOS · {series} SERIES</span><span class="tag">{nv["dur"]}</span><span class="tag">NIVEL {nv["titulo"]}</span></div>
-<div class="warm"><b>Esta fase:</b> {desc} Haz el calentamiento de la página 3 antes de empezar.</div>
+<div class="warm"><b>Esta fase:</b> {desc} Haz el calentamiento de la página {3 + len(prog.get("extras", []))} antes de empezar.</div>
 <table class="big {dens}">
 <thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th>{th_sem}</tr></thead>
 <tbody>
@@ -154,7 +156,7 @@ def cierre(prog):
 def generar(prog, niveles):
     css = _css()
     for clave, nv in niveles.items():
-        pages = [portada(prog, nv), como_funciona(prog, nv), calentamiento(prog)]
+        pages = [portada(prog, nv), como_funciona(prog, nv)] + [f(prog) for f in prog.get('extras', [])] + [calentamiento(prog)]
         for fi, fase in enumerate(nv['fases']):
             for dnombre, exs in fase[2]:
                 pages.append(dia_page(prog, nv, fi, fase, dnombre, exs))
