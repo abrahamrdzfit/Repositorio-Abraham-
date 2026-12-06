@@ -1,0 +1,371 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Guía de técnica · 10 ejercicios · Abraham Rodríguez</title>
+<style>
+@font-face{font-family:'Montserrat';src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;color:var(--carbon);background:var(--hueso);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{page-break-after:always;overflow:hidden;width:8.5in;height:11in;padding:.45in .5in .4in;position:relative;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--olivo);padding-bottom:14px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{height:46px}
+.brand .n{font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand .h{font-weight:600;font-size:11px;color:var(--ocre)}
+.brand .r{font-size:9.5px;color:var(--piedra);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.fields{font-size:10px;font-weight:600;display:grid;gap:7px;min-width:220px}
+.fields div{display:flex;gap:6px;align-items:flex-end}
+.fields span.l{flex:1;border-bottom:1px solid var(--piedra);height:12px}
+h1{font-weight:900;font-size:40px;letter-spacing:-1.5px;line-height:1;margin-top:20px;color:var(--olivo)}
+.sub{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.tag{background:var(--arena);font-size:9.5px;font-weight:700;padding:5px 10px;border-radius:20px;letter-spacing:.5px}
+.tag.o{background:var(--olivo);color:var(--hueso)}
+.warm{font-size:10px;background:var(--arena);border-left:4px solid var(--ocre);padding:8px 12px;margin-bottom:12px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:var(--carbon);color:var(--hueso);font-weight:700;text-align:left;padding:7px 6px;font-size:9px;letter-spacing:.8px;text-transform:uppercase}
+th.c,td.c{text-align:center}
+td{padding:7px 6px;border-bottom:1px solid #ddd6c6;vertical-align:middle}
+td.num{font-weight:900;color:var(--ocre);font-size:13px;width:28px;text-align:center}
+td.ex b{font-weight:700;font-size:10.5px}
+td.ex small{display:block;color:#6d6857;font-size:8.5px;margin-top:2px;font-weight:500}
+td.w{width:52px;border-left:1px solid #ddd6c6;background:#fff}
+tr.ss td.num{border-left:4px solid var(--ocre)}
+.sslabel td{background:var(--arena);font-weight:800;font-size:8.5px;letter-spacing:1px;color:var(--olivo);padding:4px 8px;text-transform:uppercase}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
+.box h3{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin-bottom:6px}
+.box p,.box li{font-size:9.5px;line-height:1.5}
+.box ul{padding-left:14px}
+.notes{border:1px solid var(--piedra);border-radius:6px;padding:8px 10px;flex:1}
+.notes .ln{border-bottom:1px solid #ddd6c6;height:20px}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--piedra);font-weight:600;border-top:1px solid #ddd6c6;padding-top:8px}
+footer b{color:var(--olivo)}
+
+/* Estilos compartidos de los PDFs de productos (se suman a los de rutina.html) */
+.kick{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--ocre);text-transform:uppercase;margin-top:18px}
+h1{margin-top:4px;font-size:34px}
+h2{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin:16px 0 8px}
+p.t{font-size:11px;line-height:1.6;margin-bottom:6px}
+td.w{width:58px}
+table.big{font-size:11.5px}
+table.big td{padding:12px 7px}
+table.big td.c{white-space:nowrap}
+table.big th{padding:9px 7px;font-size:9px}
+table.big td.ex b{font-size:12.5px}
+table.big td.ex small{font-size:9.5px;margin-top:3px}
+table.big td.num{font-size:15px}
+.big-bottom .box li{font-size:10.5px}
+.big-bottom .notes .ln{height:24px}
+.portada{background:var(--olivo);color:var(--hueso);padding:.8in .75in .6in;justify-content:space-between}
+.portada .mono{height:70px}
+.portada .k{font-size:12px;font-weight:700;letter-spacing:4px;color:#E2BC72}
+.portada .t{font-weight:900;font-size:110px;line-height:.95;letter-spacing:-4px;margin-top:14px}
+.portada .s{font-weight:800;font-size:30px;letter-spacing:6px;color:#E2BC72;margin-top:18px}
+.portada .d{font-size:15px;line-height:1.55;font-weight:500;max-width:5.2in;margin-top:28px;color:#EDE8DE}
+.portada .chips{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.portada .chips span{border:2px solid #EDE8DE;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:7px 12px}
+.portada .pie{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:600;color:#EDE8DE}
+.portada .pie b{display:block;font-size:15px;font-weight:800;color:var(--hueso)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+.semana div{background:var(--arena);text-align:center;padding:10px 4px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:#6d6857}
+.semana div b{display:block;font-size:20px;font-weight:900;color:var(--carbon);letter-spacing:0;margin-bottom:3px}
+.semana div.on{background:var(--olivo);color:var(--hueso)}
+.semana div.on b{color:#E2BC72}
+.rir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.rir div{border:1px solid #ddd6c6;padding:10px;font-size:9.5px;line-height:1.4}
+.rir div b{display:block;font-size:22px;font-weight:900;color:var(--ocre)}
+.pasos{margin-top:6px}
+.paso{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #ddd6c6}
+.paso b{font-weight:900;font-size:18px;color:var(--ocre)}
+.paso div{font-size:10.5px;line-height:1.5}
+.paso div strong{display:block;font-size:11.5px;font-weight:800;color:var(--olivo);text-transform:uppercase;letter-spacing:.3px}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.mp div{border:1px solid #ddd6c6;padding:12px 14px}
+.mp div b{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--olivo);margin-bottom:4px}
+.mp div p{font-size:10px;line-height:1.5}
+.aviso{margin-top:auto;font-size:8.5px;line-height:1.5;color:#6d6857;border-top:1px solid #ddd6c6;padding-top:10px;margin-bottom:10px}
+.oferta{background:var(--carbon);color:var(--hueso);padding:22px 24px;margin-top:14px}
+.oferta .k{font-size:9.5px;font-weight:700;letter-spacing:2px;color:#E2BC72}
+.oferta .n{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.oferta .p{font-size:12px;margin-top:8px;line-height:1.5;color:#EDE8DE}
+.oferta .p b{color:#E2BC72}
+.oferta.claro{background:var(--arena);color:var(--carbon)}
+.oferta.claro .k{color:var(--ocre)} .oferta.claro .p{color:var(--carbon)} .oferta.claro .p b{color:var(--olivo)}
+
+.portada .t{font-size:96px}
+table.big{font-size:13px}
+table.big td{padding:19px 7px}
+table.big td.ex b{font-size:14px}
+table.big td.ex small{font-size:10.5px}
+table.big th{font-size:9.5px;padding:11px 7px}
+table.big td.num{font-size:17px}
+.warm{font-size:11px}
+.big-bottom .box li{font-size:11.5px;margin-bottom:3px}
+.big-bottom .notes .ln{height:30px}
+table.big.d6 td{padding:14px 7px}
+table.big.d7 td{padding:13px 7px}
+
+.portada .t{font-size:92px}
+.pasos.tec .paso{padding:5px 0;grid-template-columns:44px 1fr}
+.pasos.tec .paso div{font-size:11px}
+.pasos.tec .paso div strong{font-size:12px}
+.page .warm{font-size:11.5px}
+.pasos.tec .paso b{font-size:15px}
+.mp.tec{gap:8px}
+.mp.tec div{padding:10px 12px}
+.mp.tec div p{font-size:11px}
+.tec-bottom{margin-top:auto;margin-bottom:12px}
+.tec-bottom .box li{font-size:11px;margin-bottom:4px}
+.pasos.idx .paso{padding:6px 0;grid-template-columns:44px 1fr}
+.pasos.idx .paso b{font-size:14px}
+table.rev{width:100%;margin-top:6px}
+table.rev td{height:44px;border-bottom:1px solid #ddd6c6}
+</style></head><body>
+<div class="page portada">
+<div><img class="mono" src="ar-monograma-hueso.svg" alt="AR"></div>
+<div>
+ <div class="k">GUÍA DE TÉCNICA</div>
+ <div class="t">10<br>EJERCICIOS<br>CLAVE</div>
+ <div class="s">TÉCNICA PRIMERO</div>
+ <div class="d">Cómo prepararte, cómo moverte y qué corregir en los 10 ejercicios que más vas a ver en cualquier programa.</div>
+ <div class="chips"><span>PIERNA Y CADERA</span><span>EMPUJE</span><span>JALÓN</span><span>ERRORES COMUNES</span></div>
+</div>
+<div class="pie"><div><b>Abraham Rodríguez</b>Coach · @abrahamrdz.fit</div><div>Estructura primero.</div></div>
+</div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Antes de empezar</div>
+<h1>CÓMO USAR ESTA GUÍA</h1>
+<p class="t" style="margin-top:12px">Cada ejercicio tiene una página con la preparación, la ejecución paso a paso, los errores más comunes y cómo corregirlos. Léela antes de entrenar y regresa a ella cuando algo no se sienta bien.</p>
+<h2>Las 4 reglas que aplican a todos</h2>
+<div class="mp"><div><b>Abdomen firme</b><p>Toma aire hacia el abdomen y apriétalo antes de cada rep pesada. Suéltalo al terminar el esfuerzo.</p></div><div><b>Bajada controlada</b><p>Baja en 2 o 3 segundos. Si el peso baja solo, es demasiado.</p></div><div><b>Rango que controlas</b><p>Usa todo el rango que puedas sin perder la postura. Ese es tu rango hoy.</p></div><div><b>Peso que respeta la técnica</b><p>Sube carga solo si la técnica se ve igual en la última rep que en la primera.</p></div></div>
+<h2>Índice</h2>
+<div class="pasos idx"><div class="paso"><b>03</b><div><strong>Sentadilla con barra</strong>Sentadilla · Barra y rack</div></div><div class="paso"><b>04</b><div><strong>Peso muerto rumano</strong>Bisagra de cadera · Barra o mancuernas</div></div><div class="paso"><b>05</b><div><strong>Hip thrust</strong>Extensión de cadera · Barra y banca</div></div><div class="paso"><b>06</b><div><strong>Sentadilla búlgara</strong>Sentadilla a una pierna · Banca y mancuernas</div></div><div class="paso"><b>07</b><div><strong>Prensa 45°</strong>Empuje de piernas · Máquina</div></div><div class="paso"><b>08</b><div><strong>Press de banca</strong>Empuje horizontal · Barra y banca</div></div><div class="paso"><b>09</b><div><strong>Press inclinado con mancuernas</strong>Empuje inclinado · Banca inclinable y mancuernas</div></div><div class="paso"><b>10</b><div><strong>Jalón al pecho</strong>Jalón vertical · Polea alta</div></div><div class="paso"><b>11</b><div><strong>Remo con mancuerna a una mano</strong>Jalón horizontal · Mancuerna y banca</div></div><div class="paso"><b>12</b><div><strong>Press militar</strong>Empuje vertical · Barra o mancuernas</div></div></div>
+<div class="aviso"><b>Aviso:</b> consulta a tu médico antes de empezar cualquier programa de ejercicio, sobre todo si tienes alguna lesión o condición de salud. Si sientes dolor (no el esfuerzo normal del ejercicio), detente. Esta guía es general y no sustituye una valoración personalizada. Es para tu uso personal: no se permite revender ni compartir.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 01 de 10 · Sentadilla</div>
+<h1>SENTADILLA CON BARRA</h1>
+<div class="sub"><span class="tag o">SENTADILLA</span><span class="tag">BARRA Y RACK</span></div>
+<div class="warm"><b>La idea:</b> Bajar con el torso firme y los pies bien plantados, y subir empujando el piso con todo el pie.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Barra</strong>En el rack a la altura del pecho. Métete debajo y apóyala en la parte alta de la espalda, no en el cuello.</div></div><div class="paso"><b>02</b><div><strong>Agarre</strong>Manos un poco más abiertas que los hombros, codos apuntando hacia abajo y la espalda alta apretada.</div></div><div class="paso"><b>03</b><div><strong>Pies</strong>Saca la barra con dos pasos cortos. Pies al ancho de hombros o un poco más, puntas ligeramente hacia afuera.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Respira y aprieta</strong>Toma aire hacia el abdomen y apriétalo como si te fueran a empujar. Mantenlo durante la bajada.</div></div><div class="paso"><b>02</b><div><strong>Baja</strong>Cadera y rodillas se doblan al mismo tiempo. Rodillas en la dirección de las puntas de los pies.</div></div><div class="paso"><b>03</b><div><strong>Profundidad</strong>Baja hasta donde mantengas la espalda neutra y los talones en el piso.</div></div><div class="paso"><b>04</b><div><strong>Sube</strong>Empuja el piso con todo el pie; la cadera y el pecho suben juntos. Suelta el aire al terminar.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Rodillas hacia adentro</b><p>Piensa en abrir el piso con los pies. Si pasa con el peso, baja la carga.</p></div><div><b>Se levantan los talones</b><p>Abre un poco la postura o trabaja la movilidad de tobillo; reparte el peso en todo el pie.</p></div><div><b>La cadera sube primero</b><p>Sube pecho y cadera al mismo tiempo. Suele pasar con demasiado peso.</p></div><div><b>Rebotar abajo</b><p>Controla la bajada en 2 o 3 segundos y cambia de dirección sin rebote.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Pecho alto, abdomen apretado.</li><li>Rodillas siguen a los pies.</li><li>Empuja el piso.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Sentadilla goblet con mancuerna o sentadilla a un banco.</li><li><b>Más difícil:</b> Pausa de 2 s abajo o bajada en 3–4 s.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 02 de 10 · Bisagra de cadera</div>
+<h1>PESO MUERTO RUMANO</h1>
+<div class="sub"><span class="tag o">BISAGRA DE CADERA</span><span class="tag">BARRA O MANCUERNAS</span></div>
+<div class="warm"><b>La idea:</b> Llevar la cadera hacia atrás con la espalda neutra y la barra pegada a las piernas, y volver apretando la cadera hacia adelante.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Inicio</strong>De pie con la barra en las manos, al ancho de hombros, brazos estirados.</div></div><div class="paso"><b>02</b><div><strong>Pies</strong>Al ancho de cadera, rodillas ligeramente dobladas y fijas en ese ángulo.</div></div><div class="paso"><b>03</b><div><strong>Espalda</strong>Hombros hacia atrás y abajo, mirada al frente y un poco abajo.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Cadera atrás</strong>Empuja la cadera hacia atrás como si cerraras una puerta con ella. El torso se inclina solo.</div></div><div class="paso"><b>02</b><div><strong>Barra pegada</strong>La barra baja rozando los muslos. Si se separa, se carga la espalda baja.</div></div><div class="paso"><b>03</b><div><strong>Hasta dónde</strong>Baja hasta sentir tensión atrás de las piernas sin que la espalda se redondee; casi siempre a media espinilla.</div></div><div class="paso"><b>04</b><div><strong>Regresa</strong>Lleva la cadera hacia adelante hasta quedar derecho, sin echarte hacia atrás.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Espalda redondeada</b><p>Baja menos y reduce el peso. El rango lo marca tu espalda neutra.</p></div><div><b>Doblar mucho las rodillas</b><p>Se vuelve sentadilla. Rodillas suaves y fijas; el movimiento es de cadera.</p></div><div><b>Barra lejos del cuerpo</b><p>Activa la espalda alta como si apretaras algo en las axilas.</p></div><div><b>Hiperextender arriba</b><p>Termina derecho, con glúteo apretado y costillas abajo.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Cadera atrás, no abajo.</li><li>Barra pegada a las piernas.</li><li>Espalda neutra todo el tiempo.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Bisagra con un palo de escoba en la espalda, luego con mancuernas ligeras.</li><li><b>Más difícil:</b> Bajada en 4 s o rumano a una pierna.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 03 de 10 · Extensión de cadera</div>
+<h1>HIP THRUST</h1>
+<div class="sub"><span class="tag o">EXTENSIÓN DE CADERA</span><span class="tag">BARRA Y BANCA</span></div>
+<div class="warm"><b>La idea:</b> Subir la cadera hasta quedar en línea con el torso, con la barbilla abajo y las costillas controladas.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Banca</strong>Recarga la parte baja de los omóplatos en el borde de una banca firme o pegada a la pared.</div></div><div class="paso"><b>02</b><div><strong>Barra</strong>Sobre el hueso de la cadera, con un cojín o toalla. Sujétala con las dos manos.</div></div><div class="paso"><b>03</b><div><strong>Pies</strong>Al ancho de cadera. Arriba, la espinilla queda casi vertical; ajusta la distancia hasta lograrlo.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Posición</strong>Mirada al frente y barbilla hacia el pecho todo el movimiento.</div></div><div class="paso"><b>02</b><div><strong>Sube</strong>Empuja con los talones y sube la cadera hasta que hombros, cadera y rodillas queden en línea.</div></div><div class="paso"><b>03</b><div><strong>Pausa</strong>Aprieta 1 segundo arriba sin arquear la espalda baja.</div></div><div class="paso"><b>04</b><div><strong>Baja</strong>Controla hasta casi tocar el piso y repite sin perder la posición de los pies.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Arquear la espalda arriba</b><p>Costillas abajo y barbilla al pecho. Termina con la cadera, no con la espalda.</p></div><div><b>Pies mal colocados</b><p>Si la espinilla no queda vertical arriba, acerca o aleja los pies.</p></div><div><b>Mirar al techo</b><p>Mantén la mirada al frente; el torso y la cabeza se mueven juntos.</p></div><div><b>Rango corto</b><p>Baja completo y sube completo. Si no puedes, baja el peso.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Barbilla abajo.</li><li>Empuja con los talones.</li><li>Pausa arriba.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Puente de glúteo en el piso, luego hip thrust sin peso.</li><li><b>Más difícil:</b> Pausa de 2 s arriba o hip thrust a una pierna.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 04 de 10 · Sentadilla a una pierna</div>
+<h1>SENTADILLA BÚLGARA</h1>
+<div class="sub"><span class="tag o">SENTADILLA A UNA PIERNA</span><span class="tag">BANCA Y MANCUERNAS</span></div>
+<div class="warm"><b>La idea:</b> Bajar en línea recta con el pie de adelante bien plantado y el control del lado que trabaja.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Banca</strong>Empeine del pie de atrás apoyado en la banca, a la altura de la rodilla o más baja.</div></div><div class="paso"><b>02</b><div><strong>Distancia</strong>Da un paso largo adelante. Abajo, la rodilla de adelante no debe quedar muy detrás ni muy adelante del pie.</div></div><div class="paso"><b>03</b><div><strong>Mancuernas</strong>Una en cada mano a los lados. Si te cuesta el equilibrio, empieza sin peso y con una mano en la pared.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Baja</strong>Baja derecho, como un elevador, hasta que la rodilla de atrás quede cerca del piso.</div></div><div class="paso"><b>02</b><div><strong>Pie de adelante</strong>Todo el pie apoyado; el talón no se despega.</div></div><div class="paso"><b>03</b><div><strong>Sube</strong>Empuja con el pie de adelante. El de atrás solo te da equilibrio.</div></div><div class="paso"><b>04</b><div><strong>Termina</strong>Todas las reps de un lado y luego cambia. Empieza por el lado que te cuesta más.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Perder el equilibrio</b><p>Apoya una mano en la pared o en un rack hasta dominarla.</p></div><div><b>Talón despegado</b><p>Aleja un poco el pie de adelante.</p></div><div><b>Rodilla hacia adentro</b><p>Rodilla en la dirección de la punta del pie, en toda la repetición.</p></div><div><b>Empujar con la pierna de atrás</b><p>Relájala; si duele el empeine, baja la altura de la banca.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Baja como elevador.</li><li>Todo el pie de adelante en el piso.</li><li>Controla la bajada.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Zancada estática con los dos pies en el piso.</li><li><b>Más difícil:</b> Bajada en 3 s, reps de 1½ o pie de adelante sobre un disco.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 05 de 10 · Empuje de piernas</div>
+<h1>PRENSA 45°</h1>
+<div class="sub"><span class="tag o">EMPUJE DE PIERNAS</span><span class="tag">MÁQUINA</span></div>
+<div class="warm"><b>La idea:</b> Mover la plataforma con control, sin despegar la cadera del respaldo y sin bloquear las rodillas.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Asiento</strong>Espalda y cadera pegadas al respaldo todo el tiempo.</div></div><div class="paso"><b>02</b><div><strong>Pies</strong>A la mitad de la plataforma, al ancho de cadera o de hombros, puntas ligeramente afuera.</div></div><div class="paso"><b>03</b><div><strong>Seguros</strong>Quita los seguros con las piernas casi estiradas y sujeta las agarraderas.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Baja</strong>Dobla las rodillas en 2 o 3 segundos, en la dirección de las puntas de los pies.</div></div><div class="paso"><b>02</b><div><strong>Hasta dónde</strong>Hasta antes de que la cadera se despegue del respaldo.</div></div><div class="paso"><b>03</b><div><strong>Empuja</strong>Con todo el pie, sin despegar los talones.</div></div><div class="paso"><b>04</b><div><strong>Arriba</strong>Piernas casi estiradas, sin bloquear las rodillas. Pon los seguros al terminar.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Se despega la cadera</b><p>Baja menos. Ese es tu rango por ahora.</p></div><div><b>Bloquear las rodillas</b><p>Deja una flexión ligera arriba.</p></div><div><b>Rango muy corto con mucho peso</b><p>Baja el peso y usa todo tu rango.</p></div><div><b>Talones despegados</b><p>Sube un poco los pies en la plataforma.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Cadera pegada al respaldo.</li><li>Baja en 2–3 s.</li><li>Sin bloquear arriba.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Menos peso y rango cómodo, con pausa abajo.</li><li><b>Más difícil:</b> Pausa de 2 s abajo o prensa a una pierna.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 06 de 10 · Empuje horizontal</div>
+<h1>PRESS DE BANCA</h1>
+<div class="sub"><span class="tag o">EMPUJE HORIZONTAL</span><span class="tag">BARRA Y BANCA</span></div>
+<div class="warm"><b>La idea:</b> Bajar la barra controlada al pecho con los omóplatos juntos y empujar sin despegar la cadera.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Posición</strong>Ojos debajo de la barra. Junta y baja los omóplatos como si los guardaras en la bolsa de atrás.</div></div><div class="paso"><b>02</b><div><strong>Pies</strong>Firmes en el piso. Cadera y cabeza apoyadas en la banca.</div></div><div class="paso"><b>03</b><div><strong>Agarre</strong>Un poco más abierto que los hombros, muñecas derechas y la barra en la base de la palma.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Saca la barra</strong>Con los brazos estirados llévala sobre los hombros. Pide ayuda si vas pesado.</div></div><div class="paso"><b>02</b><div><strong>Baja</strong>En 2 o 3 segundos, hacia la parte baja del pecho, con los codos a unos 45° del cuerpo.</div></div><div class="paso"><b>03</b><div><strong>Toca</strong>La barra toca el pecho sin rebotar.</div></div><div class="paso"><b>04</b><div><strong>Empuja</strong>Hacia arriba y un poco hacia atrás, a la posición de inicio, sin perder los omóplatos.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Codos muy abiertos</b><p>Llévalos a unos 45°; la barra baja más cerca de la parte baja del pecho.</p></div><div><b>Rebotar en el pecho</b><p>Pausa ligera al tocar.</p></div><div><b>Despegar la cadera</b><p>Glúteo en la banca todo el tiempo; empuja con las piernas sin subirla.</p></div><div><b>Muñecas dobladas</b><p>Barra en la base de la palma, muñeca sobre el codo.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Omóplatos juntos y abajo.</li><li>Codos a 45°.</li><li>Pies firmes.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Press de pecho en máquina o press con mancuernas.</li><li><b>Más difícil:</b> Pausa de 2 s en el pecho o bajada en 3–4 s.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 07 de 10 · Empuje inclinado</div>
+<h1>PRESS INCLINADO CON MANCUERNAS</h1>
+<div class="sub"><span class="tag o">EMPUJE INCLINADO</span><span class="tag">BANCA INCLINABLE Y MANCUERNAS</span></div>
+<div class="warm"><b>La idea:</b> Banca a unos 30° para mejor estimulación y mayor rendimiento de la parte alta del pecho, con el mismo control que en la banca plana.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Banca</strong>Inclinada a unos 30°. Con más inclinación el ejercicio se parece más a un press de hombro.</div></div><div class="paso"><b>02</b><div><strong>Subir las mancuernas</strong>Siéntate con ellas sobre los muslos y súbelas con ayuda de las rodillas al recostarte.</div></div><div class="paso"><b>03</b><div><strong>Posición</strong>Omóplatos juntos y abajo, pies firmes, mancuernas a la altura del pecho.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Empuja</strong>Sube las mancuernas hasta tener los brazos casi estirados, sin chocarlas.</div></div><div class="paso"><b>02</b><div><strong>Baja</strong>En 2 o 3 segundos, con los codos a unos 45° del cuerpo.</div></div><div class="paso"><b>03</b><div><strong>Hasta dónde</strong>Hasta que las mancuernas queden a los lados del pecho, sin perder los omóplatos.</div></div><div class="paso"><b>04</b><div><strong>Al terminar</strong>Llévalas al pecho, sube las rodillas y siéntate con ellas. No las sueltes de lado.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Banca muy inclinada</b><p>Bájala a unos 30°.</p></div><div><b>Codos muy abiertos</b><p>Llévalos a 45° del cuerpo.</p></div><div><b>Perder los omóplatos arriba</b><p>Termina sin despegar los hombros de la banca.</p></div><div><b>Bajar sin control</b><p>Baja en 2 o 3 segundos; si no puedes, baja el peso.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Banca a 30°.</li><li>Omóplatos juntos.</li><li>Baja en 2–3 s.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Press inclinado en máquina.</li><li><b>Más difícil:</b> Pausa de 1 s abajo o reps de 1½.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 08 de 10 · Jalón vertical</div>
+<h1>JALÓN AL PECHO</h1>
+<div class="sub"><span class="tag o">JALÓN VERTICAL</span><span class="tag">POLEA ALTA</span></div>
+<div class="warm"><b>La idea:</b> Llevar la barra a la parte alta del pecho bajando los hombros, sin balancear el torso.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Asiento</strong>Ajusta el rodillo para que los muslos queden fijos debajo.</div></div><div class="paso"><b>02</b><div><strong>Agarre</strong>Un poco más abierto que los hombros, palmas al frente.</div></div><div class="paso"><b>03</b><div><strong>Torso</strong>Siéntate derecho con una inclinación ligera hacia atrás y el pecho alto.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Inicia con los hombros</strong>Baja los hombros lejos de las orejas antes de doblar los codos.</div></div><div class="paso"><b>02</b><div><strong>Jala</strong>Lleva los codos hacia abajo y hacia los costados hasta que la barra llegue a la parte alta del pecho.</div></div><div class="paso"><b>03</b><div><strong>Pausa</strong>Medio segundo abajo con el pecho alto.</div></div><div class="paso"><b>04</b><div><strong>Regresa</strong>Sube controlado hasta estirar los brazos y sentir los hombros subir.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Balancear el torso</b><p>Mantén la misma inclinación; si tienes que impulsarte, baja el peso.</p></div><div><b>Jalar detrás de la nuca</b><p>Siempre al frente, a la parte alta del pecho.</p></div><div><b>Hombros pegados a las orejas</b><p>Primero bájalos, luego jala.</p></div><div><b>Rango corto</b><p>Estira completo arriba en cada rep.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Hombros abajo primero.</li><li>Codos a los costados.</li><li>Pecho alto.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Jalón con agarre neutro o menos peso.</li><li><b>Más difícil:</b> Pausa de 2 s abajo o dominadas asistidas.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 09 de 10 · Jalón horizontal</div>
+<h1>REMO CON MANCUERNA A UNA MANO</h1>
+<div class="sub"><span class="tag o">JALÓN HORIZONTAL</span><span class="tag">MANCUERNA Y BANCA</span></div>
+<div class="warm"><b>La idea:</b> Jalar la mancuerna hacia la cadera con el torso quieto y sin girar.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Apoyo</strong>Mano y rodilla del mismo lado sobre la banca, o solo la mano con los dos pies en el piso.</div></div><div class="paso"><b>02</b><div><strong>Espalda</strong>Neutra y casi paralela al piso. Hombros a la misma altura.</div></div><div class="paso"><b>03</b><div><strong>Mancuerna</strong>Colgando debajo del hombro, brazo estirado.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Jala</strong>Lleva el codo hacia atrás, hacia la cadera, cerca del cuerpo.</div></div><div class="paso"><b>02</b><div><strong>Arriba</strong>La mancuerna llega a la altura de la cintura. Pausa de 1 segundo.</div></div><div class="paso"><b>03</b><div><strong>Baja</strong>Controla hasta estirar el brazo completo y sentir el hombro bajar.</div></div><div class="paso"><b>04</b><div><strong>Lados</strong>Todas las reps de un lado y luego cambia.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Girar el torso</b><p>Hombros y cadera de frente al piso. Si giras para subirla, baja el peso.</p></div><div><b>Jalar con el bíceps</b><p>Piensa en llevar el codo atrás, no en subir la mano.</p></div><div><b>Encoger el hombro</b><p>Hombro lejos de la oreja durante todo el movimiento.</p></div><div><b>Espalda redondeada</b><p>Pecho al frente y espalda neutra antes de empezar.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Codo hacia la cadera.</li><li>Torso quieto.</li><li>Estira completo abajo.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Remo sentado en máquina con apoyo en el pecho.</li><li><b>Más difícil:</b> Pausa de 2 s arriba o bajada en 3 s.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ejercicio 10 de 10 · Empuje vertical</div>
+<h1>PRESS MILITAR</h1>
+<div class="sub"><span class="tag o">EMPUJE VERTICAL</span><span class="tag">BARRA O MANCUERNAS</span></div>
+<div class="warm"><b>La idea:</b> Subir el peso por encima de la cabeza con el abdomen y el glúteo firmes, sin arquear la espalda baja.</div>
+<h2>Preparación</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Barra</strong>A la altura de los hombros en el rack. Agarre un poco más abierto que los hombros.</div></div><div class="paso"><b>02</b><div><strong>Pies</strong>Al ancho de cadera. Aprieta el glúteo y el abdomen como en una plancha.</div></div><div class="paso"><b>03</b><div><strong>Inicio</strong>Barra apoyada arriba del pecho, codos ligeramente adelante de la barra.</div></div></div>
+<h2>Ejecución</h2>
+<div class="pasos tec"><div class="paso"><b>01</b><div><strong>Despeja la cabeza</strong>Lleva la cabeza un poco hacia atrás para dejar pasar la barra en línea recta.</div></div><div class="paso"><b>02</b><div><strong>Empuja</strong>Sube la barra recta. Cuando pase la frente, mete la cabeza debajo de ella.</div></div><div class="paso"><b>03</b><div><strong>Arriba</strong>Barra sobre la mitad del pie, brazos estirados, sin arquear la espalda.</div></div><div class="paso"><b>04</b><div><strong>Baja</strong>Controlada hasta la parte alta del pecho.</div></div></div>
+<h2>Errores comunes y cómo corregirlos</h2>
+<div class="mp tec"><div><b>Arquear la espalda baja</b><p>Glúteo y abdomen apretados. Si no puedes, baja el peso o hazlo sentado con respaldo.</p></div><div><b>Barra lejos de la cara</b><p>Sube en línea recta; mueve la cabeza, no la barra.</p></div><div><b>Usar las piernas</b><p>Rodillas fijas: si te impulsas, es otro ejercicio.</p></div><div><b>Codos muy atrás</b><p>Codos ligeramente adelante de la barra al iniciar.</p></div></div>
+<div class="bottom tec-bottom">
+ <div class="box"><h3>Señales clave</h3><ul><li>Glúteo y abdomen firmes.</li><li>Barra en línea recta.</li><li>Cabeza debajo de la barra arriba.</li></ul></div>
+ <div class="box"><h3>Ajusta la dificultad</h3><ul><li><b>Más fácil:</b> Press de hombro sentado con mancuernas o en máquina.</li><li><b>Más difícil:</b> Pausa de 1 s abajo o bajada en 3 s.</li></ul></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Tu mejor herramienta</div>
+<h1>REVÍSATE EN VIDEO</h1>
+<p class="t" style="margin-top:12px">En el momento no te ves. Un video de 20 segundos te dice más que cualquier espejo.</p>
+<div class="pasos"><div class="paso"><b>01</b><div><strong>Graba de lado</strong>Con el celular a la altura de la cadera, a 2 o 3 metros. Para sentadilla, búlgara y press militar graba también de frente.</div></div><div class="paso"><b>02</b><div><strong>Graba la última serie</strong>Es donde aparecen los errores. Si la técnica se ve bien ahí, se ve bien en todas.</div></div><div class="paso"><b>03</b><div><strong>Compara con la guía</strong>Revisa los errores comunes de ese ejercicio uno por uno.</div></div><div class="paso"><b>04</b><div><strong>Corrige uno a la vez</strong>Elige el error más importante y trabaja solo en ese la siguiente sesión.</div></div></div>
+<h2>Tu registro</h2>
+<table class="big rev"><thead><tr><th>Fecha</th><th>Ejercicio</th><th>Qué vi</th><th>Qué voy a corregir</th></tr></thead>
+<tbody><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td></tr></tbody></table>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Ya tienes la base</div>
+<h1 style="font-size:36px">¿QUÉ SIGUE?</h1>
+<p class="t" style="margin-top:14px">La técnica se aprende repitiendo con atención. Usa esta guía en cada sesión hasta que los movimientos te salgan sin pensarlos.</p>
+<div class="oferta"><div class="k">SI QUIERES QUE REVISE TU TÉCNICA</div><div class="n">ASESORÍA 1 A 1</div><div class="p">Me mandas tus videos y te corrijo cada semana en la app Feast, con plan de entrenamiento y alimentación hecho para ti. Por haber comprado la guía tienes un <b>descuento en tu primer mes</b>: mándame <b>TECNICA10</b> por DM.</div></div><div class="oferta claro"><div class="k">PARA PONERLA EN PRÁCTICA</div><div class="n">GLÚTEO 12 · TORSO Y BRAZOS 10</div><div class="p">Programas de 12 y 10 semanas en 3 niveles, con estos ejercicios. Comenta <b>GLUTEO</b> o <b>TORSO</b>.</div></div><div class="oferta claro"><div class="k">SI APENAS EMPIEZAS EN EL GYM</div><div class="n">GYM DESDE CERO · 8 SEMANAS</div><div class="p">Qué hacer cada día, máquina por máquina. Comenta <b>CERO</b>.</div></div>
+<div class="aviso">Con cabeza, con gusto. · Estructura primero.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Guía de técnica · 10 ejercicios</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+</body></html>
