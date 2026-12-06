@@ -1,0 +1,334 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Rutina en casa · 4 semanas · Principiante · Abraham Rodríguez</title>
+<style>
+@font-face{font-family:'Montserrat';src:url(montserrat-latin.woff2) format('woff2');font-weight:100 900}
+:root{--carbon:#1B2013;--olivo:#384210;--piedra:#A39C87;--ocre:#C4882F;--arena:#EDE8DE;--hueso:#FBFAF7}
+@page{size:Letter;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Montserrat',sans-serif;color:var(--carbon);background:var(--hueso);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{page-break-after:always;overflow:hidden;width:8.5in;height:11in;padding:.45in .5in .4in;position:relative;display:flex;flex-direction:column}
+header{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--olivo);padding-bottom:14px}
+.brand{display:flex;gap:14px;align-items:center}
+.brand img{height:46px}
+.brand .n{font-weight:800;font-size:15px;letter-spacing:.5px}
+.brand .h{font-weight:600;font-size:11px;color:var(--ocre)}
+.brand .r{font-size:9.5px;color:var(--piedra);font-weight:600;letter-spacing:1.5px;text-transform:uppercase}
+.fields{font-size:10px;font-weight:600;display:grid;gap:7px;min-width:220px}
+.fields div{display:flex;gap:6px;align-items:flex-end}
+.fields span.l{flex:1;border-bottom:1px solid var(--piedra);height:12px}
+h1{font-weight:900;font-size:40px;letter-spacing:-1.5px;line-height:1;margin-top:20px;color:var(--olivo)}
+.sub{display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap}
+.tag{background:var(--arena);font-size:9.5px;font-weight:700;padding:5px 10px;border-radius:20px;letter-spacing:.5px}
+.tag.o{background:var(--olivo);color:var(--hueso)}
+.warm{font-size:10px;background:var(--arena);border-left:4px solid var(--ocre);padding:8px 12px;margin-bottom:12px;line-height:1.45}
+table{width:100%;border-collapse:collapse;font-size:10px}
+th{background:var(--carbon);color:var(--hueso);font-weight:700;text-align:left;padding:7px 6px;font-size:9px;letter-spacing:.8px;text-transform:uppercase}
+th.c,td.c{text-align:center}
+td{padding:7px 6px;border-bottom:1px solid #ddd6c6;vertical-align:middle}
+td.num{font-weight:900;color:var(--ocre);font-size:13px;width:28px;text-align:center}
+td.ex b{font-weight:700;font-size:10.5px}
+td.ex small{display:block;color:#6d6857;font-size:8.5px;margin-top:2px;font-weight:500}
+td.w{width:52px;border-left:1px solid #ddd6c6;background:#fff}
+tr.ss td.num{border-left:4px solid var(--ocre)}
+.sslabel td{background:var(--arena);font-weight:800;font-size:8.5px;letter-spacing:1px;color:var(--olivo);padding:4px 8px;text-transform:uppercase}
+.bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-top:14px}
+.box h3{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin-bottom:6px}
+.box p,.box li{font-size:9.5px;line-height:1.5}
+.box ul{padding-left:14px}
+.notes{border:1px solid var(--piedra);border-radius:6px;padding:8px 10px;flex:1}
+.notes .ln{border-bottom:1px solid #ddd6c6;height:20px}
+footer{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:9px;color:var(--piedra);font-weight:600;border-top:1px solid #ddd6c6;padding-top:8px}
+footer b{color:var(--olivo)}
+
+/* Estilos compartidos de los PDFs de productos (se suman a los de rutina.html) */
+.kick{font-size:10px;font-weight:800;letter-spacing:2px;color:var(--ocre);text-transform:uppercase;margin-top:18px}
+h1{margin-top:4px;font-size:34px}
+h2{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--olivo);margin:16px 0 8px}
+p.t{font-size:11px;line-height:1.6;margin-bottom:6px}
+td.w{width:58px}
+table.big{font-size:11.5px}
+table.big td{padding:12px 7px}
+table.big td.c{white-space:nowrap}
+table.big th{padding:9px 7px;font-size:9px}
+table.big td.ex b{font-size:12.5px}
+table.big td.ex small{font-size:9.5px;margin-top:3px}
+table.big td.num{font-size:15px}
+.big-bottom .box li{font-size:10.5px}
+.big-bottom .notes .ln{height:24px}
+.portada{background:var(--olivo);color:var(--hueso);padding:.8in .75in .6in;justify-content:space-between}
+.portada .mono{height:70px}
+.portada .k{font-size:12px;font-weight:700;letter-spacing:4px;color:#E2BC72}
+.portada .t{font-weight:900;font-size:110px;line-height:.95;letter-spacing:-4px;margin-top:14px}
+.portada .s{font-weight:800;font-size:30px;letter-spacing:6px;color:#E2BC72;margin-top:18px}
+.portada .d{font-size:15px;line-height:1.55;font-weight:500;max-width:5.2in;margin-top:28px;color:#EDE8DE}
+.portada .chips{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.portada .chips span{border:2px solid #EDE8DE;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:7px 12px}
+.portada .pie{display:flex;justify-content:space-between;align-items:flex-end;font-size:11px;font-weight:600;color:#EDE8DE}
+.portada .pie b{display:block;font-size:15px;font-weight:800;color:var(--hueso)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:4px}
+.semana div{background:var(--arena);text-align:center;padding:10px 4px 9px;font-size:9px;font-weight:700;letter-spacing:1px;color:#6d6857}
+.semana div b{display:block;font-size:20px;font-weight:900;color:var(--carbon);letter-spacing:0;margin-bottom:3px}
+.semana div.on{background:var(--olivo);color:var(--hueso)}
+.semana div.on b{color:#E2BC72}
+.rir{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+.rir div{border:1px solid #ddd6c6;padding:10px;font-size:9.5px;line-height:1.4}
+.rir div b{display:block;font-size:22px;font-weight:900;color:var(--ocre)}
+.pasos{margin-top:6px}
+.paso{display:grid;grid-template-columns:70px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid #ddd6c6}
+.paso b{font-weight:900;font-size:18px;color:var(--ocre)}
+.paso div{font-size:10.5px;line-height:1.5}
+.paso div strong{display:block;font-size:11.5px;font-weight:800;color:var(--olivo);text-transform:uppercase;letter-spacing:.3px}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.mp div{border:1px solid #ddd6c6;padding:12px 14px}
+.mp div b{display:block;font-size:11px;font-weight:800;text-transform:uppercase;color:var(--olivo);margin-bottom:4px}
+.mp div p{font-size:10px;line-height:1.5}
+.aviso{margin-top:auto;font-size:8.5px;line-height:1.5;color:#6d6857;border-top:1px solid #ddd6c6;padding-top:10px;margin-bottom:10px}
+.oferta{background:var(--carbon);color:var(--hueso);padding:22px 24px;margin-top:14px}
+.oferta .k{font-size:9.5px;font-weight:700;letter-spacing:2px;color:#E2BC72}
+.oferta .n{font-size:28px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.oferta .p{font-size:12px;margin-top:8px;line-height:1.5;color:#EDE8DE}
+.oferta .p b{color:#E2BC72}
+.oferta.claro{background:var(--arena);color:var(--carbon)}
+.oferta.claro .k{color:var(--ocre)} .oferta.claro .p{color:var(--carbon)} .oferta.claro .p b{color:var(--olivo)}
+
+.portada .t{font-size:96px}
+table.big{font-size:13px}
+table.big td{padding:19px 7px}
+table.big td.ex b{font-size:14px}
+table.big td.ex small{font-size:10.5px}
+table.big th{font-size:9.5px;padding:11px 7px}
+table.big td.num{font-size:17px}
+.warm{font-size:11px}
+.big-bottom .box li{font-size:11.5px;margin-bottom:3px}
+.big-bottom .notes .ln{height:30px}
+table.big.d6 td{padding:14px 7px}
+table.big.d7 td{padding:13px 7px}
+</style></head><body>
+<div class="page portada">
+<div><img class="mono" src="ar-monograma-hueso.svg" alt="AR"></div>
+<div>
+ <div class="k">PROGRAMA · NIVEL PRINCIPIANTE</div>
+ <div class="t">RUTINA<br>EN CASA</div>
+ <div class="s">4 SEMANAS</div>
+ <div class="d">Cuerpo completo con tu peso, una silla y una mochila. Cuatro semanas para agarrar el hábito y empezar a progresar sin salir de casa.</div>
+ <div class="chips"><span>3 DÍAS / SEMANA</span><span>SIN EQUIPO</span><span>30–40 MIN</span><span>NIVEL PRINCIPIANTE</span></div>
+</div>
+<div class="pie"><div><b>Abraham Rodríguez</b>Coach · @abrahamrdz.fit</div><div>Estructura primero.</div></div>
+</div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Antes de empezar</div>
+<h1>CÓMO FUNCIONA</h1>
+<div class="warm" style="margin-top:12px"><b>Este es tu nivel si:</b> Quieres empezar a entrenar en casa sin equipo, o llevas tiempo sin hacer ejercicio y quieres retomar.</div>
+<h2>Las 2 fases</h2>
+<div class="pasos"><div class="paso"><b>1–2</b><div><strong>Fase 1 · Base</strong>Aprende cada movimiento y agarra el ritmo de 3 días por semana.</div></div><div class="paso"><b>3–4</b><div><strong>Fase 2 · Progresión</strong>Versiones más difíciles de los mismos movimientos. Usa la mochila cuando el rango te quede corto.</div></div></div>
+<h2>Tu semana</h2>
+<div class="semana"><div class="on"><b>L</b>DÍA A</div><div class=""><b>M</b>—</div><div class="on"><b>M</b>DÍA B</div><div class=""><b>J</b>—</div><div class="on"><b>V</b>DÍA C</div><div class=""><b>S</b>—</div><div class=""><b>D</b>—</div></div>
+<p class="t" style="margin-top:8px">Deja <b>al menos un día entre sesiones</b>. Haz siempre A, B y C en ese orden; si un día no puedes, sigue con el que te toca.</p>
+<h2>Qué es el RIR</h2>
+<div class="rir"><div><b>0</b>No sale ni una más.</div><div><b>1</b>Sale una más, justa.</div><div><b>2</b>Salen dos más con buena técnica.</div><div><b>3</b>Salen tres. Ligero para aprender.</div></div>
+<div class="aviso"><b>Aviso:</b> consulta a tu médico antes de empezar cualquier programa de ejercicio, sobre todo si tienes alguna lesión o condición de salud. Este programa es general y no sustituye una valoración personalizada. Es para tu uso personal: no se permite revender ni compartir.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Lo que necesitas</div>
+<h1>TU ESPACIO Y TU EQUIPO</h1>
+<p class="t" style="margin-top:12px">No necesitas un gym ni comprar nada para empezar. Con lo que ya tienes en casa alcanza para estas 4 semanas.</p>
+<h2>Prepara tu espacio</h2>
+<div class="mp">
+ <div><b>Espacio</b><p>Unos 2 × 2 metros libres. Un tapete o una toalla para los ejercicios en el piso.</p></div>
+ <div><b>Silla firme</b><p>Sin ruedas y <b>pegada a la pared</b> para que no se mueva. La usas para lagartijas, fondos, búlgaras y hip thrust.</p></div>
+ <div><b>Mochila</b><p>Opcional, para agregar peso. Llénala con libros o botellas de agua y usa las dos correas.</p></div>
+ <div><b>Escalón</b><p>Un escalón de la casa o una banca baja y firme para los step ups.</p></div>
+</div>
+<h2>Cómo progresar sin pesas</h2>
+<div class="pasos"><div class="paso"><b>01</b><div><strong>Más repeticiones</strong>Si completas todas las series en el tope del rango con el RIR indicado, la siguiente semana haz 1 o 2 reps más.</div></div><div class="paso"><b>02</b><div><strong>Bajada más lenta</strong>Baja en 3 segundos. El mismo ejercicio cuesta más sin cambiar nada más.</div></div><div class="paso"><b>03</b><div><strong>Pausa abajo</strong>Detente 1 o 2 segundos en la parte más difícil del movimiento antes de subir.</div></div><div class="paso"><b>04</b><div><strong>Carga la mochila</strong>Agrega libros o botellas de agua. Anota cuánto pesa (pésala en la báscula contigo y sin ella).</div></div></div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Siempre, antes de cada sesión</div>
+<h1>CALENTAMIENTO</h1>
+<div class="sub"><span class="tag o">10 MINUTOS</span><span class="tag">+ SERIE DE PRUEBA</span></div>
+<div class="pasos"><div class="paso"><b>3 min</b><div><strong>General</strong>Marcha en el lugar subiendo rodillas, jumping jacks suaves o subir y bajar un escalón.</div></div><div class="paso"><b>4 min</b><div><strong>Movilidad</strong>Sentadilla profunda con pausa de 3 s (5) · bisagra de cadera con las manos en la cintura (8) · círculos de brazos (10 por lado) · gato-camello (8).</div></div><div class="paso"><b>3 min</b><div><strong>Activación</strong>Puente de glúteo (12) · lagartijas en la pared (10).</div></div><div class="paso"><b>Serie</b><div><strong>De prueba</strong>En el primer ejercicio del día haz 6 reps tranquilas antes de tus series de trabajo.</div></div></div>
+<h2>Cómo progresar</h2>
+<div class="mp"><div><b>Regla base</b><p>Cuando completes <b>todas las series en el tope del rango</b> con el RIR indicado, la siguiente semana haz 1 o 2 reps más o agrega peso a la mochila.</p></div><div><b>Si no llegas</b><p>Si no llegas al mínimo del rango, repite el mismo objetivo la siguiente semana. Si un ejercicio no te sale, usa la versión más fácil de la nota.</p></div><div><b>Al cambiar de fase</b><p>En la semana 3 los ejercicios cambian a versiones más difíciles. Empieza en la parte baja del rango y desde ahí sube.</p></div><div><b>Constancia</b><p>Llegar a los 3 días cada semana vale más que hacer muchas reps un solo día.</p></div></div>
+<div class="warm" style="margin-top:14px"><b>La técnica va antes que el peso.</b> Controla la bajada en todos los ejercicios y no sacrifiques el rango para subir carga.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina en casa · 4 semanas · Principiante · Fase 1 · Semanas 1–2</div>
+<h1>DÍA A · BASE</h1>
+<div class="sub"><span class="tag o">FASE 1</span><span class="tag">6 EJERCICIOS · 16 SERIES</span><span class="tag">30–40 MIN</span><span class="tag">NIVEL PRINCIPIANTE</span></div>
+<div class="warm"><b>Esta fase:</b> Aprende cada movimiento y agarra el ritmo de 3 días por semana. Haz el calentamiento de la página 4 antes de empezar.</div>
+<table class="big d6">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">Sem 1</th><th class="c">Sem 2</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Sentadilla con peso corporal</b><small>Talones apoyados, baja controlado</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">3</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Lagartijas inclinadas en la silla</b><small>Cuerpo en línea recta</small></td><td class="c">3</td><td class="c">8–12</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Remo inclinado con mochila</b><small>Mochila con las dos manos, jala hacia el abdomen</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Puente de glúteo</b><small>Pausa de 1 s arriba</small></td><td class="c">3</td><td class="c">15</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr class="sslabel"><td colspan="8">Superserie · sin descanso entre ejercicios</td></tr>
+<tr class="ss"><td class="num">5a</td><td class="ex"><b>Plancha frontal</b><small>Segundos; en rodillas si hace falta</small></td><td class="c">2</td><td class="c">20–30 s</td><td class="c">—</td><td class="c" rowspan="2">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr class="ss"><td class="num">5b</td><td class="ex"><b>Superman</b><small>Brazos y piernas arriba, pausa de 1 s</small></td><td class="c">2</td><td class="c">10</td><td class="c">—</td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:20px">
+ <div class="box"><h3>Recuerda</h3><ul>
+  <li>Anota en cada semana las reps que hiciste en cada serie (o el peso de la mochila).</li><li>Todas las series en el tope del rango con el RIR indicado = suma reps o peso a la mochila.</li>
+  </ul></div>
+ <div class="box notes"><h3>Notas</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina en casa · 4 semanas · Principiante · Fase 1 · Semanas 1–2</div>
+<h1>DÍA B · BASE</h1>
+<div class="sub"><span class="tag o">FASE 1</span><span class="tag">6 EJERCICIOS · 15 SERIES</span><span class="tag">30–40 MIN</span><span class="tag">NIVEL PRINCIPIANTE</span></div>
+<div class="warm"><b>Esta fase:</b> Aprende cada movimiento y agarra el ritmo de 3 días por semana. Haz el calentamiento de la página 4 antes de empezar.</div>
+<table class="big d6">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">Sem 1</th><th class="c">Sem 2</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Zancada hacia atrás</b><small>Reps por pierna, apóyate en la pared si hace falta</small></td><td class="c">3</td><td class="c">8–10</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Press de hombro con mochila</b><small>Sentado en la silla, abdomen firme</small></td><td class="c">3</td><td class="c">12</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Peso muerto rumano con mochila</b><small>Espalda neutra, baja en 3 s</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Fondos en la silla con rodillas dobladas</b><small>Baja solo hasta donde te sientas estable</small></td><td class="c">2</td><td class="c">8–10</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">5</td><td class="ex"><b>Elevación de talones</b><small>En un escalón, pausa de 1 s arriba</small></td><td class="c">2</td><td class="c">15</td><td class="c">2</td><td class="c">45 s</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">6</td><td class="ex"><b>Dead bug</b><small>Reps por lado, espalda baja pegada al piso</small></td><td class="c">2</td><td class="c">8</td><td class="c">—</td><td class="c">45 s</td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:20px">
+ <div class="box"><h3>Recuerda</h3><ul>
+  <li>Anota en cada semana las reps que hiciste en cada serie (o el peso de la mochila).</li><li>Todas las series en el tope del rango con el RIR indicado = suma reps o peso a la mochila.</li>
+  </ul></div>
+ <div class="box notes"><h3>Notas</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina en casa · 4 semanas · Principiante · Fase 1 · Semanas 1–2</div>
+<h1>DÍA C · BASE</h1>
+<div class="sub"><span class="tag o">FASE 1</span><span class="tag">6 EJERCICIOS · 15 SERIES</span><span class="tag">30–40 MIN</span><span class="tag">NIVEL PRINCIPIANTE</span></div>
+<div class="warm"><b>Esta fase:</b> Aprende cada movimiento y agarra el ritmo de 3 días por semana. Haz el calentamiento de la página 4 antes de empezar.</div>
+<table class="big d6">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">Sem 1</th><th class="c">Sem 2</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Sentadilla a la silla con pausa</b><small>Toca la silla 1 s y sube</small></td><td class="c">3</td><td class="c">12</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Lagartijas inclinadas en la silla</b><small>Baja en 2 s</small></td><td class="c">3</td><td class="c">8–12</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Remo a una mano con mochila</b><small>Reps por lado, mano libre en la silla</small></td><td class="c">3</td><td class="c">12</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Step up a un escalón</b><small>Reps por pierna, sube sin impulso</small></td><td class="c">2</td><td class="c">10</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">5</td><td class="ex"><b>Puente de glúteo a una pierna</b><small>Reps por pierna</small></td><td class="c">2</td><td class="c">8–10</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">6</td><td class="ex"><b>Plancha lateral</b><small>Segundos por lado; en rodillas si hace falta</small></td><td class="c">2</td><td class="c">20 s</td><td class="c">—</td><td class="c">45 s</td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:20px">
+ <div class="box"><h3>Recuerda</h3><ul>
+  <li>Anota en cada semana las reps que hiciste en cada serie (o el peso de la mochila).</li><li>Todas las series en el tope del rango con el RIR indicado = suma reps o peso a la mochila.</li>
+  </ul></div>
+ <div class="box notes"><h3>Notas</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina en casa · 4 semanas · Principiante · Fase 2 · Semanas 3–4</div>
+<h1>DÍA A · PROGRESIÓN</h1>
+<div class="sub"><span class="tag o">FASE 2</span><span class="tag">6 EJERCICIOS · 18 SERIES</span><span class="tag">30–40 MIN</span><span class="tag">NIVEL PRINCIPIANTE</span></div>
+<div class="warm"><b>Esta fase:</b> Versiones más difíciles de los mismos movimientos. Usa la mochila cuando el rango te quede corto. Haz el calentamiento de la página 4 antes de empezar.</div>
+<table class="big d6">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">Sem 3</th><th class="c">Sem 4</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Sentadilla con mochila al pecho</b><small>Abrázala, baja en 3 s</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Lagartijas</b><small>En el piso; inclinadas en la silla si no salen 6</small></td><td class="c">3</td><td class="c">6–12</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Remo inclinado con mochila</b><small>Pausa de 1 s arriba</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Hip thrust con hombros en la silla</b><small>Mochila en la cadera, pausa de 1 s</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr class="sslabel"><td colspan="8">Superserie · sin descanso entre ejercicios</td></tr>
+<tr class="ss"><td class="num">5a</td><td class="ex"><b>Plancha frontal</b><small>Segundos</small></td><td class="c">3</td><td class="c">30–40 s</td><td class="c">—</td><td class="c" rowspan="2">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr class="ss"><td class="num">5b</td><td class="ex"><b>Superman</b><small>Pausa de 2 s arriba</small></td><td class="c">3</td><td class="c">12</td><td class="c">—</td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:20px">
+ <div class="box"><h3>Recuerda</h3><ul>
+  <li>Anota en cada semana las reps que hiciste en cada serie (o el peso de la mochila).</li><li>Todas las series en el tope del rango con el RIR indicado = suma reps o peso a la mochila.</li>
+  </ul></div>
+ <div class="box notes"><h3>Notas</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina en casa · 4 semanas · Principiante · Fase 2 · Semanas 3–4</div>
+<h1>DÍA B · PROGRESIÓN</h1>
+<div class="sub"><span class="tag o">FASE 2</span><span class="tag">6 EJERCICIOS · 17 SERIES</span><span class="tag">30–40 MIN</span><span class="tag">NIVEL PRINCIPIANTE</span></div>
+<div class="warm"><b>Esta fase:</b> Versiones más difíciles de los mismos movimientos. Usa la mochila cuando el rango te quede corto. Haz el calentamiento de la página 4 antes de empezar.</div>
+<table class="big d6">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">Sem 3</th><th class="c">Sem 4</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Sentadilla búlgara con el pie atrás en la silla</b><small>Reps por pierna, mano en la pared si hace falta</small></td><td class="c">3</td><td class="c">8–10</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Press de hombro con mochila</b><small>De pie, glúteo y abdomen firmes</small></td><td class="c">3</td><td class="c">10–12</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Peso muerto rumano a una pierna</b><small>Reps por pierna, mochila en la mano contraria</small></td><td class="c">3</td><td class="c">8–10</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Fondos en la silla</b><small>Piernas más estiradas si sale fácil</small></td><td class="c">3</td><td class="c">8–12</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">5</td><td class="ex"><b>Elevación de talones a una pierna</b><small>Reps por pierna, en un escalón</small></td><td class="c">2</td><td class="c">10–12</td><td class="c">1–2</td><td class="c">45 s</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">6</td><td class="ex"><b>Dead bug</b><small>Reps por lado, baja en 3 s</small></td><td class="c">3</td><td class="c">10</td><td class="c">—</td><td class="c">45 s</td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:20px">
+ <div class="box"><h3>Recuerda</h3><ul>
+  <li>Anota en cada semana las reps que hiciste en cada serie (o el peso de la mochila).</li><li>Todas las series en el tope del rango con el RIR indicado = suma reps o peso a la mochila.</li>
+  </ul></div>
+ <div class="box notes"><h3>Notas</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Rutina en casa · 4 semanas · Principiante · Fase 2 · Semanas 3–4</div>
+<h1>DÍA C · PROGRESIÓN</h1>
+<div class="sub"><span class="tag o">FASE 2</span><span class="tag">6 EJERCICIOS · 18 SERIES</span><span class="tag">30–40 MIN</span><span class="tag">NIVEL PRINCIPIANTE</span></div>
+<div class="warm"><b>Esta fase:</b> Versiones más difíciles de los mismos movimientos. Usa la mochila cuando el rango te quede corto. Haz el calentamiento de la página 4 antes de empezar.</div>
+<table class="big d6">
+<thead><tr><th></th><th>Ejercicio</th><th class="c">Series</th><th class="c">Reps</th><th class="c">RIR</th><th class="c">Descanso</th><th class="c">Sem 3</th><th class="c">Sem 4</th></tr></thead>
+<tbody>
+<tr><td class="num">1</td><td class="ex"><b>Sentadilla en 1½</b><small>Bajas, subes a la mitad, bajas y subes</small></td><td class="c">3</td><td class="c">10</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">2</td><td class="ex"><b>Lagartijas con bajada lenta</b><small>Baja en 3 s; inclinadas si hace falta</small></td><td class="c">3</td><td class="c">6–10</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">3</td><td class="ex"><b>Remo a una mano con mochila</b><small>Reps por lado, pausa de 1 s arriba</small></td><td class="c">3</td><td class="c">12–15</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">4</td><td class="ex"><b>Step up a la silla</b><small>Reps por pierna, silla contra la pared</small></td><td class="c">3</td><td class="c">10</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">5</td><td class="ex"><b>Hip thrust a una pierna en la silla</b><small>Reps por pierna</small></td><td class="c">3</td><td class="c">10</td><td class="c">1–2</td><td class="c">1 min</td><td class="w"></td><td class="w"></td></tr>
+<tr><td class="num">6</td><td class="ex"><b>Plancha lateral</b><small>Segundos por lado</small></td><td class="c">3</td><td class="c">30 s</td><td class="c">—</td><td class="c">45 s</td><td class="w"></td><td class="w"></td></tr>
+</tbody></table>
+<div class="bottom big-bottom" style="margin-top:20px">
+ <div class="box"><h3>Recuerda</h3><ul>
+  <li>Anota en cada semana las reps que hiciste en cada serie (o el peso de la mochila).</li><li>Todas las series en el tope del rango con el RIR indicado = suma reps o peso a la mochila.</li>
+  </ul></div>
+ <div class="box notes"><h3>Notas</h3><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+<div class="page"><header>
+ <div class="brand"><img src="logo-ar.png" alt="AR"><div>
+  <div class="r">Coach</div><div class="n">ABRAHAM RODRÍGUEZ</div><div class="h">@abrahamrdz.fit</div></div></div>
+ <div class="fields"><div>Nombre:<span class="l"></span></div><div>Fecha de inicio:<span class="l"></span></div></div>
+</header>
+<div class="kick">Terminaste las 4 semanas</div>
+<h1 style="font-size:36px">¿QUÉ SIGUE?</h1>
+<p class="t" style="margin-top:14px">Compara tus reps de la semana 1 con las de la semana 4. Eso que ves en la tabla es tu progreso, y es el mejor punto de partida para lo que sigue.</p>
+<div class="oferta"><div class="k">TU SIGUIENTE PASO EN CASA</div><div class="n">CASA CON MANCUERNAS · 8 SEMANAS</div><div class="p">Con un par de mancuernas y la misma silla, 8 semanas en 3 niveles. Comenta <b>MANCUERNAS</b>.</div></div><div class="oferta claro"><div class="k">PARA SEGUIR EN EQUIPO</div><div class="n">TEAM AR</div><div class="p">Rutinas nuevas cada mes en la app y un grupo que no te deja aflojar. Comenta <b>TEAM</b>.</div></div><div class="oferta claro"><div class="k">SI QUIERES QUE LO HAGAMOS JUNTOS</div><div class="n">ASESORÍA 1 A 1</div><div class="p">Plan de entrenamiento y alimentación hecho para ti en la app Feast, con seguimiento cada semana. Por haber terminado la rutina tienes un <b>descuento en tu primer mes</b>: mándame <b>CASA4</b> por DM.</div></div>
+<div class="aviso">Con cabeza, con gusto. · Estructura primero.</div>
+<footer><span><b>Abraham Rodríguez</b> · Coach · Rutina en casa · 4 semanas</span><span>Sígueme en Instagram <b>@abrahamrdz.fit</b></span></footer></div>
+</body></html>
