@@ -63,6 +63,7 @@ if CUTS:
     xf=int(0.012*SR); segs=[]; prev=0.
     for a,b in CUTS+[[len(voice)/SR,None]]:
         segs.append(voice[int(prev*SR):int(a*SR)].copy()); prev=b if b is not None else 0
+    segs=[sg for sg in segs if len(sg)>xf*2]
     out=segs[0]
     for sg in segs[1:]:
         r=np.linspace(0,1,xf); out=np.concatenate([out[:-xf],out[-xf:]*(1-r)+sg[:xf]*r,sg[xf:]])

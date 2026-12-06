@@ -1,6 +1,8 @@
 window.SPEC = {
   src: 'v2b', dur: 22.92, endCard: 2.8, nframes: 693,
   words: WORDS,
+  cuts: [[0.0, 0.32], [7.76, 7.94], [9.12, 9.26], [12.64, 12.84], [18.82, 18.96], [21.18, 21.50]],
+  autoJump: true,
   fixes: { mandad: 'manda', whatsapp: 'WhatsApp' },
   keys: ['siguen.', 'estructura.'],
   hideCaps: [[0, 2.8], [5.12, 14.67], [14.67, 18.87], [18.95, 99]],

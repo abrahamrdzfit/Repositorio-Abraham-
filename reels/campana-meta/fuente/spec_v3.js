@@ -1,6 +1,8 @@
 window.SPEC = {
   src: 'v3', dur: 17.15, endCard: 2.8, nframes: 518,
   words: WORDS,
+  cuts: [[0.0, 0.26], [3.94, 4.08], [7.54, 8.38], [14.12, 14.26]],
+  autoJump: true,
   fixes: { whatsapp: 'WhatsApp' },
   keys: ['eficiente', 'composición', 'corporal'],
   hideCaps: [[0, 3.62], [9.55, 14.5], [14.6, 99]],

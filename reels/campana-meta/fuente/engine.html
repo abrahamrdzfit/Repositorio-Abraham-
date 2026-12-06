@@ -131,6 +131,7 @@ function renderEls(t) {
 // ---------- zoom de cámara ----------
 function zoomAt(t) {
   const K = S.zooms; let z = K[0][1];
+  K.sort((a, b) => a[0] - b[0]);
   for (let i = 0; i < K.length; i++) {
     const [tk, zk, dk = .25] = K[i];
     if (t >= tk) { const prev = z; z = prev + (zk - prev) * eIO((t - tk) / dk); }
@@ -146,6 +147,7 @@ function loadFrame(i) {
 }
 const CUTS = (S.cuts || []).slice().sort((a, b) => a[0] - b[0]);
 const CUT_TOTAL = CUTS.reduce((s, [a, b]) => s + (b - a), 0);
+if (S.autoJump) for (const [a, b] of CUTS) { if (a <= 0.01) continue; const zb = zoomAt(b); S.zooms.push([b, zb > 1.04 ? 1.0 : 1.07, .01]); }
 const toSrc = t => { let x = t; for (const [a, b] of CUTS) if (x >= a) x += b - a; return x; };
 window.META = { DUR: S.dur + S.endCard - CUT_TOTAL };
 window.showSafe = v => document.getElementById('safe').style.display = v ? 'block' : 'none';

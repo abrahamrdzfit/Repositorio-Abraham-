@@ -5,8 +5,8 @@ Los tres llevan tu voz original, limpia y normalizada a −15 LUFS. Encima van s
 | # | Archivo | Duración | Tipo |
 |---|---|---|---|
 | 1 | `reel-1-moverte-no-es-progreso.mp4` | 35.2 s | Identificación → WhatsApp |
-| 2 | `reel-2-el-lunes-empiezo.mp4` | 25.7 s | Identificación → WhatsApp |
-| 3 | `reel-3-bascula-vs-composicion.mp4` | 20.0 s | Oferta directa → WhatsApp |
+| 2 | `reel-2-el-lunes-empiezo.mp4` | 24.4 s | Identificación → WhatsApp |
+| 3 | `reel-3-bascula-vs-composicion.mp4` | 18.6 s | Oferta directa → WhatsApp |
 
 Formato: 1080×1920, 30 fps, H.264 + AAC. Portadas: `portada-1.png`, `portada-2.png` y `portada-3.png` (cuadro del gancho).
 
@@ -36,9 +36,13 @@ Formato: 1080×1920, 30 fps, H.264 + AAC. Portadas: `portada-1.png`, `portada-2.
 - La salida final va a unos 13–16 Mbps, sin compresión intermedia en los cuadros.
 - Los acercamientos son un poco más suaves para no ampliar tanto la imagen.
 
-## Silencios recortados (reel 1)
+## Silencios recortados
 
 Se quitaron 1.6 s de pausas: 7.90–8.15, 19.50–19.85, 22.73–23.13 y 24.80–25.42 s del video original (`cuts` en `spec_v1.js`). En cada corte entra un pequeño acercamiento para que no se note el salto.
+
+- Reel 2: 1.3 s (`cuts` en `spec_v2b.js`), incluido el silencio del arranque, para que el gancho empiece directo.
+- Reel 3: 1.4 s (`cuts` en `spec_v3.js`). El más largo era la pausa de 0.84 s antes de "esto te va a ayudar". Los acercamientos en los cortes se ponen solos (`autoJump`).
+- Para recortar silencios, `audio.py` recibe los mismos cortes como último argumento.
 
 ## Toma nueva en el reel 2
 
