@@ -1,10 +1,11 @@
 window.SPEC = {
   src: 'v1', dur: 34.0, endCard: 2.8, nframes: 1026,
   words: WORDS,
+  cuts: [[7.90, 8.15], [19.50, 19.85], [22.73, 23.13], [24.80, 25.42]],
   fixes: { actores: 'factores', whatsapp: 'WhatsApp' },
   keys: ['igual.', 'progreso.', 'importantes', 'estructura'],
   hideCaps: [[8.2, 11.55], [16.36, 25.55], [30.74, 99]],
-  zooms: [[0, 1.0], [3.96, 1.09, .18], [5.02, 1.0, .18], [6.7, 1.15, .2], [8.2, 1.0, .01], [11.5, 1.05, .3], [14.72, 1.13, .2], [16.36, 1.0, .2], [25.62, 1.07, .3], [29.64, 1.16, .2], [30.74, 1.0, .2]],
+  zooms: [[0, 1.0], [3.96, 1.09, .18], [5.02, 1.0, .18], [6.7, 1.15, .2], [8.2, 1.0, .01], [11.5, 1.05, .3], [14.72, 1.13, .2], [16.36, 1.0, .2], [19.85, 1.07, .01], [23.13, 1.0, .01], [25.42, 1.08, .01], [29.64, 1.16, .2], [30.74, 1.0, .2]],
   els: [
     { t0: 0, t1: 3.75, html: `<div style="position:absolute;left:90px;top:1060px">${H.at(0, 'left', '<span class="blkc kicker">Seguro te ha pasado esto:</span>')}</div>` },
     { t0: 1.7, t1: 8.15, html: `<div style="position:absolute;left:90px;top:800px;display:flex;align-items:flex-end;gap:20px">

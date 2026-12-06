@@ -50,7 +50,23 @@ def hit():
     L=int(1.6*SR); tt=np.arange(L)/SR
     return 0.3*np.exp(-tt*3)*(np.sin(2*np.pi*110*tt)+0.5*np.sin(2*np.pi*220*tt)+0.25*np.sin(2*np.pi*330*tt))
 v,T,wh,pops,endt=sys.argv[1],float(sys.argv[2]),json.loads(sys.argv[3]),json.loads(sys.argv[4]),float(sys.argv[5])
+CUTS=sorted(json.loads(sys.argv[6])) if len(sys.argv)>6 else []
+def to_out(t):
+    d=0
+    for a,b in CUTS:
+        if t>=b: d+=b-a
+        elif t>a: d+=t-a
+    return t-d
+T=T-sum(b-a for a,b in CUTS); wh=[to_out(x) for x in wh]; pops=[to_out(x) for x in pops]; endt=to_out(endt)
 voice=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{v}.mp4','-af','highpass=f=80,afftdn=nf=-28,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-15:TP=-1.5:LRA=9','-ar',str(SR),'-ac','1','-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
+if CUTS:
+    xf=int(0.012*SR); segs=[]; prev=0.
+    for a,b in CUTS+[[len(voice)/SR,None]]:
+        segs.append(voice[int(prev*SR):int(a*SR)].copy()); prev=b if b is not None else 0
+    out=segs[0]
+    for sg in segs[1:]:
+        r=np.linspace(0,1,xf); out=np.concatenate([out[:-xf],out[-xf:]*(1-r)+sg[:xf]*r,sg[xf:]])
+    voice=out
 n=int(T*SR); vo=np.zeros(n); vo[:min(n,len(voice))]=voice[:n]
 m=music(T); 
 # música más presente en el cierre

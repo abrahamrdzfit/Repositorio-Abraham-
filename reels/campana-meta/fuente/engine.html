@@ -144,9 +144,13 @@ function loadFrame(i) {
   if (vid.getAttribute('src') === src) return Promise.resolve();
   return new Promise(r => { vid.onload = () => r(); vid.onerror = () => r(); vid.src = src; });
 }
-window.META = { DUR: S.dur + S.endCard };
+const CUTS = (S.cuts || []).slice().sort((a, b) => a[0] - b[0]);
+const CUT_TOTAL = CUTS.reduce((s, [a, b]) => s + (b - a), 0);
+const toSrc = t => { let x = t; for (const [a, b] of CUTS) if (x >= a) x += b - a; return x; };
+window.META = { DUR: S.dur + S.endCard - CUT_TOTAL };
 window.showSafe = v => document.getElementById('safe').style.display = v ? 'block' : 'none';
-window.seek = async t => {
+window.seek = async tOut => {
+  const t = toSrc(tOut);
   const fi = Math.min(S.nframes - 1, Math.floor(t * FPS + 1e-6));
   await loadFrame(fi);
   const z = (1 + (zoomAt(t) - 1) * .75) * (1 + .012 * t / S.dur);
