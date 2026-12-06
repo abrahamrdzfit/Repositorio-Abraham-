@@ -17,6 +17,6 @@ Cada carpeta numerada es **un producto en Hotmart**. Sube todos los PDFs de esa 
 **Packs (Glúteo Pro, Hipertrofia Pro):** en Hotmart se arman juntando los archivos de los productos que incluyan; no llevan PDF propio.
 
 ## Antes de subir
-- Llenar o quitar la «Fecha límite del precio fundador» donde aparezca.
+- Rutina Express: llenar o quitar la «Fecha límite del precio fundador» de la última página.
 - Definir el descuento de los códigos de Asesoría: GLUTEO12, TORSO10, FULLBODY8, CERO8, MANCUERNAS8, CASA4, TECNICA10 (y EXPRESS en la Rutina Express).
 - Estas son copias: si cambias algo, se regenera en `productos-pdf/` y se vuelve a copiar aquí.
