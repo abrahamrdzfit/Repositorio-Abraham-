@@ -28,6 +28,7 @@ python3 gen_cero.py && node render.js gym-desde-cero-principiante.html ../gym-de
 python3 gen_mancuernas.py && for n in principiante intermedio avanzado; do node render.js casa-mancuernas-$n.html ../casa-mancuernas-8-semanas-$n.pdf; done
 python3 gen_casa.py && node render.js rutina-casa-principiante.html ../rutina-en-casa-4-semanas.pdf
 python3 gen_tecnica.py && node render.js tecnica.html ../guia-tecnica-10-ejercicios.pdf
+bash pptx/hacer.sh   # PPTX editable con todo: Productos-AR-editable.pptx (requiere tener instalada la fuente Montserrat para verlo igual)
 python3 gen_torso.py && for n in principiante intermedio avanzado; do node render.js torso-brazos-$n.html ../torso-brazos-10-semanas-$n.pdf; done
 python3 gen_gluteo.py && for n in principiante intermedio avanzado; do node render.js gluteo-$n.html ../gluteo-12-semanas-$n.pdf; done
 python3 gen_recetario.py && node render.js recetario.html ../recetario-16-recetas.pdf
