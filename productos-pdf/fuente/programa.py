@@ -76,13 +76,13 @@ def como_funciona(prog, nv):
 def calentamiento(prog):
     p = ''.join(f'<div class="paso"><b>{t}</b><div><strong>{h}</strong>{d}</div></div>' for t, h, d in prog['calentamiento'])
     prog_reglas = [
-      ('Regla base', 'Cuando completes <b>todas las series en el tope del rango</b> con el RIR indicado, la siguiente semana sube la carga 2.5–5% (en mancuernas, al siguiente par).'),
+      ('Regla base', 'Cuando completes <b>todas las series en el tope del rango</b> con el RIR indicado, la siguiente semana sube la carga 2.5–5% (en mancuernas, al siguiente par).' + prog.get('regla_base_extra', '')),
       ('Si no llegas', 'Si no llegas al mínimo del rango, deja el mismo peso la siguiente semana. Si te pasa dos semanas seguidas, baja 5–10%.'),
       ('Al cambiar de fase', 'Los rangos bajan, así que sube la carga respecto a la fase anterior. Usa las primeras series de la semana 1 de cada fase para encontrarla.'),
       ('Serie tope', 'En la fase 3 (intermedio y avanzado), la serie tope es la más pesada del día. Las de respaldo van con 10% menos.'),
     ]
     if prog.get('sin_serie_tope'):
-        prog_reglas = [r for r in prog_reglas if r[0] != 'Serie tope'] + [('Constancia', 'Al principio, llegar los 3 días vale más que el peso que levantes. El peso sube solo.')]
+        prog_reglas = [r for r in prog_reglas if r[0] != 'Serie tope'] + [prog.get('regla_extra', ('Constancia', 'Al principio, llegar los 3 días vale más que el peso que levantes. El peso sube solo.'))]
     pr = ''.join(f'<div><b>{h}</b><p>{d}</p></div>' for h, d in prog_reglas)
     return f'''<div class="page">{HEADER}
 <div class="kick">Siempre, antes de cada sesión</div>
