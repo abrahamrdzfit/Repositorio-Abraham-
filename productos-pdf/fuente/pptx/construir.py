@@ -39,9 +39,34 @@ def sin_estilo(s):
     st = s._element.find(qn('p:style'))
     if st is not None: s._element.remove(st)
 
+def poligono(slide, it):
+    x, y, w, h = it['x'], it['y'], it['w'], it['h']
+    pts = [(int((x + fx * w) * PX), int((y + fy * h) * PX)) for fx, fy in it['clip']]
+    fb = slide.shapes.build_freeform(pts[0][0], pts[0][1], scale=1.0)
+    fb.add_line_segments(pts[1:], close=True)
+    s = fb.convert_to_shape()
+    s.fill.solid(); s.fill.fore_color.rgb = rgb(it['bg']); s.line.fill.background(); sin_estilo(s)
+
+def fondo_imagen(slide, png):
+    # Imagen de fondo de la diapositiva (no se puede seleccionar ni mover por error).
+    _, rid = slide.part.get_or_add_image_part(png)
+    from lxml import etree
+    csld = slide._element.find(qn('p:cSld'))
+    viejo = csld.find(qn('p:bg'))
+    if viejo is not None: csld.remove(viejo)
+    bg = etree.SubElement(csld, qn('p:bg')); csld.remove(bg); csld.insert(0, bg)
+    bgpr = etree.SubElement(bg, qn('p:bgPr'))
+    bf = etree.SubElement(bgpr, qn('a:blipFill'), {'dpi': '0', 'rotWithShape': '1'})
+    etree.SubElement(bf, qn('a:blip'), {qn('r:embed'): rid})
+    etree.SubElement(bf, qn('a:srcRect'))
+    st = etree.SubElement(bf, qn('a:stretch')); etree.SubElement(st, qn('a:fillRect'))
+    etree.SubElement(bgpr, qn('a:effectLst'))
+
 def caja(slide, it):
     x, y, w, h = it['x'], it['y'], it['w'], it['h']
     bw, bc = it['bw'], it['bc']
+    if it.get('clip') and it['bg']:
+        return poligono(slide, it)
     todos = all(abs(bw[i] - bw[0]) < .1 and bc[i] == bc[0] for i in range(4)) and bw[0] > 0
     if it['bg'] or todos:
         forma = MSO_SHAPE.ROUNDED_RECTANGLE if it['rad'] > 0 else MSO_SHAPE.RECTANGLE
@@ -88,26 +113,28 @@ def texto(slide, it):
             if r['ls']:
                 rpr.set('spc', str(int(round(r['ls'] * .75 * 100))))
 
-def main(datos, salida):
-    data = json.load(open(datos, encoding='utf-8'))
+def main(datos, salida, ancho=816, alto=1056):
+    data = json.load(open(datos, encoding='utf-8')) if isinstance(datos, str) else datos
     prs = Presentation()
-    prs.slide_width, prs.slide_height = Emu(816 * PX), Emu(1056 * PX)
+    prs.slide_width, prs.slide_height = Emu(ancho * PX), Emu(alto * PX)
     blank = prs.slide_layouts[6]
     total = 0
     for doc in data:
         nombre = NOMBRES.get(doc['archivo'], doc['archivo'])
         for j, pg in enumerate(doc['paginas']):
             s = prs.slides.add_slide(blank)
-            bgf = s.background.fill; bgf.solid(); bgf.fore_color.rgb = rgb(pg['fondo'])
+            if pg.get('fondoPng'): fondo_imagen(s, pg['fondoPng'])
+            else: bgf = s.background.fill; bgf.solid(); bgf.fore_color.rgb = rgb(pg['fondo'])
             for it in pg['items']:
                 if it['t'] == 'box': caja(s, it)
                 elif it['t'] == 'text': texto(s, it)
                 elif it['t'] == 'img':
-                    src = it['src']
-                    if src.endswith('.svg'): src = os.path.join(os.path.dirname(datos), src[:-4] + '.png')
+                    src = it.get('png') or it['src']
+                    if it.get('png'): pass
+                    elif src.endswith('.svg'): src = os.path.join(os.path.dirname(datos), src[:-4] + '.png')
                     else: src = os.path.join(FUENTE, src)
                     s.shapes.add_picture(src, Emu(int(it['x'] * PX)), Emu(int(it['y'] * PX)), Emu(int(it['w'] * PX)), Emu(int(it['h'] * PX)))
-            s.notes_slide.notes_text_frame.text = f'{nombre} · página {j + 1}'
+            s.notes_slide.notes_text_frame.text = pg.get('nota') or f'{nombre} · página {j + 1}'
             total += 1
     prs.save(salida)
     print('ok', total, 'diapositivas')

@@ -1,12 +1,12 @@
-# Junta todos los carruseles de productos en un solo PPTX (una lámina por slide, 1080 × 1350).
+# Junta todos los carruseles de productos en un solo PPTX EDITABLE (texto y formas nativas, 1080 × 1350).
 # El caption de cada carrusel va en las notas de su primera lámina.
-import glob, os
-from pptx import Presentation
-from pptx.util import Emu
+# Uso: cd carruseles/productos/fuente && T=$(mktemp -d) && NODE_PATH=$(npm root -g) node extraer_editable.js $T && python3 hacer_pptx.py $T
+import json, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'productos-pdf', 'fuente', 'pptx'))
+import construir
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(AQUI)
-PX = 9525  # EMU por pixel a 96 dpi
 
 CAPTIONS = {
  '01-rutina-express': '¿Quieres ver cómo programo antes de pagar algo? Te regalo una semana completa: 3 rutinas, tabla de registro y cómo usar el RIR. Comenta RUTINA y te la mando por DM.',
@@ -24,17 +24,8 @@ CAPTIONS = {
  '13-team-ar': 'Entrenar solo cuesta más. Rutinas en la app, grupo privado y dudas resueltas por mí. Precio fundador $249 al mes, luego $349. Comenta TEAM.',
 }
 
-prs = Presentation()
-prs.slide_width, prs.slide_height = Emu(1080 * PX), Emu(1350 * PX)
-blank = prs.slide_layouts[6]
-for c in sorted(d for d in os.listdir(BASE) if d[:2].isdigit()):
-    for i, img in enumerate(sorted(glob.glob(os.path.join(BASE, c, 'slide-*.png')))):
-        s = prs.slides.add_slide(blank)
-        s.shapes.add_picture(img, 0, 0, prs.slide_width, prs.slide_height)
-        nota = f'{c} · slide {i+1}'
-        if i == 0:
-            nota += '\n\nCAPTION:\n' + CAPTIONS[c]
-        s.notes_slide.notes_text_frame.text = nota
-out = os.path.join(BASE, 'carruseles-productos-AR.pptx')
-prs.save(out)
-print(out, len(prs.slides), 'láminas')
+data = json.load(open(os.path.join(sys.argv[1], 'datos.json'), encoding='utf-8'))
+for doc in data:
+    for i, pg in enumerate(doc['paginas']):
+        pg['nota'] = f"{doc['archivo']} · slide {i+1}" + (('\n\nCAPTION:\n' + CAPTIONS[doc['archivo']]) if i == 0 else '')
+construir.main(data, os.path.join(BASE, 'carruseles-productos-AR.pptx'), 1080, 1350)

@@ -1,6 +1,6 @@
 # Carruseles de productos · Marca AR
 
-**Todo junto:** `carruseles-productos-AR.pptx` (78 láminas, 13 carruseles en orden; el caption va en las notas de la primera lámina de cada uno). Se regenera con `python3 fuente/hacer_pptx.py`.
+**Todo junto:** `carruseles-productos-AR.pptx` (78 láminas, 13 carruseles en orden; el caption va en las notas de la primera lámina de cada uno). Es **editable**: cada texto es un cuadro de texto (con sus negritas, colores y tamaños) y las barras, etiquetas y cajas son formas; la cuadrícula va como fondo de la lámina. Para verlo igual, instala la fuente Montserrat. Se regenera con `cd fuente && T=$(mktemp -d) && NODE_PATH=$(npm root -g) node extraer_editable.js $T && python3 hacer_pptx.py $T`.
 
 13 carruseles de 6 slides (1080 × 1350), con la estructura de carrusel del manual AR: gancho → identificación → producto → bucle en carbón → precio → CTA con firma.
 

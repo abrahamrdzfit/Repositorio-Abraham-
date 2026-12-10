@@ -141,7 +141,9 @@ function slideHtml(sl, i, total, palabra) {
   return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>${css}</style></head><body><div class="${cls}">${body}</div></body></html>`;
 }
 
-(async () => {
+module.exports = { slideHtml };
+
+if (require.main === module) (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   for (const c of carruseles) {

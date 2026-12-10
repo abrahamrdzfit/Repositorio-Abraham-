@@ -3,19 +3,60 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 
-function extraerPagina() {
+// Convierte los ::before/::after decorativos en elementos reales para poder leer su caja.
+function prepararPseudos() {
+  const fijar = [];
+  for (const el of document.querySelectorAll('body *')) {
+    for (const pse of ['::before', '::after']) {
+      const ps = getComputedStyle(el, pse);
+      if (!ps.content || ps.content === 'none' || ps.content === 'normal') continue;
+      const st = {};
+      for (const k of ['display', 'width', 'height', 'marginTop', 'marginRight', 'marginBottom', 'marginLeft', 'backgroundColor', 'flex', 'alignSelf', 'color', 'fontSize', 'fontWeight']) st[k] = ps[k];
+      const txt = ps.content.replace(/^["']|["']$/g, '');
+      fijar.push({ el, pse, st, txt });
+    }
+  }
+  const sty = document.createElement('style');
+  sty.textContent = '.sin-before::before{content:none!important}.sin-after::after{content:none!important}';
+  document.head.appendChild(sty);
+  for (const { el, pse, st, txt } of fijar) {
+    const sp = document.createElement('span');
+    Object.assign(sp.style, st); if (st.display === 'inline') sp.style.display = 'inline-block';
+    sp.textContent = txt;
+    if (pse === '::before') { el.insertBefore(sp, el.firstChild); el.classList.add('sin-before'); }
+    else { el.appendChild(sp); el.classList.add('sin-after'); }
+  }
+}
+
+function extraerPagina(sel) {
   // Corre dentro del navegador. Devuelve una lista de páginas con items en orden del DOM.
   const INLINE = new Set(['inline', 'inline-block', 'contents']);
   const esBloque = el => !INLINE.has(getComputedStyle(el).display);
   const bloqueDe = n => { let e = n.parentElement; while (e && !esBloque(e)) e = e.parentElement; return e; };
   const color = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(',').map(s => parseFloat(s)); if (p.length > 3 && p[3] === 0) return null; return p.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join(''); };
   const out = [];
-  for (const pg of document.querySelectorAll('.page')) {
+  for (const pg of document.querySelectorAll(sel || '.page')) {
     const pr = pg.getBoundingClientRect();
     const rel = r => ({ x: r.left - pr.left, y: r.top - pr.top, w: r.width, h: r.height });
     const items = [];
     const ps = getComputedStyle(pg);
     const fondo = color(ps.backgroundColor) || 'fbfaf7';
+    const fondoImg = ps.backgroundImage !== 'none';
+    // Evalúa coordenadas de clip-path: polygon(...) como fracción de la caja.
+    const coord = (t, tam) => {
+      t = t.trim();
+      const m = t.match(/^calc\((.+)\)$/);
+      if (m) { const ps2 = m[1].split(/\s+([+-])\s+/); let v = coord(ps2[0], tam); for (let i = 1; i < ps2.length; i += 2) v += (ps2[i] === '-' ? -1 : 1) * coord(ps2[i + 1], tam); return v; }
+      if (t.endsWith('%')) return parseFloat(t) / 100 * tam;
+      return parseFloat(t) || 0;
+    };
+    const poligono = (cp, w, h) => {
+      const m = cp.match(/^polygon\((.*)\)$/); if (!m) return null;
+      const pts = []; let dep = 0, cur = '';
+      for (const ch of m[1]) { if (ch === '(') dep++; if (ch === ')') dep--; if (ch === ',' && !dep) { pts.push(cur); cur = ''; } else cur += ch; }
+      pts.push(cur);
+      return pts.map(p => { const parts = p.trim().match(/(calc\([^)]*\)|\S+)/g); return [coord(parts[0], w) / w, coord(parts[1], h) / h]; });
+    };
     // Agrupar textos por su bloque contenedor.
     const grupos = new Map();
     const tw = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
@@ -34,7 +75,8 @@ function extraerPagina() {
         const bw = ['Top', 'Right', 'Bottom', 'Left'].map(s => (cs['border' + s + 'Style'] !== 'none' ? parseFloat(cs['border' + s + 'Width']) : 0));
         const bc = ['Top', 'Right', 'Bottom', 'Left'].map(s => color(cs['border' + s + 'Color']));
         const rad = parseFloat(cs.borderTopLeftRadius) || 0;
-        if (bg || bw.some((w, i) => w > 0 && bc[i])) items.push({ t: 'box', ...rel(r), bg, bw, bc, rad });
+        const clip = cs.clipPath && cs.clipPath !== 'none' ? poligono(cs.clipPath, r.width, r.height) : null;
+        if (bg || bw.some((w, i) => w > 0 && bc[i])) items.push({ t: 'box', ...rel(r), bg, bw, bc, rad, clip });
         if (n.tagName === 'LI') { // viñeta
           if (!grupos.has(n)) { const g = { el: n, nodos: [], li: true }; grupos.set(n, g); items.push({ t: 'text', g }); }
         }
@@ -85,17 +127,18 @@ function extraerPagina() {
       }
       // Títulos con <br>: un cuadro por línea, cada uno en su posición exacta.
       const pr2 = prects.filter(r => r.length);
-      if (pr2.length > 1 && pr2.length === paras.filter(p => p.length).length && pr2.every(rs => rs.every(r => Math.abs(r.top - rs[0].top) < 3))) {
+      if (pr2.length > 1 && pr2.length === paras.filter(p => p.length).length && pr2.every(rs => rs.every(r => Math.min(r.bottom, rs[0].bottom) - Math.max(r.top, rs[0].top) > .5 * Math.min(r.height, rs[0].height)))) {
         const pp = paras.filter(p => p.length);
         pr2.forEach((rs, k) => {
           const l = Math.min(...rs.map(r => r.left)), rr = Math.max(...rs.map(r => r.right));
-          final.push({ t: 'text', x: l - pr.left, y: rs[0].top - pr.top, w: rr - l, h: rs[0].height, una: true, lh: null, align: 'left', paras: [pp[k]] });
+          final.push({ t: 'text', x: l - pr.left, y: Math.min(...rs.map(r => r.top)) - pr.top, w: rr - l, h: Math.max(...rs.map(r => r.bottom)) - Math.min(...rs.map(r => r.top)), una: true, lh: null, align: 'left', paras: [pp[k]] });
         });
         continue;
       }
       const tops = rects.map(r => r.top), bots = rects.map(r => r.bottom), lefts = rects.map(r => r.left), rights = rects.map(r => r.right);
       const minT = Math.min(...tops), maxB = Math.max(...bots);
-      const una = rects.every(r => Math.abs(r.top - rects[0].top) < 3);
+      const mismaLinea = (a, b) => Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > .5 * Math.min(a.height, b.height);
+      const una = rects.every(r => mismaLinea(r, rects[0]));
       const er = el.getBoundingClientRect();
       const pl = parseFloat(cs.paddingLeft) + parseFloat(cs.borderLeftWidth || 0), prr = parseFloat(cs.paddingRight) + parseFloat(cs.borderRightWidth || 0);
       const lh = cs.lineHeight === 'normal' ? null : parseFloat(cs.lineHeight);
@@ -106,14 +149,16 @@ function extraerPagina() {
       const fs0 = paras.flat()[0]?.fs || 10;
       const lhv = lh || fs0 * 1.22;
       const rh = rects[0].height;
-      final.push({ t: 'text', x, y: una ? minT - pr.top : minT - pr.top - Math.max(0, (lhv - rh) / 2), w, h: maxB - minT, una, lh: una ? null : lh, align: una ? 'left' : cs.textAlign, paras: paras.filter(p => p.length) });
+      final.push({ t: 'text', x, y: una ? minT - pr.top : minT - pr.top - (lhv >= rh ? (lhv - rh) / 2 : -(rh - lhv)), w, h: maxB - minT, una, lh: una ? null : lh, align: una ? 'left' : cs.textAlign, paras: paras.filter(p => p.length) });
     }
-    out.push({ fondo, items: final });
+    out.push({ fondo, fondoImg, items: final });
   }
   return out;
 }
 
-(async () => {
+module.exports = { prepararPseudos, extraerPagina };
+
+if (require.main === module) (async () => {
   const [salida, ...archivos] = process.argv.slice(2);
   const b = await chromium.launch(); const p = await b.newPage();
   const res = [];
