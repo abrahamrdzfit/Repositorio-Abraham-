@@ -22,4 +22,4 @@ Cada carpeta numerada es **un producto en Hotmart**. Sube todos los PDFs de esa 
 - Estas son copias: si cambias algo, se regenera en `productos-pdf/` y se vuelve a copiar aquí.
 
 ## PPTX editables para Canva
-Junto al PDF van en PPTX editable (texto y formas nativas) para importarlos a Canva (Crear diseño → Importar archivo): `gratis-manychat/Rutina-Express-7-dias-AR.pptx` y los 3 niveles de `01-gluteo-12-semanas/`. Se generan con `cd productos-pdf/fuente && NODE_PATH=$(npm root -g) node pptx/extraer.js datos.json gluteo-intermedio.html && python3 pptx/construir.py datos.json salida.pptx`.
+Junto al PDF van en PPTX editable (texto y formas nativas) para importarlos a Canva (Crear diseño → Importar archivo): `gratis-manychat/Rutina-Express-7-dias-AR.pptx` y los 3 niveles de `01-gluteo-12-semanas/` (por separado y juntos en `Gluteo-12-semanas-3-niveles-AR.pptx`, 30 láminas). Se generan con `cd productos-pdf/fuente && NODE_PATH=$(npm root -g) node pptx/extraer.js datos.json gluteo-intermedio.html && python3 pptx/construir.py datos.json salida.pptx`.
