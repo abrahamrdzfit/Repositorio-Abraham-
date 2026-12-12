@@ -43,3 +43,7 @@ for doc in data:
     for i, pg in enumerate(doc['paginas']):
         pg['nota'] = f"{doc['archivo']} · slide {i+1}" + (('\n\nCAPTION:\n' + CAPTIONS[doc['archivo']]) if i == 0 else '')
 construir.main(data, SALIDA, 1080, 1350)
+# Además, un PPTX por carrusel dentro de su carpeta (para importar a Canva cada uno como diseño de 6 páginas).
+for doc in data:
+    carpeta = os.path.join(os.path.dirname(SALIDA), doc['archivo'])
+    construir.main([doc], os.path.join(carpeta, doc['archivo'] + '.pptx'), 1080, 1350)

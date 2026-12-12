@@ -4,6 +4,8 @@ Carruseles de confianza y pre-lanzamiento (no de producto), con el mismo sistema
 
 **Todo junto:** `carruseles-valor-AR.pptx` (18 láminas, editable; el caption va en las notas de la primera lámina de cada carrusel).
 
+**Para Canva:** cada carpeta trae su PPTX editable de 6 láminas (p. ej. `01-sentadilla-mismo-peso/01-sentadilla-mismo-peso.pptx`). En Canva: Crear diseño → Importar archivo.
+
 | Fecha | Carpeta | Tema | Tipo | Palabra clave |
 |---|---|---|---|---|
 | Mié 16 dic 2026 | `01-sentadilla-mismo-peso/` | Meses con el mismo peso en sentadilla | Confianza | RUTINA |
