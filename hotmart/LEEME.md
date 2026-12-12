@@ -20,3 +20,6 @@ Cada carpeta numerada es **un producto en Hotmart**. Sube todos los PDFs de esa 
 - Rutina Express: llenar o quitar la «Fecha límite del precio fundador» de la última página.
 - Definir el descuento de los códigos de Asesoría: GLUTEO12, TORSO10, FULLBODY8, CERO8, MANCUERNAS8, CASA4, TECNICA10 (y EXPRESS en la Rutina Express).
 - Estas son copias: si cambias algo, se regenera en `productos-pdf/` y se vuelve a copiar aquí.
+
+## PPTX editables para Canva
+Junto al PDF van en PPTX editable (texto y formas nativas) para importarlos a Canva (Crear diseño → Importar archivo): `gratis-manychat/Rutina-Express-7-dias-AR.pptx` y los 3 niveles de `01-gluteo-12-semanas/`. Se generan con `cd productos-pdf/fuente && NODE_PATH=$(npm root -g) node pptx/extraer.js datos.json gluteo-intermedio.html && python3 pptx/construir.py datos.json salida.pptx`.
