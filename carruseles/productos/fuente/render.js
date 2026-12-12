@@ -3,9 +3,11 @@
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require('playwright');
-const carruseles = require('./contenido');
+// SET=valor usa contenido_valor.js y guarda en carruseles/valor/; sin SET, los de productos.
+const SET = process.env.SET || '';
+const carruseles = require(SET ? `./contenido_${SET}` : './contenido');
 
-const OUT = path.resolve(__dirname, '..');
+const OUT = SET ? path.resolve(__dirname, '..', '..', SET) : path.resolve(__dirname, '..');
 const font = fs.readFileSync(path.join(__dirname, 'montserrat-latin.woff2')).toString('base64');
 const logo = fs.readFileSync(path.join(__dirname, 'ar-monograma-olivo.svg'), 'utf8');
 const logoSrc = 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64');
@@ -53,6 +55,10 @@ body{font-family:'Montserrat',Arial,sans-serif;color:var(--carbon);overflow:hidd
 .it .n.sq::before{content:'';display:block;width:22px;height:22px;margin-top:12px;background:var(--ocreClaro)}
 .it .t{font-weight:800;font-size:42px;text-transform:uppercase;letter-spacing:-.01em}
 .it .d{font-weight:500;font-size:32px;color:var(--piedra);margin-top:8px}
+.claro .it{border-color:var(--piedra)}
+.claro .it:last-child{border-color:var(--piedra)}
+.claro .it .n{color:var(--ocre)} .claro .it .n.sq::before{background:var(--ocre)}
+.claro .it .d{color:var(--gris)}
 .lista{margin-top:36px;list-style:none;display:flex;flex-direction:column;gap:18px}
 .lista li{display:flex;gap:22px;font-weight:600;font-size:36px;line-height:1.25}
 .lista li::before{content:'';flex:0 0 20px;height:20px;margin-top:11px;background:var(--olivo)}
@@ -92,6 +98,7 @@ function tamH(txt) {
 
 function precioHtml(p) {
   if (p.tipo === 'gratis') return `<div class="precio"><div><div class="k">PRECIO</div><div class="p">GRATIS</div></div><div class="der">Te llega por DM<br><b>al momento</b></div></div>`;
+  if (p.tipo === 'fecha') return `<div class="precio"><div><div class="k">${p.k}</div><div class="p">${p.fecha}</div></div><div class="der">${p.der}</div></div>`;
   if (p.tipo === 'fundador') return `<div class="precio"><div><div class="k">PRECIO FUNDADOR · 72 H</div><div class="p">${money(p.fundador)}<small>MXN</small></div></div><div class="der">Después<br><b>${money(p.normal)} MXN</b></div></div>`;
   if (p.tipo === 'mensual') return `<div class="precio"><div><div class="k">PRECIO FUNDADOR</div><div class="p">${money(p.fundador)}<small>/MES</small></div></div><div class="der">Después<br><b>${money(p.normal)} al mes</b></div></div>`;
   return `<div class="precio"><div><div class="k">MENSUAL</div><div class="p">${money(p.mensual)}<small>/MES</small></div></div><div class="der">Trimestral ${money(p.trimestral)}<br><b>ahorras ${money(p.mensual * 3 - p.trimestral)}</b></div></div>`;
@@ -120,7 +127,13 @@ function slideHtml(sl, i, total, palabra) {
     case 'bucle':
       cls += ' oscuro';
       body = `<div class="top"><div class="kicker">${sl.kicker}</div>${num}</div>
-        <div class="mid"><div class="h" style="font-size:88px">${sl.titulo}</div>
+        <div class="mid"><div class="h" style="font-size:${sl.tam || 88}px">${sl.titulo}</div>
+        <div class="items">${sl.items.map(it => `<div class="it"><div class="n ${it.n ? '' : 'sq'}">${it.n || ''}</div><div><div class="t">${it.t}</div><div class="d">${it.d}</div></div></div>`).join('')}</div></div>${pieUser}`;
+      break;
+    case 'pasos':
+      cls += ' claro';
+      body = `<div class="top"><div class="kicker">${sl.kicker}</div>${num}</div>
+        <div class="mid"><div class="h" style="font-size:${sl.tam || 88}px">${sl.titulo}</div>
         <div class="items">${sl.items.map(it => `<div class="it"><div class="n ${it.n ? '' : 'sq'}">${it.n || ''}</div><div><div class="t">${it.t}</div><div class="d">${it.d}</div></div></div>`).join('')}</div></div>${pieUser}`;
       break;
     case 'precio':
@@ -128,7 +141,7 @@ function slideHtml(sl, i, total, palabra) {
         <div class="mid"><div class="h" style="font-size:${tamH(sl.titulo) - 6}px">${sl.titulo}</div>
         ${sl.texto ? `<div class="texto">${sl.texto}</div>` : ''}
         ${sl.lista ? `<ul class="lista">${sl.lista.map(l => `<li>${l}</li>`).join('')}</ul>` : ''}
-        ${precioHtml(sl.precio)}</div>${pieUser}`;
+        ${sl.precio ? precioHtml(sl.precio) : ''}</div>${pieUser}`;
       break;
     case 'cta':
       body = `<div class="top"><div></div>${num}</div>

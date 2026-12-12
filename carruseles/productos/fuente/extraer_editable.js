@@ -1,8 +1,9 @@
 // Saca de cada slide de los carruseles sus textos, formas e imágenes para armar el PPTX editable.
-// Uso: cd carruseles/productos/fuente && NODE_PATH=$(npm root -g) node extraer_editable.js <carpeta_temporal>
+// Uso: cd carruseles/productos/fuente && [SET=valor] NODE_PATH=$(npm root -g) node extraer_editable.js <carpeta_temporal>
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { chromium } = require('playwright');
-const carruseles = require('./contenido');
+const SET = process.env.SET || '';
+const carruseles = require(SET ? `./contenido_${SET}` : './contenido');
 const { slideHtml } = require('./render');
 const { prepararPseudos, extraerPagina } = require('../../../productos-pdf/fuente/pptx/extraer');
 
