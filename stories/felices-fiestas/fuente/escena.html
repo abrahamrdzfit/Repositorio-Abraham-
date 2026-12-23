@@ -1,0 +1,57 @@
+<!doctype html><meta charset=utf8><style>
+*{margin:0}body{width:1080px;height:1920px;overflow:hidden;position:relative}
+.s{position:absolute;inset:0;overflow:hidden}.m{position:absolute;overflow:hidden}.i{position:absolute;inset:0;will-change:transform}
+.a{position:absolute}svg{position:absolute;inset:0;overflow:visible}</style>
+<div class=s id=s1 style="background:rgb(237,232,222)"></div><div class=s id=s2 style="background:rgb(27,32,19)"></div><div class=s id=s3 style="background:rgb(237,232,222)"></div>
+<script src=capas.js></script><script>
+const $=i=>document.getElementById(i),cl=x=>Math.min(1,Math.max(0,x));
+const p=(t,a,d)=>cl((t-a)/d),out=x=>1-Math.pow(1-x,4),io=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>x<=0?0:x>=1?1:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+function crop(n,[x,y,w,h],mask){const m=document.createElement('div');m.className=mask?'m':'a';
+ m.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;const i=document.createElement('div');i.className='i';
+ i.style.background=`url(s${n}a.png) -${x}px -${y}px`;m.append(i);$('s'+n).append(m);return{m,i}}
+const L={};
+for(const n of[1,2,3]){L[n]={};if(n==3){ // nieve detrás de todo
+  const c=document.createElement('canvas');c.width=1080;c.height=1920;c.className='a';$('s3').append(c);L.snow=c.getContext('2d')}
+ for(const k in CAPAS[n])L[n][k]=CAPAS[n][k].map(b=>crop(n,b,k[0]=='h'));L[n].logo=crop(n,[86,1394,116,88])}
+L.sq=[...Array(12)].map((_,i)=>crop(1,[88+44*i,948,32,32]));
+$('s2').insertAdjacentHTML('beforeend','<svg width=1080 height=1920 id=pz><g><path id=pa fill="#FCFBF8"/><path id=pb fill="#FCFBF8"/></g></svg>');
+$('s3').insertAdjacentHTML('beforeend','<div class=a id=pend style="left:0;top:0;width:400px;height:700px;transform-origin:199px 0"><div class=a style="left:196.5px;top:-900px;width:5px;height:1276px;background:#A39D86"></div></div>');
+L.kb=crop(3,[84,358,230,322]);$('pend').append(L.kb.m);
+// títulos: cada palabra sube desde su línea
+const rise=(els,t,a,st=.09,d=.75)=>els.forEach((e,j)=>e.i.style.transform=`translateY(${(1-out(p(t,a+j*st,d)))*105}%)`);
+const fade=(e,t,a)=>{const q=out(p(t,a,.7));e.i.style.opacity=q;e.i.style.transform=`translateY(${(1-q)*26}px)`};
+// logo: revelado en diagonal a 60°
+const logo=(n,t,a)=>{const q=io(p(t,a,.7)),w=-52+q*230;L[n].logo.i.style.clipPath=`polygon(-60px 0,${w+51}px 0,${w}px 88px,-60px 88px)`};
+let R=7;const rnd=()=>(R=(R*16807)%2147483647)/2147483647;
+const fl=[...Array(46)].map(()=>({x:rnd()*1080,y:rnd()*2000,r:3+rnd()*6,v:55+rnd()*70,f:rnd()*6,w:10+rnd()*22}));
+const F={
+1(t){rise(L[1].h1,t,.2);rise(L[1].h2,t,.38);
+ L.sq.forEach((e,i)=>{const g=i==11,a=1.05+i*.075+(g?.14:0);let s=back(p(t,a,g?.5:.32));
+  if(g&&t>a+.9){const u=(t-a-.9)%1.3;s*=1+.16*Math.sin(Math.PI*cl(u/.5))}
+  e.i.style.transform=`scale(${s})`});
+ fade(L[1].b1[0],t,2.3);logo(1,t,2.7)},
+2(t){// play -> pausa
+ const s=back(p(t,.15,.45)),press=1-.14*Math.sin(Math.PI*p(t,.8,.3)),q=io(p(t,.9,.5)),m=(a,b)=>a+(b-a)*q;
+ const P=(id,a,b)=>$(id).setAttribute('d','M'+a.map((v,i)=>v.map((c,k)=>m(c,b[i][k])).join()).join('L')+'Z');
+ P('pa',[[90,440],[142.5,470],[142.5,530],[90,560]],[[90,440],[124,440],[124,560],[90,560]]);
+ P('pb',[[142,469.7],[195,500],[195,500],[142,530.3]],[[144,440],[178,440],[178,560],[144,560]]);
+ const g=$('pz').firstChild,z=s*press;g.setAttribute('transform',`translate(134 500) scale(${z}) translate(-134 -500)`);
+ g.style.opacity=t>4.6?1-.45*Math.pow(Math.sin(Math.PI*cl(((t-4.6)%1.6)/1.1)),2):1;
+ rise(L[2].h1,t,1.3);rise(L[2].h2,t,1.55,.09,.85);
+ fade(L[2].b1[0],t,2.2);fade(L[2].b2[0],t,2.32);fade(L[2].b3[0],t,3.1);fade(L[2].b4[0],t,3.22);logo(2,t,3.6)},
+3(t){// la pesa baja, rebota y se mece
+ const u=t-.15,y=u<=0?-720:-720*Math.exp(-4.6*u)*Math.cos(5.2*u);
+ const an=u<=0?0:(5.2*Math.exp(-.55*u)+.9)*Math.sin(2.9*u)*cl(u/.5);
+ $('pend').style.transform=`translateY(${y}px) rotate(${an}deg)`;
+ rise(L[3].h1,t,1.0);rise(L[3].h2,t,1.18,.09,.85);fade(L[3].b1[0],t,1.9);fade(L[3].b2[0],t,2.1);logo(3,t,2.6);
+ const c=L.snow;c.clearRect(0,0,1080,1920);c.fillStyle='#fff';
+ for(const f of fl){c.globalAlpha=.9*p(t,.3,1.4);c.beginPath();c.arc(f.x+Math.sin(t*.9+f.f)*f.w,(f.y+f.v*t)%2000-40,f.r,0,7);c.fill()}}};
+// modo: 1,2,3 = historia sola; 'todo' = las tres con cortinilla diagonal
+const D={1:5,2:7.5,3:7},W=.7;const T0={1:0,2:D[1]-W,3:D[1]+D[2]-2*W};
+window.DUR=m=>m=='todo'?T0[3]+D[3]:D[m];
+window.seek=(m,t)=>{for(const n of[1,2,3]){const e=$('s'+n);if(m!='todo'){e.style.display=n==m?'':'none';e.style.clipPath='';if(n==m)F[n](t);continue}
+ const l=t-T0[n],vis=l>=0&&(n==3||l<D[n]);e.style.display=vis?'':'none';if(!vis)continue;
+ const k=1920*Math.tan(Math.PI/6),x=n==1?9999:io(p(l,0,W))*(1080+k);
+ e.style.clipPath=`polygon(0 0,${x}px 0,${x-k}px 1920px,${-k}px 1920px)`;F[n](n==1?l:l-.35)}};
+</script>
